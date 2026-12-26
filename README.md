@@ -1,0 +1,74 @@
+```
+██████╗ ██╗      ██████╗  ██████╗ ██████╗ ██████╗  █████╗  ██████╗██╗  ██╗
+██╔══██╗██║     ██╔═══██╗██╔═══██╗██╔══██╗██╔══██╗██╔══██╗██╔════╝██║ ██╔╝
+██████╔╝██║     ██║   ██║██║   ██║██║  ██║██████╔╝███████║██║     █████╔╝
+██╔══██╗██║     ██║   ██║██║   ██║██║  ██║██╔═══╝ ██╔══██║██║     ██╔═██╗
+██████╔╝███████╗╚██████╔╝╚██████╔╝██████╔╝██║     ██║  ██║╚██████╗██║  ██╗
+╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
+        >>  A G E N T   S K I L L   P A C K   F O R   B U G   B O U N T Y  <<
+```
+
+# 🩸 bloodpack
+
+> **Hunt like a predator. Report like a professional. Never cross the line.**
+
+`bloodpack` is a skill pack and slash-command arsenal for **cybersecurity bug bounty hunting with AI agents**. Drop it into any CLI harness that reads `SKILL.md` files and markdown commands — Muse, Codex, and friends — and your agent stops wandering and starts hunting with discipline: verified scope, local proof, honest verdicts.
+
+The names are savage. The gates are more savage.
+
+---
+
+## ⚔️ The Arsenal — 10 Slash Commands
+
+Copy `commands/` into your harness command directory (e.g. `.claude/commands/`, `.agents/commands/`) and `skills/` into its skill directory.
+
+| Command | What it does | Skill |
+|---|---|---|
+| `/bloodhound` | Sniffs the perimeter. Maps in-scope assets, attack surface, and the coverage matrix before a single claw comes out. | `bloodhound` |
+| `/gatekeeper` | Reads the law of the land. Verifies scope, rules, severity, fees, and bans from the official program page — nothing moves until it nods. | `gatekeeper` |
+| `/sharpen` | Hones the hypotheses. Known issues, audits, and upstream fixes get filtered out; only worthy prey survives triage. | `sharpen` |
+| `/bloodstrike` | The kill cluster. Deep-dives one in-scope cluster with local testing until it breaks or bleeds truth. | `bloodstrike` |
+| `/forgeproof` | Forges evidence in fire. Local proof of concept, no mocks, repeatable, hashed, with claim limits stated cold. | `forgeproof` |
+| `/dupecheck` | Checks the graveyard. Known issues, public audits, prior reports — so you never submit a corpse someone else already buried. | `dupecheck` |
+| `/verdict` | Judge, jury, executioner. Attacks your own candidate independently: VERIFIED, LEAD, PARKED, or DISCARDED. | `verdict` |
+| `/scalp` | Takes the contract's scalp. Local smart-contract audit: Slither, Foundry fork tests, pattern checklist. | `scalp` |
+| `/ghostwalk` | Walks the official pages unseen. Headless browser, robots respected, no login, no credentials — scope quoted with source and date. | `ghostwalk` |
+| `/closecoffin` | Nails the coffin shut. Explicit status, hashed artifacts, NOT RUN written plainly, coverage matrix updated. | `closecoffin` |
+
+## 🧠 The Skills
+
+| Skill | Path |
+|---|---|
+| `bloodpack-core` | `skills/bloodpack-core/SKILL.md` |
+| `bloodhound` | `skills/bloodhound/SKILL.md` |
+| `gatekeeper` | `skills/gatekeeper/SKILL.md` |
+| `sharpen` | `skills/sharpen/SKILL.md` |
+| `bloodstrike` | `skills/bloodstrike/SKILL.md` |
+| `forgeproof` | `skills/forgeproof/SKILL.md` |
+| `dupecheck` | `skills/dupecheck/SKILL.md` |
+| `verdict` | `skills/verdict/SKILL.md` |
+| `scalp` | `skills/scalp/SKILL.md` |
+| `ghostwalk` | `skills/ghostwalk/SKILL.md` |
+| `closecoffin` | `skills/closecoffin/SKILL.md` |
+
+The phase skills are adapted from [mdpsec/bug-bounty-hunting-prompts](https://github.com/mdpsec/bug-bounty-hunting-prompts) (MIT, legacy/frozen), each carrying an operator-gate header that always overrides the skill body.
+
+---
+
+## 🛡️ The Gate — Non-Negotiable
+
+Style ends here. These rules do not bend, for any command, any agent, any target:
+
+- **Official program scope only.** Anything outside verified scope is out of bounds, even if related or reachable from an in-scope asset.
+- **Local testing only:** local models, unit/fuzz/invariant tests, local forks. No mainnet transactions, signing, or deploys.
+- **No auto-submit.** No submission fees or deposits, no public disclosure, no external contact without the operator's separate explicit decision.
+- **No production scanning,** no logging into targets, no accessing other people's data.
+- **Reports are the human hunter's own original work.** The agent helps research, verify facts, structure, and review drafts; it does not produce paste-ready reports to submit as the hunter's own, and never disguises authorship.
+- **Secrets stay offline.** Seed phrases, private keys, passwords, and API keys never go into chat, files, or forms.
+- **"Stop" means stop immediately.**
+
+A skill is a method, not an authorization. The operator decides the target, the fee, and the submit — always.
+
+## 📜 License
+
+MIT. See `LICENSE`.
