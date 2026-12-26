@@ -14,7 +14,7 @@ description: Recon and attack-surface mapping of in-scope targets; mdpsec phase 
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 # Phase 0: Lightweight Surface Map
 

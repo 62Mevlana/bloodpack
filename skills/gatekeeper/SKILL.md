@@ -19,7 +19,7 @@ description: Official scope and gate verification before testing, including scop
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 # Scope context for {{target_display}}
 The next testing phase uses the shared cross-phase angle ledger. This scope-only phase does not read, write, or test ledger entries.
@@ -47,7 +47,7 @@ Read only. Take no action. Wait for your next prompt, which contains your actual
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 # Phase 1: Access (account setup + authenticated walk)
 

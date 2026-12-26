@@ -18,6 +18,26 @@ The names are savage. The gates are more savage.
 
 ---
 
+## 🔧 Setup — adapt before you hunt
+
+bloodpack ships prompts, not infrastructure. The skills contain `YOUR_*`
+placeholders pointing at the operator's own controller, helpers, browser
+profiles, and accounts — none of which are included. Before the first hunt:
+
+1. Copy `commands/` and `skills/` into your harness working copy.
+2. `cp bloodpack.config.example bloodpack.config`, edit it, source it.
+3. Read [ADAPTATION.md](ADAPTATION.md): every placeholder mapped, setup
+   order, controller/helper substitutes, and the honest limits.
+4. Run `scripts/guardrail-check.sh /path/to/working-copy` — it must exit 0.
+
+Honest limit, up front: **scope enforcement in this pack is procedural**
+(gate text in prompts), not technical. No sandbox, egress allowlist, or
+approval controller ships here; your own controller has to enforce scope
+technically if you want that guarantee. The guardrail check is a static
+lint, not a proof of agent behavior.
+
+---
+
 ## ⚔️ The Arsenal — 11 Slash Commands
 
 Copy `commands/` into your harness command directory (e.g. `.claude/commands/`, `.agents/commands/`) and `skills/` into its skill directory.
@@ -71,7 +91,7 @@ Style ends here. These rules do not bend, for any command, any agent, any target
 - **Secrets stay offline.** Seed phrases, private keys, passwords, and API keys never go into chat, files, or forms.
 - **"Stop" means stop immediately.**
 
-A skill is a method, not an authorization. The operator decides the target, the fee, and the submit — always.
+A skill is a method, not an authorization. The operator decides the target, the fee, and the submit — always. These rules are enforced procedurally, by prompt text and operator review; see [ADAPTATION.md](ADAPTATION.md) for what technical enforcement would require.
 
 ## 📜 License
 

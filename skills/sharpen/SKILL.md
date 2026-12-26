@@ -19,7 +19,7 @@ description: Hypothesis and report triage plus an independent triage gate; mdpse
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 Your Role
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md` and consult related attempts when triaging a report. For a disputed mechanism, impact, or prerequisite, read the matching local technique ref and the relevant section routed through `$YOUR_REFERENCE_ROOT/hunt-examples-INDEX.md`; check historical Status and triage activity. Use them to frame the exact proof gap, never as proof that this target is vulnerable or safe. This phase classifies existing findings; do not add a clean or disproven test result without running and documenting the exact check.
@@ -235,7 +235,7 @@ $YOUR_HUNT_BIN/hunt-phase-event finish '{{platform}}' '{{handle}}' '{{target_nor
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 # Phase 9: Independent Live Triage Gate
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md` and inspect this finding's related attempts and open proof gaps. Reconcile them against the claimed attacker path, final report, and matching local technique refs. If classification or impact is disputed, use `$YOUR_REFERENCE_ROOT/hunt-examples-INDEX.md` to inspect only the relevant status-checked historical section as calibration. The backend-appended P8A result includes `tested_angles`; use only validated evidence paths and refs actually cited by that result when carrying a tested angle into the shared ledger. Record bounded verification checks actually run here. Do not open new discovery angles or treat a prior model's verdict or retrieved example as proof by itself.

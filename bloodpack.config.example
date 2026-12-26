@@ -1,0 +1,125 @@
+# bloodpack operator configuration — example with safe defaults.
+#
+# Usage:
+#   cp bloodpack.config.example bloodpack.config
+#   edit bloodpack.config, then source it in the shell that launches
+#   your agent harness:   set -a; . ./bloodpack.config; set +a
+#
+# Rules:
+#   - Empty value = feature disabled / not provisioned. The matching phase
+#     must report NOT RUN or BLOCKED instead of improvising a substitute.
+#   - NEVER put a secret value in this file (password, token, API key,
+#     TOTP seed, recovery code, seed phrase, private key). Secrets live
+#     only in the operator vault; this file may name a command that reads
+#     the vault at runtime, never the value itself.
+#   - Keep bloodpack.config out of version control if it names private
+#     infrastructure. The .example file is the only one that ships.
+#   - Variables marked RUNTIME are injected per run by the operator's
+#     controller/dispatcher. Leave them empty here.
+
+# ---------------------------------------------------------------------------
+# Core paths (required). Relative paths resolve from where the harness runs.
+# ---------------------------------------------------------------------------
+YOUR_WORKSPACE_ROOT="./bloodpack-work"
+YOUR_TARGET_ROOT="./bloodpack-work/target"
+YOUR_DIG_ROOT="./bloodpack-work/dig"
+YOUR_READY_ROOT="./bloodpack-work/ready"
+YOUR_TEMP_ROOT="./bloodpack-work/tmp"
+YOUR_HELPERS_ROOT="./bloodpack-work/helpers"
+YOUR_REFERENCE_ROOT="./bloodpack-work/references"
+YOUR_PHASE_HUNT_ROOT="./bloodpack-work/target/hunt"
+YOUR_PHASE_RAW_ROOT="./bloodpack-work/target/raw"
+YOUR_PHASE_REPORT_ROOT="./bloodpack-work/target/reports"
+
+# Non-secret account inventory only: labels and vault entry NAMES.
+# Never credential values. See ADAPTATION.md, "Credentials".
+YOUR_ACCOUNTS_FILE="./bloodpack-work/accounts-ledger.md"
+# Operator-written guide to provisioned resources and their caps.
+YOUR_RESOURCE_GUIDE="./bloodpack-work/RESOURCE-GUIDE.md"
+# Operator-written project rules (user-agent policy, house rules, ...).
+YOUR_PROJECT_RULES="./bloodpack-work/PROJECT-RULES.md"
+# Append-only registry of background processes the operator started.
+YOUR_PROCESS_REGISTRY="./bloodpack-work/process-registry.tsv"
+
+# ---------------------------------------------------------------------------
+# Optional helpers and tools. Empty = disabled.
+# ---------------------------------------------------------------------------
+# Directory containing operator hunt helper binaries (e.g. hunt-phase-event).
+YOUR_HUNT_BIN=""
+# Path to an httpx binary, if the operator uses one for in-scope checks.
+YOUR_HTTPX=""
+# Path to a mitmdump binary for operator-owned traffic capture.
+YOUR_MITMDUMP=""
+# Operator escalation helper script, if any.
+YOUR_ESCALATION_RESOURCE=""
+# Command that manages local browser profiles (list/start/stop), if any.
+YOUR_BROWSER_PROFILE_COMMAND=""
+# Command that prints an email API key FROM THE VAULT at runtime.
+# The key itself must never be written here or anywhere else in files.
+YOUR_EMAIL_API_KEY_COMMAND=""
+# Out-of-band interaction tool name/prefix, if provisioned.
+YOUR_OOB_TOOL=""
+# CAPTCHA handling route the operator has approved, if any. Empty = manual.
+YOUR_CAPTCHA_SOLVER=""
+# SMS verification provider name, if provisioned. Empty = no SMS route.
+YOUR_SMS_PROVIDER=""
+# Proxy provider name used for approved, in-scope test traffic. Empty = none.
+YOUR_PROXY_PROVIDER=""
+YOUR_ALTERNATE_PROXY_PROVIDER=""
+# Forwarded inbox address/route for verification mail, if provisioned.
+YOUR_FORWARDED_INBOX=""
+# Notification endpoint for run events, if any. No secrets in the URL.
+YOUR_NOTIFICATION_ENDPOINT=""
+
+# ---------------------------------------------------------------------------
+# Browser / capture (optional, localhost only by default).
+# ---------------------------------------------------------------------------
+# Dedicated low-privilege OS user for browser profiles. Empty = current user.
+YOUR_BROWSER_USER=""
+YOUR_BROWSER_HOME="./bloodpack-work/browser"
+YOUR_BROWSER_FLOW_DIR="./bloodpack-work/browser/flows"
+YOUR_BROWSER_LEASE_DIR="./bloodpack-work/browser/leases"
+YOUR_CDP_HOST="127.0.0.1"
+YOUR_CDP_BASE_PORT="19222"
+YOUR_MITM_HOST="127.0.0.1"
+YOUR_MITM_BASE_PORT="18080"
+# File whose contents toggle browser stealth features ("off" recommended).
+YOUR_STEALTH_MODE="./bloodpack-work/browser/stealth-mode"
+YOUR_STEALTH_FEATURES="off"
+# Host the research browser is confined to, per program scope. Empty = unset.
+YOUR_RESEARCH_HOST=""
+YOUR_PRE_GATE_BROWSER_OWNER=""
+
+# ---------------------------------------------------------------------------
+# Model / identity labels (non-secret).
+# ---------------------------------------------------------------------------
+YOUR_PROVIDER=""
+YOUR_MODEL=""
+YOUR_EFFORT=""
+# Reviewer stamp written into artifacts, e.g. "operator".
+YOUR_STAMP="operator"
+YOUR_LEASE_OWNER_PREFIX="bloodpack"
+
+# ---------------------------------------------------------------------------
+# Pre-gate assessment paths.
+# ---------------------------------------------------------------------------
+YOUR_PRE_GATE_OUTPUT_ROOT="./bloodpack-work/pre-gate"
+YOUR_PRE_GATE_RESULT_PATH="./bloodpack-work/pre-gate/result.json"
+YOUR_PRE_GATE_ASSESSMENT_PATH="./bloodpack-work/pre-gate/assessment.md"
+# RUNTIME: SHA-256 of the pre-gate report, filled by the controller.
+YOUR_PRE_GATE_REPORT_SHA256=""
+
+# ---------------------------------------------------------------------------
+# RUNTIME — injected per run by the controller/dispatcher. Leave empty.
+# ---------------------------------------------------------------------------
+YOUR_RUN_ID=""
+YOUR_CYCLE_RUN_ID=""
+YOUR_LEASE_CYCLE=""
+# ISO-8601 timestamps bounding the run.
+YOUR_SOFT_DEADLINE_AT=""
+YOUR_HARD_DEADLINE_AT=""
+# Result file path for the final phase, when a dispatcher provides one.
+YOUR_P10_RESULT_PATH=""
+# NEVER set this in a file. If a callback token exists, the controller
+# injects it ephemerally from the vault at runtime only.
+YOUR_CALLBACK_TOKEN=""

@@ -36,7 +36,7 @@ Pick the phase that fits the candidate's state: bloodhound (recon), gatekeeper (
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 /goal Find 10 NEW not-yet-reported CRITICAL bugs with real impact on {{target_display}}. In-scope assets only.
 
@@ -166,7 +166,7 @@ Ten CONFIRMED-CRITICAL distinct findings, each with working PoC and clear impact
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 # Phase 2: Sweep
 

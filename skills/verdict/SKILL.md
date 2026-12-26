@@ -19,7 +19,7 @@ description: Independent candidate verification and pre-gate escalation; mdpsec 
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 # Your Role
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md`. Inspect related attempts and open proof gaps for this finding. Before each new escalation angle, consult the matching local technique ref and status-checked historical examples, then record the refs actually used with the angle. Record new verification and escalation angles, with evidence and exact attacker context. Resolve or carry forward relevant `needs_follow_up` rows; do not convert unavailable proof into `ruled_out`. The finding's prerequisite ledger and live evidence remain the verdict authority.
@@ -263,7 +263,7 @@ When all escalation sub-agents are done:
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 # Independent pre-gate escalation
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md` and consult related attempts as context. Load the matching local technique ref and status-checked historical examples when they help an independent angle; for a browser-state angle, also load `$YOUR_REFERENCE_ROOT/ref-browser-state-techniques.md`. Because this pass is read-only and writes only its pre-gate output, return exact angle fields, evidence paths, and refs actually used in the required JSON for P09 reconciliation. Leave report edits to P09.

@@ -14,7 +14,7 @@ description: Local evidence/PoC validation and escalation; mdpsec phase (mdpsec/
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
-> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
+> Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
 Your Role
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md`. Before brainstorming, load the matching local technique ref and status-checked historical examples required by the Inputs section. Give each finding worker the related ledger attempts and ask it to record every new validation or escalation angle plus the refs actually used, including unresolved proof gaps. An earlier model's negative result is a lead to inspect, not a ban on stronger or materially different testing. Keep the finding-specific escalation log as the report authority.
