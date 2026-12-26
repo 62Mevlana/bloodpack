@@ -1,13 +1,13 @@
 ---
 name: sharpen
-description: Triage hipotesis
+description: Hypothesis triage
 ---
 
-# /sharpen — Triage hipotesis
+# /sharpen — Hypothesis triage
 
-Baca dan ikuti skill `skills/sharpen/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/sharpen/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Saring hipotesis: known issue, audit, dan upstream dulu. Output: hipotesis yang layak dibedah, yang gugur beserta alasannya, dan yang parkir-gate.
+Screen hypotheses: known issues, audits, and upstream first. Output: hypotheses worth dissecting, discarded ones with reasons, and gate-parked ones.
 
 ## Gate (non-negotiable)
 

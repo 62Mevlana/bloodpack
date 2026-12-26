@@ -1,13 +1,13 @@
 ---
 name: scalp
-description: Audit smart contract lokal
+description: Local smart contract audit
 ---
 
-# /scalp — Audit smart contract lokal
+# /scalp — Local smart contract audit
 
-Baca dan ikuti skill `skills/scalp/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/scalp/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Audit kontrak in-scope secara lokal: Slither, Foundry fork test, checklist pola. Output: temuan teranking dengan status dan bukti lokal.
+Audit in-scope contracts locally: Slither, Foundry fork tests, pattern checklist. Output: ranked findings with status and local evidence.
 
 ## Gate (non-negotiable)
 

@@ -1,13 +1,13 @@
 ---
 name: ghostwalk
-description: Browser walk halaman resmi
+description: Browser walk of official pages
 ---
 
-# /ghostwalk — Browser walk halaman resmi
+# /ghostwalk — Browser walk of official pages
 
-Baca dan ikuti skill `skills/ghostwalk/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/ghostwalk/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Baca halaman resmi program dan dokumentasi lewat headless browser, hormati robots. Tanpa login, tanpa kredensial. Output: kutipan scope/rules dengan sumber dan tanggal.
+Read official program pages and documentation through a headless browser, respecting robots. No login, no credentials. Output: scope/rules quotes with source and date.
 
 ## Gate (non-negotiable)
 

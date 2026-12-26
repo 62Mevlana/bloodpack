@@ -1,13 +1,13 @@
 ---
 name: bloodstrike
-description: Hunt inti, bedah klaster sampai tuntas
+description: Core hunt, dissect a cluster to completion
 ---
 
-# /bloodstrike — Hunt inti, bedah klaster sampai tuntas
+# /bloodstrike — Core hunt, dissect a cluster to completion
 
-Baca dan ikuti skill `skills/bloodstrike/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/bloodstrike/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Bedah satu klaster in-scope secara mendalam dengan pengujian lokal. Output: kandidat dengan bukti, atau penutupan jujur per hipotesis.
+Dissect one in-scope cluster in depth with local testing. Output: candidates with evidence, or an honest closure per hypothesis.
 
 ## Gate (non-negotiable)
 

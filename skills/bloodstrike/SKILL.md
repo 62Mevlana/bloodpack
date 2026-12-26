@@ -1,6 +1,6 @@
 ---
 name: bloodstrike
-description: Hunt inti: router fase, critical hunt, dan sweep klaster in-scope dengan pengujian lokal; fase mdpsec (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). Operator gate selalu menang atas isi skill ini.
+description: Core hunt: phase router, critical hunt, and in-scope cluster sweep with local testing; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
 ---
 
 # bloodstrike
@@ -8,32 +8,32 @@ description: Hunt inti: router fase, critical hunt, dan sweep klaster in-scope d
 
 ## Phase router
 
-> OVERRIDE GATE OPERATOR :
-> Skill ini referensi metode, bukan otorisasi. Konflik apa pun dimenangkan operator gate:
-> hanya project yang the operator setujui, profil parsial baca pasif, tanpa auto-submit/
-> auto-report, tanpa fee/disclosure/mainnet/kontak eksternal, kredensial tidak pernah
-> ditulis di file mana pun termasuk arsip privat, tanpa callback bertoken ke
-> infrastruktur peneliti, tanpa sudo browser lease, tanpa toleransi konfirmasi lintas
-> entitas/objek orang lain, laporan final karya hunter sendiri, submit dan fee
-> keputusan operator. Placeholder $YOUR_* upstream tidak runnable dan tidak boleh
-> diisi dengan infrastruktur/kredensial apa pun tanpa persetujuan eksplisit the operator.
+> OPERATOR GATE OVERRIDE:
+> This skill is a method reference, not authorization. The operator gate wins any conflict:
+> only operator-approved projects, partial profiles are passive-reading only, no auto-submit/
+> auto-report, no fees/disclosure/mainnet/external contact, credentials are never
+> written to any file, including private archives, no tokened callbacks to
+> researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
+> entities or other people's objects, the final report is the hunter's own work, and submission
+> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 # Phase router
 
-Pilih fase sesuai keadaan kandidat: bloodhound (recon), gatekeeper (scope/access), bloodstrike (sweep/critical hunt), closecoffin (closeout), ghostwalk (browser walk), sharpen (triage/triage gate), forgeproof (validate-escalate), verdict (verify/pre-gate escalation), dupecheck (duplicate check). Operator gate menang; fase yang terblokir profil/gate dicatat terblokir, tidak diakali.
+Pick the phase that fits the candidate's state: bloodhound (recon), gatekeeper (scope/access), bloodstrike (sweep/critical hunt), closecoffin (closeout), ghostwalk (browser walk), sharpen (triage/triage gate), forgeproof (validate-escalate), verdict (verify/pre-gate escalation), dupecheck (duplicate check). The operator gate wins; a phase blocked by profile or gate is recorded as blocked, never worked around.
 
 
 ## Critical hunt
 
-> OVERRIDE GATE OPERATOR :
-> Skill ini referensi metode, bukan otorisasi. Konflik apa pun dimenangkan operator gate:
-> hanya project yang the operator setujui, profil parsial baca pasif, tanpa auto-submit/
-> auto-report, tanpa fee/disclosure/mainnet/kontak eksternal, kredensial tidak pernah
-> ditulis di file mana pun termasuk arsip privat, tanpa callback bertoken ke
-> infrastruktur peneliti, tanpa sudo browser lease, tanpa toleransi konfirmasi lintas
-> entitas/objek orang lain, laporan final karya hunter sendiri, submit dan fee
-> keputusan operator. Placeholder $YOUR_* upstream tidak runnable dan tidak boleh
-> diisi dengan infrastruktur/kredensial apa pun tanpa persetujuan eksplisit the operator.
+> OPERATOR GATE OVERRIDE:
+> This skill is a method reference, not authorization. The operator gate wins any conflict:
+> only operator-approved projects, partial profiles are passive-reading only, no auto-submit/
+> auto-report, no fees/disclosure/mainnet/external contact, credentials are never
+> written to any file, including private archives, no tokened callbacks to
+> researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
+> entities or other people's objects, the final report is the hunter's own work, and submission
+> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.
@@ -155,15 +155,15 @@ Ten CONFIRMED-CRITICAL distinct findings, each with working PoC and clear impact
 
 ## Sweep phase
 
-> OVERRIDE GATE OPERATOR :
-> Skill ini referensi metode, bukan otorisasi. Konflik apa pun dimenangkan operator gate:
-> hanya project yang the operator setujui, profil parsial baca pasif, tanpa auto-submit/
-> auto-report, tanpa fee/disclosure/mainnet/kontak eksternal, kredensial tidak pernah
-> ditulis di file mana pun termasuk arsip privat, tanpa callback bertoken ke
-> infrastruktur peneliti, tanpa sudo browser lease, tanpa toleransi konfirmasi lintas
-> entitas/objek orang lain, laporan final karya hunter sendiri, submit dan fee
-> keputusan operator. Placeholder $YOUR_* upstream tidak runnable dan tidak boleh
-> diisi dengan infrastruktur/kredensial apa pun tanpa persetujuan eksplisit the operator.
+> OPERATOR GATE OVERRIDE:
+> This skill is a method reference, not authorization. The operator gate wins any conflict:
+> only operator-approved projects, partial profiles are passive-reading only, no auto-submit/
+> auto-report, no fees/disclosure/mainnet/external contact, credentials are never
+> written to any file, including private archives, no tokened callbacks to
+> researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
+> entities or other people's objects, the final report is the hunter's own work, and submission
+> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.

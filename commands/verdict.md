@@ -1,13 +1,13 @@
 ---
 name: verdict
-description: Verifikasi kandidat, naik kelas atau gugur
+description: Candidate verification, advance or fall
 ---
 
-# /verdict — Verifikasi kandidat, naik kelas atau gugur
+# /verdict — Candidate verification, advance or fall
 
-Baca dan ikuti skill `skills/verdict/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/verdict/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Serang kandidat secara independen: coba gugurkan klaimnya. Output: VERIFIED, LEAD, PARKIR-gate, atau DISCARDED dengan cakupan bukti yang eksplisit.
+Attack the candidate independently: try to kill its claim. Output: VERIFIED, LEAD, GATE-PARKED, or DISCARDED with explicit evidence scope.
 
 ## Gate (non-negotiable)
 

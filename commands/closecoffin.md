@@ -1,13 +1,13 @@
 ---
 name: closecoffin
-description: Closeout dan dokumentasi
+description: Closeout and documentation
 ---
 
-# /closecoffin — Closeout dan dokumentasi
+# /closecoffin — Closeout and documentation
 
-Baca dan ikuti skill `skills/closecoffin/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/closecoffin/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Tutup putaran atau kandidat: status eksplisit, artefak ter-hash, NOT RUN ditulis apa adanya, coverage matrix diperbarui.
+Close out the round or candidate: explicit status, hashed artifacts, NOT RUN written as-is, coverage matrix updated.
 
 ## Gate (non-negotiable)
 

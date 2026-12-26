@@ -1,17 +1,17 @@
 ---
 name: dupecheck
-description: Cek duplikat dan known issue sebelum kandidat naik kelas; fase mdpsec (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). Operator gate selalu menang atas isi skill ini.
+description: Duplicate and known-issue check before a candidate advances; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
 ---
 
-> OVERRIDE GATE OPERATOR :
-> Skill ini referensi metode, bukan otorisasi. Konflik apa pun dimenangkan operator gate:
-> hanya project yang the operator setujui, profil parsial baca pasif, tanpa auto-submit/
-> auto-report, tanpa fee/disclosure/mainnet/kontak eksternal, kredensial tidak pernah
-> ditulis di file mana pun termasuk arsip privat, tanpa callback bertoken ke
-> infrastruktur peneliti, tanpa sudo browser lease, tanpa toleransi konfirmasi lintas
-> entitas/objek orang lain, laporan final karya hunter sendiri, submit dan fee
-> keputusan operator. Placeholder $YOUR_* upstream tidak runnable dan tidak boleh
-> diisi dengan infrastruktur/kredensial apa pun tanpa persetujuan eksplisit the operator.
+> OPERATOR GATE OVERRIDE:
+> This skill is a method reference, not authorization. The operator gate wins any conflict:
+> only operator-approved projects, partial profiles are passive-reading only, no auto-submit/
+> auto-report, no fees/disclosure/mainnet/external contact, credentials are never
+> written to any file, including private archives, no tokened callbacks to
+> researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
+> entities or other people's objects, the final report is the hunter's own work, and submission
+> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> not be filled with any infrastructure or credentials without the operator's explicit approval.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../ADAPTATION.md). Never commit secrets.

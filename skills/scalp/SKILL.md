@@ -1,14 +1,14 @@
 ---
 name: scalp
-description: Checklist audit smart contract lokal untuk tim operator, Slither dan Foundry fork, operator gate menang.
+description: Local smart contract audit checklist with Slither and Foundry forks; the operator gate overrides.
 ---
 
 # GATE
-Baca pasif/local fork saja. Tanpa mainnet tx, submit, fee, disclosure. Mock hanya falsifikasi, PoC nyata tanpa mock naik kelas. Known/audit/upstream disaring dulu, duplicate-check sebelum READY.
-# Tool
-- Foundry: forge test --fork-url <rpc> (local fork saja)
-- Aderyn retired Nov 2026, jangan install.
-# Checklist pola
-Reentrancy, access control, oracle/manipulasi harga, upgradeability/proxy, rounding/desimal, signature replay, bridge message, liquidation, governance, MEV/sandwich, DoS gas, invariant akuntansi.
+Passive reading / local fork only. No mainnet transactions, submission, fees, or disclosure. Mocks are for falsification only; a real PoC without mocks is what advances. Screen known issues/audits/upstream first, duplicate-check before READY.
+# Tools
+- Foundry: forge test --fork-url <rpc> (local fork only)
+- Aderyn retired Nov 2026, do not install.
+# Pattern checklist
+Reentrancy, access control, oracle/price manipulation, upgradeability/proxy, rounding/decimals, signature replay, bridge messages, liquidation, governance, MEV/sandwich, gas DoS, accounting invariants.
 # Closeout
-Hash artefak, status eksplisit, NOT RUN ditulis, label dibatasi cakupan bukti.
+Artifact hashes, explicit status, NOT RUN written out, labels bounded by evidence scope.

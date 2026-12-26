@@ -1,13 +1,13 @@
 ---
 name: forgeproof
-description: PoC lokal dan bukti
+description: Local PoC and evidence
 ---
 
-# /forgeproof — PoC lokal dan bukti
+# /forgeproof — Local PoC and evidence
 
-Baca dan ikuti skill `skills/forgeproof/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/forgeproof/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Bangun proof of concept lokal tanpa mock untuk kandidat yang lolos triage. Mock hanya untuk falsifikasi. Output: PoC yang bisa diulang, hash artefak, dan batas klaim.
+Build a local proof of concept without mocks for a candidate that passed triage. Mocks are for falsification only. Output: a reproducible PoC, artifact hashes, and claim bounds.
 
 ## Gate (non-negotiable)
 

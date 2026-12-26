@@ -1,13 +1,13 @@
 ---
 name: bloodhound
-description: Recon dan pemetaan target
+description: Recon and target mapping
 ---
 
-# /bloodhound — Recon dan pemetaan target
+# /bloodhound — Recon and target mapping
 
-Baca dan ikuti skill `skills/bloodhound/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/bloodhound/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Petakan aset in-scope, permukaan serangan, dan coverage matrix. Output: daftar aset terverifikasi dari halaman resmi program, hipotesis awal teranking, dan yang belum tersentuh.
+Map in-scope assets, the attack surface, and the coverage matrix. Output: a verified asset list from the official program page, ranked initial hypotheses, and what remains untouched.
 
 ## Gate (non-negotiable)
 

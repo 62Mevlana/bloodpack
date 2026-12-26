@@ -1,13 +1,13 @@
 ---
 name: gatekeeper
-description: Cek scope dan gate sebelum gas
+description: Scope and gate check before going in
 ---
 
-# /gatekeeper — Cek scope dan gate sebelum gas
+# /gatekeeper — Scope and gate check before going in
 
-Baca dan ikuti skill `skills/gatekeeper/SKILL.md` (juga `skills/bloodpack-core/SKILL.md` untuk workflow keseluruhan), lalu jalankan tugas berikut pada target yang operator sebutkan.
+Read and follow the skill `skills/gatekeeper/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Verifikasi scope, rules, severity, fee, KYC, dan larangan dari halaman resmi program sebelum pengujian apa pun. Output: profil program dan keputusan lanjut/parkir per aset.
+Verify scope, rules, severity, fees, KYC, and prohibitions from the official program page before any testing. Output: a program profile and a go/park decision per asset.
 
 ## Gate (non-negotiable)
 
