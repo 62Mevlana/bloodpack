@@ -1,9 +1,9 @@
 ---
 name: ghostwalk
-description: Official-page browser walk: lightweight headless browser, scope context, and browser walk; mdpsec browser phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
+description: Official-page browser walk: lightweight headless browser, scope context, and browser walk. The operator gate always overrides this skill.
 ---
 
-# ghostwalk
+# Ghostwalk
 
 
 ## Headless browser tool
@@ -26,7 +26,7 @@ description: Official-page browser walk: lightweight headless browser, scope con
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -55,7 +55,7 @@ Read only. Take no action. Wait for your next prompt, which contains your actual
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 

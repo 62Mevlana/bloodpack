@@ -1,6 +1,6 @@
 ---
 name: bloodhound
-description: Recon and attack-surface mapping of in-scope targets; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
+description: Recon and attack-surface mapping of in-scope targets. The operator gate always overrides this skill.
 ---
 
 > OPERATOR GATE OVERRIDE:
@@ -10,7 +10,7 @@ description: Recon and attack-surface mapping of in-scope targets; mdpsec phase 
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -272,7 +272,7 @@ $YOUR_HUNT_BIN/hunt-phase-event finish \
 
 ---
 
-## Adopted: coverage ledger before hunting
+## Coverage ledger before hunting
 
 Map the target into units — contract/module/route × trust boundary × bug
 class — and keep a ledger in the program workspace: unit, reviewer or agent,
@@ -281,19 +281,17 @@ proceeds so no surface is skipped and parallel agents never redo each
 other's units. Funds at risk first: bridge and staking contracts hold the
 most value, so they carry the Critical tier. Review tracks worth naming
 explicitly: bridge/message validation, staking/accounting, token migration,
-upgrade proxies, access control, signatures. Pattern paraphrased from
-cloudflare/security-audit-skill (MIT).
+upgrade proxies, access control, signatures.
 
-## Adopted: entry points to sinks
+## Entry points to sinks
 
 Start from every entry point that changes state or accepts untrusted input —
 external/public functions, HTTP routes, message handlers, deserializers,
 signing and verification endpoints — and trace each one to its sinks: state
 writes, transfers, external calls, HTML rendering, CPU-heavy verification.
-Bugs live on those paths, not in dead code. Pattern paraphrased from
-trailofbits/skills entry-point analysis (CC-BY-SA-4.0).
+Bugs live on those paths, not in dead code.
 
-## Adopted: authorization oracle and endpoint coverage
+## Authorization oracle and endpoint coverage
 
 For own-account web/API work, record each endpoint as
 `endpoint | method | authn | authz enforced? | evidence`. Prove IDOR/BOLA
@@ -301,9 +299,8 @@ with an oracle: an endpoint that correctly enforces ownership establishes
 that the object ID is valid-but-foreign; the suspect endpoint returning or
 acting on it is then the boundary break. Control account A versus test
 account B, own accounts only. Access to a public object is not a finding.
-Pattern paraphrased from fennih/hunterkit (MIT).
 
-## Adopted: WSTG coverage ledger for permitted live tests
+## WSTG coverage ledger for permitted live tests
 
 Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. The ledger records permitted own-account tests and `NOT RUN` categories; it never authorizes a test.
 
@@ -315,7 +312,6 @@ which surfaces were actually covered and which were `NOT RUN` for gate
 reasons. Surface reminders apply only inside a permitted own-account live
 test: verb tampering, content-type confusion, mass assignment, and old API
 versions are each separate live methods requiring explicit official
-permission for that exact method and asset. Categories paraphrased from
-OWASP/wstg (CC BY-SA 4.0); active-recon steps such as subdomain bruteforce,
+permission for that exact method and asset. Active-recon steps such as subdomain bruteforce,
 port scans, and scanner sweeps are rejected unless official rules explicitly
 permit that exact method, and even then stay minimal and non-destructive.

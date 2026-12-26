@@ -73,9 +73,7 @@ Copy `commands/` into your harness command directory (e.g. `.claude/commands/`, 
 | `ghostwalk` | `skills/ghostwalk/SKILL.md` |
 | `closecoffin` | `skills/closecoffin/SKILL.md` |
 
-The phase skills are adapted from [mdpsec/bug-bounty-hunting-prompts](https://github.com/mdpsec/bug-bounty-hunting-prompts) (MIT, legacy/frozen), each carrying an operator-gate header that always overrides the skill body.
-
-Adopted patterns are paraphrased in our own words, never copied, with sources credited in each skill: EV program selection (tinmarino/vimfiles, MIT), variant analysis, differential review, entry-point tracing and non-EVM checklists (trailofbits/skills, CC-BY-SA-4.0), coverage ledger (cloudflare/security-audit-skill, MIT), six-gate falsification (riomulyadi/bug-slop and donirmdhn42/exploit-researcher, MIT), authorization oracle and signing anatomy (fennih/hunterkit, MIT), severity calibration (bugcrowd/vulnerability-rating-taxonomy, Apache-2.0), WSTG/ASVS/CheatSheet taxonomy (OWASP, CC-BY-SA 4.0), SCSVS IDs (ComposableSecurity, CC BY-SA 4.0), DeFi per-protocol checklist (mariano-aguero/solidity-security-audit-skill, MIT), deployed-source verification (caballian/evm-security-hunter, MIT), SaaS/BaaS checklist (ApikurRahamanMolla/software-security-guard, MIT), do-not-submit filter (elementalsouls/Claude-BugHunter, shaniidev/bug-reaper, MIT). The pattern set was reviewed via aldi-pranata/bug-bounty-hunt-skill (no license; paraphrased only, no text copied).
+Each phase skill carries an operator-gate header that always overrides the skill body.
 
 ---
 

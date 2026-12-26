@@ -1,6 +1,6 @@
 ---
 name: closecoffin
-description: Round/candidate closeout and documentation; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
+description: Round/candidate closeout and documentation. The operator gate always overrides this skill.
 ---
 
 > OPERATOR GATE OVERRIDE:
@@ -10,7 +10,7 @@ description: Round/candidate closeout and documentation; mdpsec phase (mdpsec/bu
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -30,7 +30,7 @@ You also do not hunt. If the audit surfaces an untested Tier 1 shape, it goes in
 ## Resources
 `$YOUR_RESOURCE_GUIDE` for tooling. You need almost none of it.
 
-**Read `$YOUR_HELPERS_ROOT/report-format.md` now.** It is the canonical public workflow format. Close-out validates that format and preserves original finding attribution; it never claims that Phase 03 discovered a finding.
+**Read `$YOUR_HELPERS_ROOT/report-format.md` now.** It is the canonical public workflow format. Close-out validates that format and preserves original finding provenance; it never claims that Phase 03 discovered a finding.
 
 ## Target
 - **Domain**: {{target}}
@@ -242,21 +242,21 @@ python3 "$MISSING_REPORTS" . > "$R/closeout-missing-reports.txt" || true
 cat "$R/closeout-missing-reports.txt"
 ```
 
-Fix only structural defects supported by existing files: add an omitted heading, normalise a severity line, or fill `Component findings` from its angle file. **Do not invent Impact, evidence, attribution, or finding content.** If Impact is weak, flag it in the ledger under `Needs evidence before triage`.
+Fix only structural defects supported by existing files: add an omitted heading, normalise a severity line, or fill `Component findings` from its angle file. **Do not invent Impact, evidence, provenance, or finding content.** If Impact is weak, flag it in the ledger under `Needs evidence before triage`.
 
-If a confirmed medium-or-above finding has no report, reconstruct it only when existing angle and evidence files support every canonical section. Original attribution is mandatory:
+If a confirmed medium-or-above finding has no report, reconstruct it only when existing angle and evidence files support every canonical section. Original provenance is mandatory:
 
 - `raw/phase02-provenance.json` must provide Phase 02 central-writer phase, provider, model, and effort.
 - For orchestrator findings, use the recorded stage from the angle file.
 - For delegated findings, include the lead ID and its `determined_by` identity from `raw/leads.jsonl` verbatim in `Found by`.
 - Add `report recovered by phase-03-closeout` to `Found by` so recovery is transparent.
-- If exact source attribution is unavailable, do not guess and do not stamp Phase 03. Leave the item in `closeout-missing-reports.txt`, notify the user, and record the blocker in `CLOSEOUT.md`.
+- If exact source provenance is unavailable, do not guess and do not stamp Phase 03. Leave the item in `closeout-missing-reports.txt`, notify the user, and record the blocker in `CLOSEOUT.md`.
 
-After writing the complete missing report, stamp it from the saved Phase 02 identity in a subshell. Replace `<source attribution>` with the exact orchestrator stage or delegated lead identity:
+After writing the complete missing report, stamp it from the saved Phase 02 identity in a subshell. Replace `<source provenance>` with the exact orchestrator stage or delegated lead identity:
 
 ```bash
 REPORT_TO_RECOVER="reports/REPORT-NN.md"
-SOURCE_ATTRIBUTION="<source attribution>; report recovered by phase-03-closeout"
+SOURCE_PROVENANCE="<source provenance>; report recovered by phase-03-closeout"
 PROV="$R/phase02-provenance.json"
 
 if jq -e '.phase=="phase-02-sweep" and (.provider|length)>0 and (.model|length)>0 and (.effort|length)>0' "$PROV" >/dev/null 2>&1; then
@@ -266,7 +266,7 @@ if jq -e '.phase=="phase-02-sweep" and (.provider|length)>0 and (.model|length)>
     export YOUR_MODEL=$(jq -r '.model' "$PROV")
     export YOUR_EFFORT=$(jq -r '.effort' "$PROV")
     . $YOUR_HELPERS_ROOT/bin/provenance.sh
-    stamp_report "$REPORT_TO_RECOVER" "$SOURCE_ATTRIBUTION"
+    stamp_report "$REPORT_TO_RECOVER" "$SOURCE_PROVENANCE"
   )
 else
   echo "ERROR: exact Phase 02 provenance unavailable; do not attribute report to Phase 03"
@@ -315,7 +315,7 @@ else
 fi
 ```
 
-Completion record proves Stage C reviewed exact current report bytes. Report provenance belongs at creation time. Closeout may recover missing provenance only from saved Phase 02 metadata, and must preserve original finding attribution.
+Completion record proves Stage C reviewed exact current report bytes. Report provenance belongs at creation time. Closeout may recover missing provenance only from saved Phase 02 metadata, and must preserve original finding provenance.
 
 If `CURRENT_REPORT_SHA256` differs from `REPORT_SHA_AT_CLOSEOUT_START`, closeout changed report content. It must invalidate old completion record, validate reports, rerun Stage C over current reports and existing Phase 02 evidence, recompute digest, then rewrite `raw/stage-c-complete.json`. Do not send new target traffic. Review every current report against all confirmed/partial angles, `raw/leads.jsonl`, chain events, identity-object map, and existing scale evidence. Each report needs concrete `## Chain value`, including `standalone` when no supported combination exists. If existing evidence cannot answer a chain question, record gap in `RECON-NOTES.md`; do not invent result or completion record.
 
@@ -674,7 +674,7 @@ After successful verification, edit the Phase 02 listener and browser release cl
 - Do NOT triage. No So-What test, no REPORT / RECON NOTE / DROP buckets, no severity recalibration. P06 and P09 own all of it and both do it better with fresh eyes.
 - Do NOT rewrite a weak Impact section into a stronger claim. Flag it and move on.
 - Do NOT delete or downgrade a report. If it is wrong, downstream will say so, and a report deleted here leaves no record that the angle was ever worked.
-- Do NOT stamp a finding as Phase 03. Recover original Phase 02 attribution from recorded metadata or leave it blocked.
+- Do NOT stamp a finding as Phase 03. Recover original Phase 02 provenance from recorded metadata or leave it blocked.
 - Do NOT test anything. An untested Tier 1 shape is a note, not an invitation.
 - Do NOT manufacture Stage C proof when sweep skipped it and closeout did not change reports. If closeout changes report content, rerun Stage C against existing evidence as required above; never send new target traffic.
 - Do NOT release profiles before `CLOSEOUT.md` and `RECON-NOTES.md` are both written.
@@ -809,7 +809,7 @@ $YOUR_HUNT_BIN/hunt-phase-event finish \
 
 ---
 
-## Adopted: coverage-limits section, always explicit
+## Coverage-limits section, always explicit
 
 Every closeout report states what was NOT checked, alongside gate result,
 verified scope, repos reviewed with commit hashes, coverage-ledger summary,
@@ -818,18 +818,17 @@ severity, prerequisites, proof status, and suggested fix. Disproved leads
 are listed with reasons. A report without a coverage-limits section is
 claiming more than it proved.
 
-## Adopted: taxonomy IDs on findings
+## Taxonomy IDs on findings
 
 Tag findings with stable taxonomy IDs where they exist — SCSVS requirement
 IDs for contracts, versioned WSTG scenario IDs for web, SOL-0XX-style IDs
 for Solana — so triagers can see the methodology and duplicates are easier
 to spot. Cite the requirement the code violates as the expected behavior,
-and the matching OWASP CheatSheet control as the suggested fix. Draft
+and the matching CheatSheet control as the suggested fix. Draft
 structure: impact-led title, one bug per report, clean-session repro,
-verbatim evidence. Patterns paraphrased from ComposableSecurity/SCSVS
-(CC BY-SA 4.0), OWASP/wstg and OWASP/CheatSheetSeries (CC-BY-SA 4.0).
+verbatim evidence.
 
-## Adopted: odds in the closeout
+## Odds in the closeout
 
 Closeout carries the same numbers verdict produced: acceptance odds in
 percent, realistic payout range calibrated to disclosed reports of the same

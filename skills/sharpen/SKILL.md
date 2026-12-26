@@ -1,9 +1,9 @@
 ---
 name: sharpen
-description: Hypothesis and report triage plus an independent triage gate; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
+description: Hypothesis and report triage plus an independent triage gate. The operator gate always overrides this skill.
 ---
 
-# sharpen
+# Sharpen
 
 
 ## Triage phase
@@ -15,7 +15,7 @@ description: Hypothesis and report triage plus an independent triage gate; mdpse
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -94,7 +94,7 @@ Before writing any `REPORT-stray-*`, compare the phase-log finding against the f
 
 For a stray finding that PASSES the So-What test: do NOT edit the phase log (logs stay read-only). Write a new report file at reports/ root named `REPORT-stray-<phase-slug>.md` capturing the finding (angle, evidence, impact, raw-file refs from the log), then immediately run `stamp_report reports/REPORT-stray-<phase-slug>.md "orchestrator, phase-06 stray recovery from <source phase log>"`. Process it through Step 2/Step 3 exactly like any other DIG. Note in its Reason line that it was recovered from a hunt phase log.
 
-A stray finding that does not yet pass the So-What test gets the same stamped `REPORT-stray-*` file. Classify it `CANDIDATE-` only when it satisfies the prerequisite-resolution gate below; otherwise classify it `NA-` and move it to `NA-DISPROVED/`. This records the decision and attribution while keeping re-runs idempotent. Do not silently drop it.
+A stray finding that does not yet pass the So-What test gets the same stamped `REPORT-stray-*` file. Classify it `CANDIDATE-` only when it satisfies the prerequisite-resolution gate below; otherwise classify it `NA-` and move it to `NA-DISPROVED/`. This records the decision and provenance while keeping re-runs idempotent. Do not silently drop it.
 
 Idempotency: once a stray finding has a `REPORT-stray-*` file (prefixed DIG-/CANDIDATE-/MERGED- or moved to NA-DISPROVED/), it is covered. Do not create a second report for the same phase log on re-run.
 
@@ -232,7 +232,7 @@ $YOUR_HUNT_BIN/hunt-phase-event finish '{{platform}}' '{{handle}}' '{{target_nor
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -409,7 +409,7 @@ authority is measured.
   keys, and tokens whose only proven authority is low-value membership
   enumeration, low-cost quota use, or public-data access do not pass merely
   because they are live.
-- Billing attribution alone is not credential compromise of a Medium account or
+- Billing allocation alone is not credential compromise of a Medium account or
   tenant boundary. Grade the concrete abuse that is safely proven, including any
   material owner cost or service control, not the word `key` or `token`.
 - Preserve a live credential finding when its safely established authority itself
@@ -594,7 +594,7 @@ Check authoritative sources in this order:
 4. First-party client behavior, labels, access prompts, authentication directives, and sibling endpoint controls.
 5. Only as supporting context, first-party staff statements or reputable third-party descriptions. These cannot override current program policy, current first-party documentation, or live controls.
 
-Prefer current first-party sources. Record every material source in `P09-TRIAGE-GATE.md` with URL, page title, access date, exact quoted or closely paraphrased statement, and what it establishes. Save a bounded copy or screenshot in private evidence when the source is decisive or likely to change. If search results reveal relevant official documentation, open and read the source itself. Search-result snippets alone are not evidence.
+Prefer current first-party sources. Record every material source in `P09-TRIAGE-GATE.md` with URL, page title, access date, exact quoted or closely summarized statement, and what it establishes. Save a bounded copy or screenshot in private evidence when the source is decisive or likely to change. If search results reveal relevant official documentation, open and read the source itself. Search-result snippets alone are not evidence.
 
 Research the precise boundary, not merely whether the feature exists. Establish which actor or role may perform the action, which records and fields are intentionally visible, expected audience, object state, plan or tenant boundary, scale or pagination, and any consent or sharing prerequisite. Documentation that advertises a public directory, sharing feature, API, or action proves only that documented subset. It does not authorize hidden records, extra fields, bulk enumeration, another tenant's objects, inactive entries, internal identifiers, write access, or bypass of documented roles and consent. Conversely, lack of documentation alone does not prove a vulnerability.
 
@@ -1459,7 +1459,7 @@ and needs no later screenshot or video work.
 
 ---
 
-## Adopted: do-not-submit filter
+## Do-not-submit filter
 
 Before drafting anything, run the filter. Self-XSS, logout CSRF, missing
 security headers alone, clickjacking on non-sensitive pages, open redirect
@@ -1467,11 +1467,9 @@ alone, and theoretical-only attacks default to skip — they are findings
 only when chained impact is proven end to end. Calibrate the realistic
 payout against disclosed reports of the same class and program before
 investing proof-of-concept hours. Weak findings submitted for volume burn
-triage goodwill and duplicate budget. Pattern paraphrased from
-elementalsouls/Claude-BugHunter and shaniidev/bug-reaper (MIT), filtered
-through the operator gate.
+triage goodwill and duplicate budget.
 
-## Adopted: SaaS/BaaS checklist — Supabase and Firebase
+## SaaS/BaaS checklist — Supabase and Firebase
 
 Own-account or local only:
 
@@ -1487,6 +1485,4 @@ Own-account or local only:
 - Admin checks never client-only.
 
 A finding needs file or route, evidence, impact, fix, and a regression
-test. Secret values are never printed. Pattern paraphrased from
-ApikurRahamanMolla/software-security-guard (MIT); its quick-scan script was
-not installed or run.
+test. Secret values are never printed.

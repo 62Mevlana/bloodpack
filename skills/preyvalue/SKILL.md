@@ -3,7 +3,7 @@ name: preyvalue
 description: Expected-value program selection before any hunt; score candidates, verdict GO, TIMEBOX with a written kill criterion, or NO-GO. The operator gate overrides.
 ---
 
-# preyvalue — pick prey worth the blood
+# Preyvalue — pick prey worth the blood
 
 > OPERATOR GATE OVERRIDE:
 > This skill is a method reference, not authorization. The operator gate wins any
@@ -57,6 +57,3 @@ surface is only unauthenticated and heavily scanned, price that in.
 The score table and verdict go into the round report so the choice can be
 audited later. Re-score when scope, rewards, or competition change; a stale
 GO is how teams bleed weeks into dead programs.
-
-Pattern paraphrased from tinmarino/vimfiles bugbounty-program-selection
-(MIT); no text or code copied.

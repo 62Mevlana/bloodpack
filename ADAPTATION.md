@@ -1,10 +1,9 @@
 # ADAPTATION — making bloodpack run on your infrastructure
 
-bloodpack ships prompts, not infrastructure. The skills were adapted from a
-private setup that had its own controller, helper binaries, browser fleet,
-proxies, inboxes, and notification plumbing. None of that is in this repo.
-What you get is the method and the gates; what you must supply is everything
-the placeholders point at.
+bloodpack ships prompts, not infrastructure. This repo does not include a
+controller, helper binaries, browser fleet, proxies, inboxes, or notification
+plumbing. What you get is the method and the gates; what you must supply is
+everything the placeholders point at.
 
 Read this file before the first hunt. Skipping it is how an agent ends up
 inventing paths, helpers, and accounts mid-run.
@@ -36,7 +35,7 @@ inventing paths, helpers, and accounts mid-run.
   method and asset, operator-owned accounts/data only, non-destructive
   minimal proof, and stopping once proven. Silence or ambiguity means not
   allowed. Some phase skills assume authenticated live-testing
-  infrastructure inherited from upstream prompts; if the program does not
+  infrastructure; if the program does not
   explicitly permit the method, or you have not provisioned the helper,
   that phase is `NOT RUN` or `BLOCKED` — never improvised against
   production.
@@ -173,8 +172,8 @@ the operator sets them per session or the phases that need them report
 
 ## Controller and helper mapping
 
-The upstream setup had a private controller. Map its roles onto your own
-stack — or consciously do without, accepting procedural enforcement only:
+Map these roles onto your own stack — or consciously do without, accepting
+procedural enforcement only:
 
 | Role in the skills | You supply | If absent |
 |---|---|---|

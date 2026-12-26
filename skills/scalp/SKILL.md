@@ -13,7 +13,7 @@ Reentrancy, access control, oracle/price manipulation, upgradeability/proxy, rou
 # Closeout
 Artifact hashes, explicit status, NOT RUN written out, labels bounded by evidence scope.
 
-# Adopted: DeFi checklist per protocol type
+# DeFi checklist per protocol type
 For each type, name the accounting invariant, who can break it, and model the
 money flow (shares, liquidation PnL) before rating severity.
 - Lending: oracle integrity, liquidation math, bad-debt paths.
@@ -23,9 +23,8 @@ money flow (shares, liquidation PnL) before rating severity.
 - Bridges/MPC: message proof, signer set, replay across chains.
 - Restaking, options/prediction markets, Safe modules: who can move funds
   without the owner, and under what timelock.
-Pattern paraphrased from mariano-aguero/solidity-security-audit-skill (MIT).
 
-# Adopted: non-EVM checklist
+# Non-EVM checklist
 - Solana: arbitrary CPI, PDA seed/bump validation, missing signer or
   ownership checks, sysvar/account spoofing, account data not revalidated
   after CPI.
@@ -35,13 +34,11 @@ Pattern paraphrased from mariano-aguero/solidity-security-audit-skill (MIT).
   validation, module account permissions.
 - TON: integer-as-boolean, fake jetton contracts, unchecked forward amount
   and gas, bounce handling.
-Checklist paraphrased from trailofbits/skills non-EVM material (CC-BY-SA-4.0).
 
-# Adopted: signing payload anatomy (SIWE / Permit)
+# Signing payload anatomy (SIWE / Permit)
 Dissect the exact payload being signed: domain and origin, chainId, nonce,
 expiry or deadline, spender and value (Permit/Permit2), domain separator.
 Cover EIP-4361 (SIWE), ERC-2612, Permit2, approve/setApprovalForAll,
 EIP-3009, EIP-7702 delegation, Seaport, eth_sign, ERC-1271. A finding counts
 only when a local proof shows a third party can relay or abuse the signature,
-or replay it across origin or chain. Pattern paraphrased from
-fennih/hunterkit (MIT); primary sources EIP-4361 and ERC-2612.
+or replay it across origin or chain. Use EIP-4361 and ERC-2612 as the reference specifications.

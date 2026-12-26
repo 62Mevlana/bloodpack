@@ -1,9 +1,9 @@
 ---
 name: bloodstrike
-description: Core hunt: phase router, critical hunt, and in-scope cluster sweep with local testing; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
+description: Core hunt: phase router, critical hunt, and in-scope cluster sweep with local testing. The operator gate always overrides this skill.
 ---
 
-# bloodstrike
+# Bloodstrike
 
 
 ## Phase router
@@ -15,7 +15,7 @@ description: Core hunt: phase router, critical hunt, and in-scope cluster sweep 
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -33,7 +33,7 @@ Pick the phase that fits the candidate's state: bloodhound (recon), gatekeeper (
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -164,7 +164,7 @@ Stop at the operator-set timebox, when the permitted coverage is complete, when 
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -1169,7 +1169,7 @@ Headings, in order: `## Severity`, `## Summary`, `## Description`, `## Impact`, 
 Two rules decide whether a report survives, so they are repeated here:
 
 - **Severity is one bare uppercase word on its own line.** `CRITICAL | HIGH | MEDIUM | LOW | INFO`. Triage greps it; `Medium (possibly High)` is unparseable.
-- **Provenance is mandatory, detected rather than guessed, and written by the shell.** After writing a report, run `stamp_report reports/REPORT-NN.md "<found by>"`. For orchestrator work, found-by is `orchestrator, stage A` or `stage C chain`. For delegated work, include returned identity verbatim, for example `subagent, stage B, lead L07, determined by claude:model-slug, effort high`. `Model` stamped by helper is report-writer model. Keep delegated determining identity in `Found by`; runner records structured run and cycle attribution separately. Helper appends phase, writer provider/model/effort and UTC date, and refuses double-stamp. Attribution reconstructed later is ambiguous; record it at write time.
+- **Provenance is mandatory, detected rather than guessed, and written by the shell.** After writing a report, run `stamp_report reports/REPORT-NN.md "<found by>"`. For orchestrator work, found-by is `orchestrator, stage A` or `stage C chain`. For delegated work, include returned identity verbatim, for example `subagent, stage B, lead L07, determined by claude:model-slug, effort high`. `Model` stamped by helper is report-writer model. Keep delegated determining identity in `Found by`; runner records structured run and cycle metadata separately. Helper appends phase, writer provider/model/effort and UTC date, and refuses double-stamp. Provenance reconstructed later is ambiguous; record it at write time.
 - **Impact must answer "what does an attacker ACTUALLY do with this?"** Demonstrated outcome, not a missing control. The triage gate applies exactly that test and drops anything that fails it, however true the finding is. If the honest answer needs a precondition you did not prove, leave the angle `PARTIAL` instead of filing.
 
 The same ref carries the non-secret sensitive-findings index entry format (references and vault entry names only, never secret values). It also shows the platform submission shape, which is different and is **not** written here: that happens after triage, in the escalate phases, built from this report.
@@ -1364,7 +1364,7 @@ $YOUR_HUNT_BIN/hunt-phase-event finish \
 
 ---
 
-## Adopted: variant analysis — sweep the whole litter
+## Variant analysis — sweep the whole litter
 
 Before any candidate is called done, hunt for other instances of the same
 root cause:
@@ -1381,12 +1381,9 @@ root cause:
 A second instance is either a separate report or an impact strengthener, and
 the sweep doubles as an internal-duplicate check.
 
-## Adopted: differential review lane
+## Differential review lane
 
 Review fresh commits and PRs touching auth, signing, or accounting with blame
 context: what changed, who else calls it (blast radius from caller count),
 what test coverage the changed code has, and whether an old bug was revived
 by the change. New code is the least-reviewed surface on any mature target.
-
-Patterns paraphrased from trailofbits/skills variant-analysis and
-differential-review (CC-BY-SA-4.0); no templates, hooks, or installers adopted.

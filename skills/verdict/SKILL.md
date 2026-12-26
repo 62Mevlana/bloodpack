@@ -1,9 +1,9 @@
 ---
 name: verdict
-description: Independent candidate verification and pre-gate escalation; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
+description: Independent candidate verification and pre-gate escalation. The operator gate always overrides this skill.
 ---
 
-# verdict
+# Verdict
 
 
 ## Verify and escalate
@@ -15,7 +15,7 @@ description: Independent candidate verification and pre-gate escalation; mdpsec 
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -98,7 +98,7 @@ with explicit confirmation and bounded researcher-owned or reversible state;
 never replay a stale, released, peer, or victim-only capture. Record the flow
 index and any response in the finding evidence.
 
-First-report attribution is immutable. Preserve `## Origin provenance` in `ESCALATION-LOG.md` exactly as inherited from v1 through Phase 07. Never replace it with Phase 08 or the latest editor model, and never expose internal attribution in platform submission `report.md`.
+First-report provenance is immutable. Preserve `## Origin provenance` in `ESCALATION-LOG.md` exactly as inherited from v1 through Phase 07. Never replace it with Phase 08 or the latest editor model, and never expose internal provenance in platform submission `report.md`.
 
 Initialize provenance only for separate spin-off reports first created by this phase:
 
@@ -260,7 +260,7 @@ When all escalation sub-agents are done:
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -442,7 +442,7 @@ Then run the dispatcher completion hook appended below. Do not close the worker 
 
 ---
 
-## Adopted: six-gate falsification (REJECT / HOLD / PASS)
+## Six-gate falsification (REJECT / HOLD / PASS)
 
 Final gate before odds or any submit decision. The verdict is exactly one of
 REJECT, HOLD, or PASS — no fourth state to hide in:
@@ -467,10 +467,9 @@ REJECT, HOLD, or PASS — no fourth state to hide in:
 
 Keep a hypothesis log per lane: hypothesis, surface, test, evidence, verdict,
 duplicate sources checked, next proof needed. Scanner output is a lead, never
-a finding. Patterns paraphrased from riomulyadi/bug-slop (MIT) and
-donirmdhn42/exploit-researcher (MIT); no scripts installed or run.
+a finding.
 
-## Adopted: odds and realistic payout, stated before submit
+## Odds and realistic payout, stated before submit
 
 Before the operator decides, state acceptance odds in percent and a realistic
 payout range, calibrated against disclosed reports of the same class in the
@@ -479,12 +478,11 @@ valid-percent (chance triage accepts it as real) separate from paid-percent
 (chance cash actually lands). Confidence in the bug and chance of winning the
 bounty are different numbers; never blend them.
 
-## Adopted: severity calibration before nominal class
+## Severity calibration before nominal class
 
 Rate by proven impact in context, not by bug-class name: the same IDOR ranges
 from Low to Critical depending on the data or action reached. Map class to
 variant to CWE/CVSS-style reasoning, then apply the program's own table and
 exclusions — external taxonomy never sets the payout. Downgrade for elevated
 privileges, uncommon user interaction, and external dependency failure, and
-say so explicitly. Pattern paraphrased from bugcrowd/vulnerability-rating-taxonomy
-(Apache-2.0) and fennih/hunterkit (MIT).
+say so explicitly.

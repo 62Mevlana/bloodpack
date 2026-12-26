@@ -1,6 +1,6 @@
 ---
 name: forgeproof
-description: Local evidence/PoC validation and escalation; mdpsec phase (mdpsec/bug-bounty-hunting-prompts, MIT, legacy/frozen). The operator gate always overrides this skill.
+description: Local evidence/PoC validation and escalation. The operator gate always overrides this skill.
 ---
 
 > OPERATOR GATE OVERRIDE:
@@ -10,7 +10,7 @@ description: Local evidence/PoC validation and escalation; mdpsec phase (mdpsec/
 > written to any file, including private archives, no tokened callbacks to
 > researcher infrastructure, no sudo browser lease, no tolerance for confirmation across
 > entities or other people's objects, the final report is the hunter's own work, and submission
-> and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
+> and fees are the operator's decision. Template $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
 > Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
@@ -69,7 +69,7 @@ Classification catalog: `{{classification_catalog_path}}`
 For Bugcrowd, select one exact complete VRT leaf. When leaf has P1-P5 priority, that priority is authoritative for final severity: P1 = Critical, P2 = High, P3 = Medium, P4 = Low, P5 = Informational. Never write High for P3, Medium for P2, or any other scored-leaf mismatch. When best exact or closest honest leaf has `priority: null`, keep that leaf and set severity from concrete proven impact. Record whether match is `exact` or `closest-honest` and state a clear impact-based severity rationale. Never choose a less honest scored leaf only to obtain priority. HackerOne severity remains evidence-based under HackerOne rules and is unaffected by Bugcrowd VRT logic.
 Classification system: `{{classification_name}}`
 
-First-report attribution is immutable. Read `## Provenance` from each original report in `v1/` before validation. Preserve that block verbatim under `## Origin provenance` in private `v2/ESCALATION-LOG.md`. Never replace origin with Phase 07 or validator model. Do not put internal phase, provider, model, effort, or lead identifiers into platform submission `v2/report.md`. If original report lacks provenance, write `[PROVENANCE-GAP: origin missing from v1 report]` in `ESCALATION-LOG.md`; do not guess.
+First-report provenance is immutable. Read `## Provenance` from each original report in `v1/` before validation. Preserve that block verbatim under `## Origin provenance` in private `v2/ESCALATION-LOG.md`. Never replace origin with Phase 07 or validator model. Do not put internal phase, provider, model, effort, or lead identifiers into platform submission `v2/report.md`. If original report lacks provenance, write `[PROVENANCE-GAP: origin missing from v1 report]` in `ESCALATION-LOG.md`; do not guess.
 
 Knowledge base (historical report outcomes + per-class technique refs; sub-agents MUST consult before escalating):
 - `$YOUR_REFERENCE_ROOT/hunt-examples-INDEX.md`; points to per-surface historical reports, including rejected claims. Check Status and triage activity before reusing a pattern. The finding's bug class is known here, so use the current per-surface table of contents to find its category anchor rather than reading the whole file. Counts in anchors change when reports are added.
