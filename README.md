@@ -8,8 +8,6 @@
 
 `bloodpack` is a skill pack and slash-command arsenal for **cybersecurity bug bounty hunting with AI agents**. Drop it into any CLI harness that reads `SKILL.md` files and markdown commands — Muse, Codex, and friends — and your agent stops wandering and starts hunting with discipline: verified scope, default-local proof, honest verdicts.
 
-The names are savage. The gates are more savage.
-
 ---
 
 ## 🔧 Setup — adapt before you hunt
