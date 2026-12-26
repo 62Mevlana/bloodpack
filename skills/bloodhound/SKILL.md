@@ -12,6 +12,7 @@ description: Recon and attack-surface mapping of in-scope targets; mdpsec phase 
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
@@ -68,7 +69,9 @@ for file in subdomains-all.txt probe-hosts.txt live-hosts-context.txt live-hosts
 
 If `raw/mobile-handoff/import-manifest.json` exists, read its bounded seeds and packages. Add concrete hosts, routes, methods, auth hints, object references, and sinks to `raw/operation-candidates.jsonl` with `source: "mobile-static"`. These are P02 hypotheses. Do not validate them here.
 
-## 3. Bounded live-host map
+## 3. Bounded live-host map (only by explicit scope permission)
+
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Automated host probing, subdomain enumeration against live DNS, httpx requests, and browser route driving below are live methods: run each only if official rules explicitly permit that exact method on those exact hosts. A wildcard listing alone does not authorize automated probing of every host. Without explicit permission, build the map from the official scope text, public docs/code, and already-collected inventory only, and record probing as `NOT RUN`.
 
 P00 does not run Amass, Naabu, Gau, DNSx, Nuclei, GitHub scanning, default-credential checks, or broad wordlist fuzzing.
 
@@ -95,9 +98,11 @@ fi
 [ "$SURFACE" = wildcard ] || { printf '%s\n' "$TARGET" | cat - "$YOUR_TARGET_ROOT/raw/scope-hosts.txt" | sort -u > "$YOUR_TARGET_ROOT/raw/scope-hosts.tmp"; mv "$YOUR_TARGET_ROOT/raw/scope-hosts.tmp" "$YOUR_TARGET_ROOT/raw/scope-hosts.txt"; }
 ```
 
-## 4. Shallow unauthenticated browser map
+## 4. Shallow unauthenticated browser map (only by explicit scope permission)
 
-Acquire one managed flow-capable profile. Visit only 3 to 6 routes, prioritizing the application root, signup, login, reset, account, and API entry points. This is route and sibling discovery only. Do not explore every menu or test any vulnerability.
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Visiting target routes to map them is live testing even when unauthenticated. Without explicit permission for that browsing/probing method on those exact hosts, read only official program/documentation pages and existing evidence.
+
+Only under the explicit live-browsing permission above, acquire one managed flow-capable profile and visit the minimum permitted routes needed for the map. Prioritize official scope/documentation and existing evidence first. This is route discovery only: no login, account creation, form submission, upload, state-changing action, or vulnerability testing in this phase.
 
 ```bash
 if [ -s "$YOUR_TARGET_ROOT/raw/live-hosts.txt" ]; then
@@ -108,12 +113,12 @@ if [ -s "$YOUR_TARGET_ROOT/raw/live-hosts.txt" ]; then
     RECON_CDP=$((YOUR_CDP_BASE_PORT + RECON_PROFILE))
     timeout 420 python3 "$YOUR_HELPERS_ROOT/browser-recon.py" drive --cdp-port "$RECON_CDP" --scope-hosts "$YOUR_TARGET_ROOT/raw/scope-hosts.txt" --live-hosts "$YOUR_TARGET_ROOT/raw/live-hosts.txt" --surface "$SURFACE" --apex "$APEX" --routes-output "$YOUR_TARGET_ROOT/raw/recon-routes.txt" --min-routes 3 --max-routes 6 --settle-seconds 2 --post-seconds 1 --captcha-timeout 10 || true
     MD=$YOUR_MITMDUMP
-    sudo -u "$YOUR_BROWSER_USER" "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${RECON_PROFILE}/current.flow" > "$YOUR_TARGET_ROOT/raw/recon-flow-summary.txt" 2>/dev/null || true
-    sudo -u "$YOUR_BROWSER_USER" "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${RECON_PROFILE}/current.flow" -s /dev/stdin <<'PY' | sort -u > "$YOUR_TARGET_ROOT/raw/recon-endpoints-all.txt"
+    "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${RECON_PROFILE}/current.flow" > "$YOUR_TARGET_ROOT/raw/recon-flow-summary.txt" 2>/dev/null || true
+    "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${RECON_PROFILE}/current.flow" -s /dev/stdin <<'PY' | sort -u > "$YOUR_TARGET_ROOT/raw/recon-endpoints-all.txt"
 def request(flow):
     print(f'{flow.request.method} {flow.request.pretty_url}')
 PY
-    sudo -u "$YOUR_BROWSER_USER" "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${RECON_PROFILE}/current.flow" -s /dev/stdin <<'PY' | sort -u > "$YOUR_TARGET_ROOT/raw/recon-endpoints-status-all.txt"
+    "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${RECON_PROFILE}/current.flow" -s /dev/stdin <<'PY' | sort -u > "$YOUR_TARGET_ROOT/raw/recon-endpoints-status-all.txt"
 def response(flow):
     print(f'{flow.response.status_code} {flow.request.method} {flow.request.pretty_url}')
 PY
@@ -124,9 +129,9 @@ PY
 fi
 ```
 
-Build `functional-sibling-candidates.txt` from hosts in `recon-endpoints-all.txt` and `recon-routes.txt`. Review redirects, form actions, XHR, fetch, WebSocket, and visible links. Add only evidence-backed first-party siblings to `functional-sibling-hosts.tsv` as `host<TAB>role<TAB>flow evidence`. Ignore analytics, captcha, CDN, payment, support, and identity providers.
+Record evidence-backed first-party siblings only as candidates in `functional-sibling-hosts.tsv` (`host<TAB>role<TAB>flow evidence<TAB>official-scope status`). Flow evidence does not make a sibling in scope. Ignore analytics, captcha, CDN, payment, support, and identity providers.
 
-After review, merge the first column of `functional-sibling-hosts.tsv` into `scope-hosts.txt`, then rerun both `browser-recon.py filter` commands against the preserved `recon-endpoints-all.txt` and `recon-endpoints-status-all.txt`. This second filter is authoritative because it includes reviewed siblings.
+Do not merge sibling candidates into `scope-hosts.txt` on flow evidence. Add a sibling only after verifying that official scope explicitly names it or a stated wildcard covers it; record the quoted scope text. Keep all other siblings in the candidate file and do not probe, log in, register, or test them.
 
 ## 5. Minimal JS and operation inventory
 
@@ -298,14 +303,19 @@ acting on it is then the boundary break. Control account A versus test
 account B, own accounts only. Access to a public object is not a finding.
 Pattern paraphrased from fennih/hunterkit (MIT).
 
-## Adopted: WSTG coverage ledger for live tests
+## Adopted: WSTG coverage ledger for permitted live tests
+
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. The ledger records permitted own-account tests and `NOT RUN` categories; it never authorizes a test.
 
 Every own-account live-test report carries a ledger over the 12 WSTG
 categories (INFO, CONF, IDNT, ATHN, AUTHZ, SESS, INPV, ERRH, CRYP, BUSL,
 CLNT, APIT), each marked checked-clean, candidate, or not-applicable, with
 evidence. Cite WSTG IDs with their version. "Blocked" must always state
-which surfaces were actually covered. Surface reminders while testing own
-accounts: verb tampering, content-type confusion, mass assignment, old API
-versions without the fix. Categories paraphrased from OWASP/wstg
-(CC BY-SA 4.0); active-recon steps such as subdomain bruteforce, port scans,
-and scanner sweeps are rejected by the operator gate.
+which surfaces were actually covered and which were `NOT RUN` for gate
+reasons. Surface reminders apply only inside a permitted own-account live
+test: verb tampering, content-type confusion, mass assignment, and old API
+versions are each separate live methods requiring explicit official
+permission for that exact method and asset. Categories paraphrased from
+OWASP/wstg (CC BY-SA 4.0); active-recon steps such as subdomain bruteforce,
+port scans, and scanner sweeps are rejected unless official rules explicitly
+permit that exact method, and even then stay minimal and non-destructive.

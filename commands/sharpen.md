@@ -7,14 +7,13 @@ description: Hypothesis triage
 
 Read and follow the skill `skills/sharpen/SKILL.md` (plus `skills/bloodpack-core/SKILL.md` for the overall workflow), then run the following task on the target the operator names.
 
-Screen hypotheses: known issues, audits, and upstream first. Output: hypotheses worth dissecting, discarded ones with reasons, and gate-parked ones.
+Screen hypotheses: known issues, audits, and upstream first. Fresh live reproduction only under the explicit-scope condition below; otherwise use local or existing evidence and record the limit. Output: hypotheses worth dissecting, discarded ones with reasons, and gate-parked ones.
 
 ## Gate (non-negotiable)
 
 - Official program scope only. Anything outside verified scope is out of bounds, even if related or reachable.
-- Local testing only: local models, unit/fuzz/invariant tests, local forks. No mainnet transactions, signing, or deploys.
+- Default to local/passive work. Live testing—including production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction—is allowed only when the official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep it non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Never access other people's data. No mainnet transactions, signing, or deploys.
 - No auto-submit, no submission fees or deposits, no public disclosure, no external contact without the operator's separate explicit decision.
-- No production scanning, no logging into targets, no accessing other people's data.
 - Reports are the human hunter's own original work. The agent helps research, verify facts, structure, and review drafts; it does not produce paste-ready reports to submit as the hunter's own, and never disguises authorship.
 - Credentials and secrets (passwords, tokens, cookies, API keys, TOTP seeds, recovery codes, seed phrases, private keys) never go into chat, files, archives, logs, screenshots, or reports. Reference only the operator vault entry name, never its value; disposable test accounts are recreated by the operator or triage.
 - "Stop" means stop immediately.

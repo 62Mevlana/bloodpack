@@ -10,6 +10,7 @@ description: Expected-value program selection before any hunt; score candidates,
 > conflict: only operator-approved projects, no auto-submit/auto-report, no
 > fees/deposits/disclosure/mainnet/external contact, secrets never written to any
 > file. Scoring a program never approves hunting it; the operator decides.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 ## Score before you stalk
 

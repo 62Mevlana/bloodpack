@@ -9,7 +9,9 @@
 #   2. No unfilled $YOUR_* / <YOUR_*> placeholders remain in commands/
 #      and skills/ (skipped with --allow-placeholders, which exists only
 #      for linting the pristine pack as shipped).
-#   3. Gate text is present in every command and in bloodpack-core.
+#   3. Gate and live-testing-condition text is present in every command,
+#      every skill, and bloodpack-core; no finding quotas or
+#      non-owned-object confirmation instructions remain.
 #   4. No obvious secret values, and no instructions to store credentials
 #      in files.
 #
@@ -71,7 +73,10 @@ fi
 # 3. Gate text present.
 gate_phrases=(
   "Official program scope only"
-  "Local testing only"
+  "Default to local/passive"
+  "explicitly permit that exact method"
+  "operator-owned accounts/data"
+  "stop as soon as the point is proven"
   "No auto-submit"
   "stop immediately"
 )
@@ -88,7 +93,7 @@ for cmd in "$ROOT"/commands/*.md; do
 done
 core="$ROOT/skills/bloodpack-core/SKILL.md"
 if [ -f "$core" ]; then
-  for phrase in "verified scope" "Never auto-submit" "vault" "stop"; do
+  for phrase in "verified scope" "Live-testing rule" "explicitly permit that exact method" "operator-owned accounts/data" "Never auto-submit" "vault" "stop"; do
     if ! grep -qiF "$phrase" "$core"; then
       bad "gate phrase missing in skills/bloodpack-core/SKILL.md: \"$phrase\""
     fi
@@ -96,7 +101,15 @@ if [ -f "$core" ]; then
 else
   bad "skills/bloodpack-core/SKILL.md missing"
 fi
-[ "$fail" -eq 0 ] && note "ok: gate text present in commands and bloodpack-core"
+for skill in "$ROOT"/skills/*/SKILL.md; do
+  [ -e "$skill" ] || continue
+  for phrase in "explicit" "official" "operator-owned" "non-destructive" "stop"; do
+    if ! grep -qiF "$phrase" "$skill"; then
+      bad "live-testing gate phrase missing in ${skill#$ROOT/}: \"$phrase\""
+    fi
+  done
+done
+[ "$fail" -eq 0 ] && note "ok: gate/live-testing text present in commands and skills"
 
 # 4. Secret values and credential-storage instructions.
 #    Patterns match values/instructions, not the prohibitions that name
@@ -118,6 +131,17 @@ if [ -n "$hits" ]; then
   printf '%s\n' "$hits" | cut -c1-160 | sed 's/^/      /'
 else
   note "ok: no credential-storage instructions"
+fi
+
+# 5. Live-testing contradictions: quotas, other people's objects, and
+#    instructions to ignore program rules must not creep back in.
+live_pattern='(Find 10 NEW|Ten CONFIRMED-CRITICAL|goal of 10|at most three non-owned|cross-entity confirmations|No program-mandated rate limits|overrides any program scope|Local testing only:|No production scanning, no logging into targets)'
+hits="$(grep -rInE "$live_pattern" "$ROOT/README.md" "$ROOT/commands" "$ROOT/skills" 2>/dev/null | head -20)"
+if [ -n "$hits" ]; then
+  bad "live-testing contradiction(s) found — live only by explicit official scope, own accounts/data, no quotas:"
+  printf '%s\n' "$hits" | cut -c1-160 | sed 's/^/      /'
+else
+  note "ok: no live-testing quotas or non-owned-object instructions"
 fi
 
 if [ "$fail" -ne 0 ]; then

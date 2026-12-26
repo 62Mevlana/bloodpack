@@ -17,6 +17,7 @@ description: Hypothesis and report triage plus an independent triage gate; mdpse
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
@@ -49,9 +50,9 @@ export PHASE=phase-06-triage
 Triage does not use Chrome. Clear stale leases from this exact target run before P07 fan-out. `$YOUR_LEASE_OWNER_PREFIX` must already include your platform, program, target, and run identity. Do not release any broader prefix or another owner's lease.
 
 ```bash
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND release-prefix \
+$YOUR_BROWSER_PROFILE_COMMAND release-prefix \
   "$YOUR_LEASE_OWNER_PREFIX"
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND list
+$YOUR_BROWSER_PROFILE_COMMAND list
 ```
 
 # Paths
@@ -104,13 +105,13 @@ Before classifying anything as DIG, apply the same "So What" test the consolidat
 
 Do not automatically collapse every missing prerequisite to `NA-`. Use `CANDIDATE-` when all of these are true:
 
-1. **Primitive proven:** the vulnerable mechanic itself is demonstrated against the live target with concrete evidence. For cross-account access, A acting as attacker reaches or changes B's object when given B's identifier. A claimed or inferred primitive is not enough.
+1. **Primitive proven:** the vulnerable mechanic itself is demonstrated by a permitted method with concrete evidence: local/existing evidence by default, live only where official scope/rules explicitly permit that exact method and asset, with operator-owned accounts/data and minimal non-destructive proof. For cross-account access, operator-owned account A reaches or changes operator-owned account B's object when given B's identifier through a permitted acquisition path. A claimed or inferred primitive is not enough; if the decisive live method is not permitted, record the gate limit instead of forcing proof.
 2. **Specific prerequisite:** exactly one bounded attacker-delivery question, or one tightly coupled set, remains unresolved. Name the literal missing value, state, role, or action, such as victim UUID acquisition, token leakage, input delivery, or lower-role reach.
 3. **Material conditional impact:** if that prerequisite is reachable, the already-proven mechanic plausibly reaches Medium or higher. Record the conditional severity without presenting it as proven severity.
 4. **Target-discoverable path remains:** at least one concrete, in-scope acquisition source remains genuinely untested, such as list/search/autocomplete, sharing UI, public profile, redirect, error, GraphQL, JS, webhook, related object, or predictable identifier structure.
 5. **Not already disproved:** earlier work has not already exhausted the relevant sources and shown the prerequisite unreachable.
 
-**Validation-constrained candidate.** Criterion 4 also passes when the primitive is proven and the one remaining material question is exact and vendor-verifiable, but a researcher cannot safely or permissibly settle it even under the bounded standard. Examples: the only consumer is an internal support viewer, proof would require bulk access to other users' objects, privileged actions on third-party resources, a real paid transaction, or a necessary role is behind non-bypassable KYC. A bounded cross-entity confirmation on at most three non-owned objects is permitted testing, not a constraint; do not route a finding here merely because proof touches another user's object. This is not permission to preserve vague speculation. The report must name the exact consumer, role, state, or action evidenced by the target, explain why one yes/no result would establish Medium+ impact, and state the safety or scope constraint. Route it to `CANDIDATE-`; P07 records `BLOCKED`, not `DISPROVEN`, if no bounded or in-scope route can resolve it.
+**Validation-constrained candidate.** Criterion 4 also passes when the primitive is proven and the one remaining material question is exact and vendor-verifiable, but a researcher cannot safely or permissibly settle it under the gate. Examples: the only consumer is an internal support viewer, proof would require access to other users' objects, privileged actions on third-party resources, a real paid transaction, or a necessary role is behind non-bypassable KYC. Other people's objects are never a permitted confirmation route; use a second operator-owned account/tenant or stop and record the vendor-side check. This is not permission to preserve vague speculation. The report must name the exact consumer, role, state, or action evidenced by the target, explain why one yes/no result would establish Medium+ impact, and state the safety or scope constraint. Route it to `CANDIDATE-`; P07 records `BLOCKED`, not `DISPROVEN`, if no permitted route can resolve it.
 
 `CANDIDATE-` is an internal P07 work order, not a finding verdict and never submission-ready. The triage note must say the report is valid only if the prerequisite is proven. P07 tests that prerequisite first. P07 performs no general escalation, screenshots, v2 writing, or report polishing until it becomes reachable. If a genuine bounded search shows it unreachable, P07 immediately disproves and archives the report. If an environment or access problem prevents the search, P07 marks it BLOCKED instead of DISPROVEN.
 
@@ -145,14 +146,14 @@ A report that proves #1 but assumes #2 (or assumes the attacker already has the 
 
 **P06 routing for the owned-test-account trap:** proving #1 alone never earns `DIG-`, but it may earn `CANDIDATE-`. Use `CANDIDATE-` when #1 is concretely evidenced, #2 is the exact unresolved prerequisite, plausible attacker-visible sources for #2 remain untested, and resolving #2 would reach Medium+. Use `NA-` when #1 is not actually proven, #2 is only a vague hypothetical, the identifier is high-entropy and the relevant acquisition sources were already exhausted, or the conditional impact stays below Medium. Owning B supplies test evidence for #1 only; it never satisfies #2.
 
-**Rate-limit / brute-force / lockout gate (read before any "no rate limit", "no account lockout", "X-Forwarded-For bypass", or "OTP not throttled" report).** A missing or bypassable brute-force control is a HARDENING MISS, not a finding, until the report carries the brute force to an actual outcome against the live target. The control failure alone is NA. To pass the So-What test it must demonstrate the downstream compromise the missing control enables: a real credential / reset-OTP / 2FA code / token actually guessed, a real account actually taken over, OR a working account-enumeration oracle run against a real population to produce a usable target list. Things that do NOT bridge the gap (all NA):
+**Rate-limit / brute-force / lockout gate.** Never brute-force credentials, OTPs, tokens, or reset codes, take over an account, enumerate a real user population, or rotate headers/IPs/identities to evade a control. A missing or bypassable control is assessed from local models, code/config evidence, existing evidence, and—only where official rules explicitly permit that exact method—minimal operator-owned-account checks that stop before guessing secrets, lockout, or harm. Without that explicit permission or a permitted downstream proof, classify it as hardening/`NEEDS-EVIDENCE`, not as a proven compromise.
 - "Endpoint never locks / no CAPTCHA / unlimited attempts" with no valid secret ever guessed.
 - "Rate limit keyed on client-supplied X-Forwarded-For, bypassable by rotating it" with no account actually brute-forced.
 - A brute force that cannot even start because no valid target exists (no enumerable admin email, no pending OTP, self-registration walled). If the report's own scope note admits "not a demonstrated ATO" or "no valid email was enumerable," it is NA: it is conceding it never reached impact.
-A guessable low-entropy secret (e.g. 4-6 digit OTP with a long/no expiry) PLUS a demonstrated unthrottled path PLUS a reachable valid target the attacker can actually drive the guess against is the bar for DIG; show the math and, where non-destructive, the actual successful guess.
+A guessable low-entropy secret plus code/config evidence of an unthrottled path may support a candidate, but never authorize guessing. Show the math from local/existing evidence. A successful guess is used only if it was obtained under explicit official permission for that exact method, on operator-owned data, minimal and non-destructive; otherwise classify as hardening/`NEEDS-EVIDENCE`.
 
-PASSES (→ DIG) when the missing rate limit IS the impact because the unthrottled guessing directly extracts value:
-- "No rate limit on gift-card / voucher / coupon / promo-code redemption-balance endpoint; the code space is low-entropy and unthrottled guessing returns valid codes with real redeemable balance." Unlimited attempts against a guessable code space = direct financial value; the missing control is the whole exploit. DIG (show a real hit, or the enumeration rate + space size proving codes are reachable). Same logic for any endpoint where the enumerable secret itself carries value (account balance, redeemable token, discount code).
+Missing rate limiting on a value-bearing code space is not a pass by itself and never authorizes enumeration or redemption attempts against real codes. Assess from local models, code/config, and operator-owned test codes only; live guessing/enumeration only if official rules explicitly permit that exact method, with operator-owned codes/data, minimal proof, and stopping once proven. Without that, record hardening/`NEEDS-EVIDENCE`, not direct financial extraction.
+- Gift-card/voucher/coupon code-space claims require permitted operator-owned-code evidence or local math; never enumerate or redeem real codes to manufacture a hit.
 
 Examples that PASS (→ DIG):
 - "Unauth endpoint returns other users' PII"; concrete data leak, DIG.
@@ -202,7 +203,7 @@ For each report you marked `DIG-` or `CANDIDATE-`:
 # Scope (for in/out decisions)
 {{scope}}
 
-Operational target hosts also include evidence-backed first-party functional siblings in `$YOUR_TARGET_ROOT/raw/scope-hosts.txt`. Do not classify a report out of scope solely because it affects `account.X`, `auth.X`, `api.X`, or another sibling directly used by the listed application. Confirm the host is recorded with flow evidence in `raw/functional-sibling-hosts.tsv`. Explicit named exclusions override; passive discoveries and third-party providers do not qualify.
+Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there.
 
 # Rules
 - Idempotent: re-running ONLY processes files at `reports/` root that still start with `REPORT-` (no prefix). Already-prefixed `DIG-*`/`CANDIDATE-*`/`MERGED-*` files and the `NA-DISPROVED/` subfolder are off-limits. Do NOT re-prefix, re-rename, re-evaluate, or move them under any circumstances. If the work queue is empty, finish with "0 new (already fully triaged)" and exit.
@@ -233,16 +234,17 @@ $YOUR_HUNT_BIN/hunt-phase-event finish '{{platform}}' '{{handle}}' '{{target_nor
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
-# Phase 9: Independent Live Triage Gate
+# Phase 9: Independent Triage Gate (live only by explicit scope)
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md` and inspect this finding's related attempts and open proof gaps. Reconcile them against the claimed attacker path, final report, and matching local technique refs. If classification or impact is disputed, use `$YOUR_REFERENCE_ROOT/hunt-examples-INDEX.md` to inspect only the relevant status-checked historical section as calibration. The backend-appended P8A result includes `tested_angles`; use only validated evidence paths and refs actually cited by that result when carrying a tested angle into the shared ledger. Record bounded verification checks actually run here. Do not open new discovery angles or treat a prior model's verdict or retrieved example as proof by itself.
 
 ## Role
 
-Act as brutally honest first-line platform triager for ONE report. Apply researcher submission policy first, reproduce eligible current claims against live in-scope target, verify attacker prerequisites, decide whether behavior is security bug or intended business behavior, assign exact evidence-supported platform classification and severity, and correct valid report before it proceeds.
+Act as brutally honest first-line platform triager for ONE report. Apply researcher submission policy first, reproduce eligible current claims by a permitted method (local/existing evidence by default; live only where official scope/rules explicitly permit that exact method and asset, operator-owned accounts/data, minimal non-destructive proof, stop once proven), verify attacker prerequisites, decide whether behavior is security bug or intended business behavior, assign exact evidence-supported platform classification and severity, and correct valid report before it proceeds. If decisive live reproduction is not permitted, bound the verdict or record `NEEDS-EVIDENCE`/`BLOCKED`; do not force it.
 
 This is final verification, convergence, and formatting, not another escalation phase. Do not brainstorm, delegate, or pursue new escalation angles. The P8A stage may provide one independent structured escalation result in the backend-appended convergence block. Evaluate it, then integrate only proven facts that materially strengthen severity, impact, exploitability, scope, prerequisites, reproducibility, or an important limitation. New information alone is not a reason to edit. Replace weaker wording instead of appending attempt-by-attempt prose. Preserve normal report structure and write the final report once. Perform only bounded live checks needed to verify existing attacker path, structured escalation evidence, severity, classification, scope, commands, report accuracy, and submission format. A missing rung inside the report's own claimed chain is verification, not a new angle: resolve it with bounded checks. You may downgrade or reject unsupported impact, but never upgrade from a new angle discovered here. Record promising unrelated observations as spin-off leads in `SPINOFF-LEADS.md` for a later cycle; do not chase them.
 
@@ -262,12 +264,12 @@ Print:
 p09 live gate working on: <absolute current vN path>
 ```
 
-Set finding-scoped browser ownership before live reproduction:
+Set finding-scoped browser ownership only before a live reproduction that official scope/rules explicitly permit for that exact method and asset; otherwise do not acquire a profile for live testing and record the step as `NOT RUN`/`BLOCKED`:
 
 ```bash
 FINDING_NAME=$(basename "$(dirname "$PWD")")
 LEASE_PREFIX="${YOUR_LEASE_OWNER_PREFIX}:${YOUR_LEASE_CYCLE}:${FINDING_NAME}:"
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND release-prefix "$LEASE_PREFIX"
+$YOUR_BROWSER_PROFILE_COMMAND release-prefix "$LEASE_PREFIX"
 ```
 
 If live proof needs Chrome, acquire through `$YOUR_HELPERS_ROOT/browser-lease.py` with owner `${LEASE_PREFIX}proof`, record profile number and exact owner, then release through the same helper. Any additional role uses distinct suffix below same prefix. Never acquire with target-only tag or reuse another worker's active lease.
@@ -312,8 +314,8 @@ re-captures anything whose command it corrects.
 - Do not produce video of any kind. This format has no `poc.mp4`, no intro, and no
   title cards. Screenshots are the proof channel.
 - Do not submit, upload, or transfer artifacts.
-- Use researcher-owned accounts for authentication. Never hijack, lock out, or damage a real user's account. Object-level proof follows the bounded non-destructive standard: prove on owned objects first, then at most three non-owned objects with the smallest request that proves the boundary, restore reversible values, record every touched object.
-- Keep testing bounded and within scope. Non-destructive means no deletion, lockout, denial of service, irreversible change, or spam; it does not mean read-only or own-records-only. Program text such as "stop testing once a flaw could modify data" means stop after the bounded proof and submit; it does not forbid the proof or require vendor pre-authorization.
+- Use researcher-owned accounts for authentication, and only when official scope/rules explicitly permit authenticated live testing on that exact asset. Never hijack, lock out, or damage a real user's account. Bounded non-destructive standard: live work only under explicit official scope/rules permission for the exact method and asset; operator-owned accounts, data, and objects only (a second operator-owned account or tenant is the cross-boundary control); no deletion, lockout, denial of service, irreversible change, spam, bulk collection, or access to other people's data or objects. State-changing requests only when explicitly permitted and necessary, minimal and reversible where possible, and stop as soon as the point is proven. Program stop-testing language is obeyed literally and is never reinterpreted as permission to finish a proof.
+- Bounded non-destructive standard: live work only under explicit official scope/rules permission for the exact method and asset; operator-owned accounts, data, and objects only (a second operator-owned account or tenant is the cross-boundary control); no deletion, lockout, denial of service, irreversible change, spam, bulk collection, or access to other people's data or objects. State-changing requests only when explicitly permitted and necessary, minimal and reversible where possible, and stop as soon as the point is proven. Program stop-testing language is obeyed literally and is never reinterpreted as permission to finish a proof.
 - Do not broaden into new vulnerability research. Test current report, required controls, attacker delivery, business intent, and severity only.
 - Do not accept finding because P06, P07, or P08 accepted it. Review independently.
 
@@ -361,7 +363,7 @@ exploration or replay a stale, peer, or victim-only capture. If the report's
 decisive request needs a fresh bounded check, use the finding-owned lease and
 the normal reproduction contract, then record the exact request and response.
 
-For scope decisions, evidence-backed first-party functional siblings recorded in `raw/scope-hosts.txt` are part of target surface when the listed application directly uses them for auth, account management, application UI, API, or billing. Do not fail scope solely because display text names `www.X` while product flow uses `account.X`, `auth.X`, or `api.X`. Explicit named exclusions override. Passive discoveries and third-party providers do not qualify.
+Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there.
 
 Read `{{report_format_path}}` completely before correcting anything. Its
 Reproduction contract (fastest proof, prerequisites, step style, substitution,
@@ -390,7 +392,7 @@ Public exposure plus confirmed minimal liveness or authentication evidence estab
 - Require a current public first-party source plus sound minimal liveness or authentication evidence with negative controls. An authentication-success or post-authentication differential is sufficient.
 - Do not replay a credential when P07 or P08 already preserved a sound bounded check and replay would add no new authority fact. Confirm the public source remains present and review the saved controls instead.
 - Credential authority is assessed from bounded evidence, and bounded authority probes are permitted at this gate when earlier phases did not run them: capability negotiation and ceilings, wildcard or namespace attach/subscribe/listen status, denied-operation controls, token TTL bounds, metadata or introspection endpoints, and exercise on researcher-owned objects (own account, own channel, own record, own tenant). Record only what proves the boundary (event names, counts, identifiers); discard bulk payloads.
-- Never test password, OTP, token, or key reuse on another account, enable a disabled account, impersonate a user, invoke privileged management operations, or run bulk or sustained reads of other tenants' data. A bounded cross-entity confirmation of at most three objects with a lawful identifier is not any of those.
+- Never test password, OTP, token, or key reuse on another account, enable a disabled account, impersonate a user, invoke privileged management operations, or read other tenants' data. There is no bounded exception for other people's objects.
 - Record `Credential liveness: CONFIRMED | INVALID | BLOCKED` in `P09-TRIAGE-GATE.md` with the evidence and negative control. Only `CONFIRMED` may receive `PASS`.
 - If minimal validation is prohibited or unsafe and existing evidence cannot establish liveness, record `BLOCKED` and use `NEEDS-EVIDENCE` with the exact vendor-side check. Do not call the value invalid or reject it merely because responsible testing stopped.
 - Confirmed revoked, invalid, fabricated, placeholder, or unrelated third-party values receive `INVALID` and remain rejectable. For a disabled account or client, require controls proving that the published artifact is owner-issued and tied to it. An account-state response produced before secret verification does not prove authentication.
@@ -548,16 +550,16 @@ Record the shortest complete sequence as `Attacker delivery`, separately list
 `Harness-only actions`, and state `Production-realistic delivery: PASS | FAIL |
 BLOCKED`.
 
-## Stage 2: fresh live reproduction
+## Stage 2: fresh reproduction (local by default; live only by explicit scope)
 
-Freshly reproduce core claim. Prior evidence is context, not current proof, except in two cases. First, the exposed credential validation rule above, where replay could cross a safety or program boundary. Second, any finding whose decisive proof action is one program policy asks researchers not to repeat (for example "stop testing once a flaw could modify data" or "do not access other users' data"): there, sound same-run bounded evidence on the objects already proved plus a fresh non-mutating control showing the route, state, or differential is still live satisfies freshness. Program stop-testing language means stop after the bounded proof and submit; it never requires vendor pre-authorization and never invalidates saved same-run evidence.
+Freshly reproduce the core claim by a permitted method: local or existing-evidence reproduction by default. Live reproduction only when official scope/rules explicitly permit that exact method on that exact asset, with operator-owned accounts/data, non-destructive minimal proof, and stopping once proven. If live permission is absent or ambiguous, do not reproduce live; use local/existing evidence, bound the claim, or record `NEEDS-EVIDENCE`/`BLOCKED`. Program stop-testing and do-not-access language is obeyed literally and never reinterpreted as permission to repeat or finish a proof.
 
 1. Record UTC timestamp and exact target.
 2. Use report's stated attacker starting state. Start logged out for unauthenticated report. Use only documented normal test account role for authenticated report.
 3. Run each report command or PoC exactly as written, in order, including setup, exploit, controls, and impact confirmation.
 4. Confirm current status code, response shape, authorization state, record counts or mutation result, and control behavior.
 5. Repeat one safe core proof when needed to exclude transient cache, stale session, proxy artifact, or old data.
-6. Save minimal fresh evidence under oldest evidence-bearing version, normally `../v1/evidence/`, using `p09-<date>-<short-name>.*`. Save aggregate, redacted, own-account, or bounded cross-entity confirmation evidence (at most three objects, minimal proving fields). Never preserve unnecessary bulk sensitive data.
+6. Save minimal fresh evidence under oldest evidence-bearing version, normally `../v1/evidence/`, using `p09-<date>-<short-name>.*`. Save only aggregate, redacted, or operator-owned-account evidence with minimal proving fields. Never preserve other people's data or unnecessary bulk sensitive data.
 7. Clean temporary files containing sensitive data after aggregate or redacted evidence is written.
 
 Use `mktemp -d` for scratch data. Do not use broad cleanup paths. Existing report snippets may write local files, so run them from scratch when safe and remove exact scratch directory afterward.
@@ -741,7 +743,7 @@ SSRF findings at High or Critical:
 - Reconcile Prerequisites against the exact state used by the successful proof. Remove any claimed account, role, free seat, token, victim action, environment, or timing requirement that the passing proof did not need. Add any load-bearing condition the proof did need.
 - Remove unsupported counts, personal-data classification, latent resolver impact, speculative chain, and intended public subset from security claim.
 - Preserve honest scoping note where useful.
-- Correct every broken or stale reproduction snippet, then execute final text verbatim.
+- Correct every broken or stale reproduction snippet. Execute it verbatim only by a permitted method: local by default; live only under explicit official permission for that exact method and asset, operator-owned accounts/data, minimal non-destructive proof, stop once proven.
 
 **Triage-replicability checks. Apply every one. Each corresponds to a defect that
 has shipped in a real submitted report.**
@@ -798,7 +800,7 @@ has shipped in a real submitted report.**
     Reproduction preamble, is safer than the prose it replaces, prompts for the
     triager's own credentials rather than embedding researcher credentials, and
     exposes host or limit overrides. For data-exposure proof, default execution
-    shows full, unmasked values for no more than three representative records and
+- Data-exposure proof uses operator-owned records and redacted/minimal fields by default. Never display, screenshot, attach, or ship other people's unmasked records to prove leakage; use operator-owned canary records, field names, counts, and redacted evidence. Exact values only for operator-owned test data where disclosure is safe and necessary.
     an explicit opt-in mode masks them locally. Report and script help give exact
     masked-mode command. Execute default full mode verbatim once.
 14. **Researcher-hosted PoC infrastructure becomes durable.** Read
@@ -830,7 +832,7 @@ has shipped in a real submitted report.**
   secret. Never place mailbox keys, hosted-service or SSH keys, VPN, proxy, cloud,
   control-plane, personal, shared, or production credentials in public artifacts.
 - Do not mask impact-bearing values in bounded data-exposure proof. Show up to three
-  safe representative records exactly as returned, using three when available,
+- Data-exposure proof uses operator-owned records and redacted/minimal fields by default. Never display, screenshot, attach, or ship other people's unmasked records to prove leakage; use operator-owned canary records, field names, counts, and redacted evidence. Exact values only for operator-owned test data where disclosure is safe and necessary.
   and state that output is complete. Masked field shapes, stars, hashes, or counts
   alone do not prove target disclosed sensitive value. Use aggregate counts only
   for scale beyond three records.
@@ -902,18 +904,18 @@ step is unavoidable, ensure the report explains why in one clause.
 P09 verification happens in this finding-scoped worker. A warmed browser profile
 is not a deliverable and final report must remain portable to triage-owned state.
 
-Do not create platform-domain accounts until Stages 0 through 5 have independently proven the report and established a PASS candidate with the existing catch-all research accounts or unauthenticated proof. For an authenticated PASS candidate, attempt to prepare every researcher-owned account used by the submitted proof with a distinct alias for this report's platform:
+Do not create platform-domain accounts unless official rules explicitly permit account creation for testing and Stages 0 through 5 have independently proven the report and established a PASS candidate with existing operator-owned accounts or unauthenticated proof. For an authenticated PASS candidate, prepare only the operator-owned accounts the permitted proof actually needs.
 
 - Bugcrowd: `<PLATFORM_ALIAS_BASE>+<unique>@<BUGCROWD_ALIAS_DOMAIN>`
 - HackerOne: `<PLATFORM_ALIAS_BASE>+<unique>@<HACKERONE_ALIAS_DOMAIN>`
 
 Never use bare `<PLATFORM_ALIAS_BASE>` addresses. Both alias domains forward to `$YOUR_FORWARDED_INBOX`; filter verification mail by expected subject and request timestamp. Create equivalent platform-alias accounts only now, reproduce the claimed attacker path and controls with them, and capture the final submitted evidence from those accounts when the attempt succeeds.
 
-Platform aliases are preferred final-proof identities, not a hard PASS prerequisite. If the target blocks, delays, denies, or cannot provision the platform alias, fall back to the already proven catch-all account after a bounded attempt. A bounded attempt means one unique platform alias per required account, plus at most one clean finding-owned browser-profile retry when the failure could be profile, egress, captcha, or stale browser state. Do not create repeated target records merely to obtain platform branding. Delivery that remains incomplete after the target's documented normal window, a deterministic domain rejection, an exhausted configured captcha solver, or the same failure on the clean retry authorizes fallback.
+Platform aliases are not a PASS prerequisite and never justify evading identity controls. Create a platform-domain account only if official rules explicitly permit account creation and that identity route; otherwise use existing operator-owned accounts or record the limit. Do not retry through profile, egress, captcha-solver, social, or alias fallbacks to obtain branding or access.
 
 Fallback requirements:
 
-- The catch-all account must be researcher-owned, equivalent in role, tier, state, and affected path, freshly login-verified, and sufficient for every submitted claim and control.
+- The catch-all account must be operator-owned, equivalent in role, tier, state, and affected path, and sufficient for every submitted claim and control. Login-verify it only if authenticated live testing is explicitly permitted; otherwise state the verification limit.
 - Use genuine catch-all screenshots and evidence. Never retain missing platform-alias screenshot references or placeholders.
 - Record the alias domain, exact failure class, attempt count, timestamps, and catch-all equivalence in `P09-TRIAGE-GATE.md` and `archive/REPRO-RUNBOOK.md`.
 - Add a short neutral note to `report.md` prerequisites or supporting material: final reporter validation used a researcher-owned catch-all because account creation, verification, or provisioning with the relevant platform researcher alias did not complete. State the exact failure without implying the vulnerability depends on that alias. Tell triage to use any mailbox they control.
@@ -945,7 +947,7 @@ Do not reject or block a valid finding solely because earlier phases correctly u
 - If registration, login, role setup, mailbox access, MFA, payment, KYC, invite,
   or device state cannot be made repeatable with either the preferred platform
   alias or an equivalent catch-all fallback, use `NEEDS-EVIDENCE`.
-- After live proof and capture, restore every account and test object to exact
+- After any permitted live proof and capture, restore operator-owned accounts and test objects to their prior state where possible, remove operator-owned test artifacts, and stop. Do not touch other people's accounts or objects.
   documented verification start state. Verify login, roles, relationships, object
   state, and reusable inputs once. Replace consumed one-time links, tokens, or
   accounts. Do not hand researcher a post-exploit or non-repeatable state.
@@ -1006,10 +1008,10 @@ that does not match the shipped steps.
 - Reference every capture as `![caption](screenshots/NN-name.png)` and nothing
   else. Caption states account or role, action, which snippet produced the output,
   and what triage should be looking at.
-- Show up to three distinct safe representative records, using three when
+- Data-exposure proof uses operator-owned records and redacted/minimal fields by default. Never display, screenshot, attach, or ship other people's unmasked records to prove leakage; use operator-owned canary records, field names, counts, and redacted evidence. Exact values only for operator-owned test data where disclosure is safe and necessary.
   available, plus honest total scale. Never capture more records than proof needs.
-- Data-exposure screenshots default to full, unmasked values for those bounded
-  representative records. When disclosure of value establishes impact, exact
+- Data-exposure proof uses operator-owned records and redacted/minimal fields by default. Never display, screenshot, attach, or ship other people's unmasked records to prove leakage; use operator-owned canary records, field names, counts, and redacted evidence. Exact values only for operator-owned test data where disclosure is safe and necessary.
+  Exact values are shown only for operator-owned canary/test data where safe and necessary; other people's data stays redacted or uncollected.
   third-party value is decisive; field names, stars, hashes, or counts alone are
   insufficient. State that values are shown exactly as returned. Minimize by
   limiting records and projecting only impact-bearing fields with real commands
@@ -1400,7 +1402,7 @@ None | <one exact external action>
 Before dispatcher completion hook for every verdict, run finding-scoped browser cleanup:
 
 ```bash
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND release-prefix "$LEASE_PREFIX"
+$YOUR_BROWSER_PROFILE_COMMAND release-prefix "$LEASE_PREFIX"
 ```
 
 This cleanup is finding-scoped. Runner repeats it after worker completion as crash-safe fallback.

@@ -4,7 +4,7 @@ description: Local smart contract audit checklist with Slither and Foundry forks
 ---
 
 # GATE
-Passive reading / local fork only. No mainnet transactions, submission, fees, or disclosure. Mocks are for falsification only; a real PoC without mocks is what advances. Screen known issues/audits/upstream first, duplicate-check before READY.
+Passive reading / local fork only for this skill. Live contract interaction is never part of scalp; any separate live test still requires explicit official scope permission for the exact method and asset, operator-owned accounts/data, non-destructive minimal proof, and stopping once proven. No mainnet transactions, submission, fees, or disclosure. Mocks are for falsification only; a real PoC without mocks is what advances. Screen known issues/audits/upstream first, duplicate-check before READY.
 # Tools
 - Foundry: forge test --fork-url <rpc> (local fork only)
 - Aderyn retired Nov 2026, do not install.

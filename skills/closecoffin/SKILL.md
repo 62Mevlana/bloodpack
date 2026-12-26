@@ -12,6 +12,7 @@ description: Round/candidate closeout and documentation; mdpsec phase (mdpsec/bu
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
@@ -22,7 +23,7 @@ Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md`, run its `sum
 
 Short phase. Audit what the sweep covered, validate that what it wrote is well-formed, hand the gaps forward, release the profiles.
 
-**You do not triage here.** The So-What gate lives downstream in P06, and the live re-reproduction gate lives in P09. Both do it properly. A third, weaker triage at this point is how a corpus ends up with hundreds of reports that nothing downstream accepts. Your job is to make the handoff clean, not to judge merit.
+**You do not triage here.** The So-What gate lives downstream in P06, and any fresh reproduction gate lives in P09 under the live-testing condition. Both do it properly. A third, weaker triage at this point is how a corpus ends up with hundreds of reports that nothing downstream accepts. Your job is to make the handoff clean, not to judge merit.
 
 You also do not hunt. If the audit surfaces an untested Tier 1 shape, it goes in the notes for the goal cycles. It does not get tested now.
 
@@ -288,7 +289,9 @@ Three things to check by reading, not grepping:
 - **No duplicates.** Two reports on the same root cause and endpoint should be one report with an `## Escalation` section. Merge them; that is bookkeeping, not triage. Preserve earliest report's immutable provenance and record merged source files or lead IDs under `Component findings`.
 - **Severity is internally consistent.** A report claiming CRITICAL whose Impact describes a single-record read is inconsistent with itself. Flag it. Do not recalibrate it: P06 and P09 own severity and both will look at it with fresh eyes.
 
-## Step 3: Confirm or rerun Stage C
+## Step 3: Confirm Stage C; rerun only by explicit scope permission
+
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Closeout does not authorize new live testing. Confirm Stage C from existing artifacts by default. Rerun a live chain only if official rules explicitly permit that exact method and asset and the rerun is necessary, operator-owned, non-destructive, minimal, and stops once proven; otherwise record the rerun as `NOT RUN`.
 
 The sweep's chaining stage is where a set of mediums becomes a high, and nothing downstream does it: each goal cycle starts cold and sees one angle at a time.
 
@@ -632,12 +635,12 @@ fi
 : > "$R/closeout-profile-release.txt"
 RELEASE_OK=1
 for prefix in "$ACCESS_PREFIX" "$SWEEP_PREFIX"; do
-  if ! sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND release-prefix "$prefix" \
+  if ! $YOUR_BROWSER_PROFILE_COMMAND release-prefix "$prefix" \
       >> "$R/closeout-profile-release.txt" 2>&1; then
     RELEASE_OK=0
   fi
 done
-if ! sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND list > "$R/closeout-profile-list.txt" 2>&1; then
+if ! $YOUR_BROWSER_PROFILE_COMMAND list > "$R/closeout-profile-list.txt" 2>&1; then
   echo "ERROR: could not verify browser profile list" | tee -a "$R/closeout-profile-release.txt"
   RELEASE_OK=0
 fi
@@ -766,7 +769,7 @@ if ! jq -e --argjson current "$CURRENT_REPORTS" --arg digest "$CURRENT_REPORT_SH
   echo "ERROR: Stage C does not cover current report digest"
   FINAL_OK=0
 fi
-if ! sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND list > "$R/closeout-profile-list.txt" 2>&1; then
+if ! $YOUR_BROWSER_PROFILE_COMMAND list > "$R/closeout-profile-list.txt" 2>&1; then
   echo "ERROR: post-release profile list failed"
   FINAL_OK=0
 fi

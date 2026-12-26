@@ -29,11 +29,17 @@ inventing paths, helpers, and accounts mid-run.
   still present, that no obvious secret value or credential-storage
   instruction crept in, and that this file exists. It cannot prove an
   agent will behave.
-- **Some phase skills assume authenticated live-testing infrastructure**
-  (browser profiles, capture proxy, verification inboxes) inherited from
-  the upstream prompts. Program rules always win over skill text: if a
-  program forbids the method, or you have not provisioned the helper, that
-  phase is `NOT RUN` or `BLOCKED` — never improvised against production.
+- **Live testing is conditional, never assumed.** Default to local/passive
+  work. Production requests, automated probing/scanning, login, account
+  creation, uploads, state-changing actions, and live reproduction require
+  explicit permission in the official program scope/rules for that exact
+  method and asset, operator-owned accounts/data only, non-destructive
+  minimal proof, and stopping once proven. Silence or ambiguity means not
+  allowed. Some phase skills assume authenticated live-testing
+  infrastructure inherited from upstream prompts; if the program does not
+  explicitly permit the method, or you have not provisioned the helper,
+  that phase is `NOT RUN` or `BLOCKED` — never improvised against
+  production.
 
 ## Placeholder forms
 
@@ -106,15 +112,15 @@ Every `YOUR_*` variable in the pack, grouped. All of them also appear in
 | Variable | Operator supplies | Minimal substitute / if absent |
 |---|---|---|
 | `YOUR_HUNT_BIN` | Directory of hunt helper binaries (phase events, leases). | No helpers: phases run manually, events recorded in artifacts. |
-| `YOUR_HTTPX` | Path to an httpx binary for approved in-scope checks. | Skip automated probing; read official pages only. |
+| `YOUR_HTTPX` | Path to an httpx binary, only for automated probing explicitly permitted by official scope/rules. | Skip automated probing; read official pages only. |
 | `YOUR_MITMDUMP` | mitmdump binary for capturing your own test traffic. | No capture; rely on browser devtools/evidence you save. |
 | `YOUR_ESCALATION_RESOURCE` | Escalation helper script. | Escalate by hand using the verdict skill. |
 | `YOUR_BROWSER_PROFILE_COMMAND` | Browser profile manager command. | One manually managed profile, or no browser phase. |
 | `YOUR_EMAIL_API_KEY_COMMAND` | Command printing an email API key **from the vault** at runtime. | No automated inbox polling; operator reads mail. |
 | `YOUR_OOB_TOOL` | Out-of-band interaction tool. | No OOB tests; mark them `NOT RUN`. |
-| `YOUR_CAPTCHA_SOLVER` | Operator-approved CAPTCHA route. | Operator solves manually, or registration is `BLOCKED`. |
+| `YOUR_CAPTCHA_SOLVER` | Only a captcha route explicitly permitted by official program rules; otherwise leave empty. | Operator solves manually where permitted, or registration is `BLOCKED`. |
 | `YOUR_SMS_PROVIDER` | SMS verification provider name. | No SMS route; accounts needing it are `BLOCKED`. |
-| `YOUR_PROXY_PROVIDER` | Proxy provider for approved in-scope test traffic. | Direct connection only, if program rules allow. |
+| `YOUR_PROXY_PROVIDER` | Proxy provider for live test traffic explicitly permitted by official scope/rules. | No live traffic unless explicitly permitted; otherwise local/passive only. |
 | `YOUR_ALTERNATE_PROXY_PROVIDER` | Second proxy provider/geo for comparison passes. | Single-condition passes; say so in evidence. |
 | `YOUR_FORWARDED_INBOX` | Forwarded inbox route for verification mail. | Operator-owned mailbox checked by hand. |
 | `YOUR_NOTIFICATION_ENDPOINT` | Run-event notification endpoint (no secrets in URL). | No notifications; operator reads artifacts. |
@@ -129,8 +135,8 @@ Every `YOUR_*` variable in the pack, grouped. All of them also appear in
 | `YOUR_BROWSER_LEASE_DIR` | Browser profile lease files, if you run a lease system. |
 | `YOUR_CDP_HOST` / `YOUR_CDP_BASE_PORT` | Chrome DevTools Protocol host/base port. Keep on `127.0.0.1`. |
 | `YOUR_MITM_HOST` / `YOUR_MITM_BASE_PORT` | Capture proxy host/base port. Keep on `127.0.0.1`. |
-| `YOUR_STEALTH_MODE` | File toggling browser stealth features; `off` recommended. |
-| `YOUR_STEALTH_FEATURES` | Which stealth features, if any; `off` recommended. |
+| `YOUR_STEALTH_MODE` | Browser stealth toggle; keep `off`. Stealth/evasion is not a testing method unless official rules explicitly permit it. |
+| `YOUR_STEALTH_FEATURES` | Stealth features; keep `off` unless official rules explicitly permit that exact method. |
 | `YOUR_RESEARCH_HOST` | Host the research browser is confined to, per scope. |
 | `YOUR_PRE_GATE_BROWSER_OWNER` | Lease owner label for pre-gate browser work. |
 
@@ -206,7 +212,9 @@ scripts/guardrail-check.sh [/path/to/working-copy] [--allow-placeholders]
 
 Checks, all offline: `ADAPTATION.md` present; no unfilled `$YOUR_*` /
 `<YOUR_*>` placeholders left in the working copy's `commands/` and
-`skills/`; gate text present in every command and in `bloodpack-core`;
-no obvious secret values and no credential-storage instructions. Exit 0
+`skills/`; gate and live-testing-condition text present in every command, skill, and
+`bloodpack-core`; no finding quotas, no non-owned-object confirmation
+instructions, no obvious secret values, and no credential-storage
+instructions. Exit 0
 means the static checks pass — nothing more. Run it after every adaptation
 edit and before every hunt.

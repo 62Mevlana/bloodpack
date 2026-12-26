@@ -17,6 +17,7 @@ description: Official scope and gate verification before testing, including scop
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
@@ -27,7 +28,7 @@ Below is the full program scope (in and out). Read it and hold it in context. Do
 
 - Primary focus: {{target_display}}
 - A `*.` prefix means wildcard: any subdomain of that apex is in scope unless explicitly listed Out of Scope below.
-- Operational target hosts also include evidence-backed first-party functional siblings recorded in `$YOUR_TARGET_ROOT/raw/scope-hosts.txt`. A sibling directly used by the listed application for auth, account, application UI, API, or billing is part of the same target surface. Explicit named exclusions override; passive DNS names and third-party providers do not qualify.
+Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there.
 
 {{scope_full}}
 
@@ -45,20 +46,21 @@ Read only. Take no action. Wait for your next prompt, which contains your actual
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
-# Phase 1: Access (account setup + authenticated walk)
+# Phase 1: Access (account setup + authenticated walk only by explicit scope permission)
 
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md`. Record any actual vulnerability hypothesis tested during signup or the authenticated walk in the shared angle ledger, including the local ref or historical-example citation used. Account setup and ordinary navigation are not vulnerability verdicts. Prior results are advisory, never a ban on a different angle.
 
-You register account A, record exactly how, then fork: account B's registration and account A's authenticated walk run concurrently.
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Register account A and run an authenticated walk only if official rules explicitly permit account creation and authenticated testing on that exact asset. Otherwise do not register or log in: produce the scope/profile and access blocker, mark access `NOT RUN`/`BLOCKED`, and route later phases to local/passive work.
 
 ## Resources
 Read `$YOUR_RESOURCE_GUIDE` first. Lists OOB, VPS, email, SMS, browser profiles, mobile devices, wallets, tools, and compute. Use already provisioned paid resources only within documented controls and caps. Do not request payment approval for an unprovisioned resource. Record the blocker and continue with free or unauthenticated testing.
 
-You drive registration through real Chrome profiles managed by your browser system via CDP: navigate, find inputs, fill them, submit, wait for the verification email, click the link, confirm authenticated state. <YOUR_CAPTCHA_SOLVER> attempts reCAPTCHA, hCaptcha, Turnstile, Cloudflare, and GeeTest in-page. Supported token captchas have one bounded API fallback after the extension pass.
+Only under explicit official permission for account creation and authenticated testing on that exact asset, drive registration through real Chrome profiles managed by your browser system via CDP with operator-owned identities. Obey captcha, rate-limit, geo, and account rules literally; never evade them. If permission is absent or ambiguous, do not navigate signup, submit forms, solve captchas, or confirm authenticated state live.
 
 ## Hunt examples (past findings)
 If a registration or walk anomaly worth turning into a finding shows up (registration upsert as ATO, mass-assignment of `role=admin` at signup, admin endpoint reachable from a regular-user UI), read the matching local technique ref and use `$YOUR_REFERENCE_ROOT/hunt-examples-INDEX.md` to find the relevant historical section. Check Status and triage activity, and carry the citation plus untested hypothesis into the Phase 2 handoff. This is a setup phase. Log anomalies, don't pursue. Phase 2 owns the hunting.
@@ -71,7 +73,7 @@ If a registration or walk anomaly worth turning into a finding shows up (registr
 
 **Establish what access we have, prove it is real, and route Phase 2.**
 
-You register account A yourself, record exactly how you did it, then dispatch two subagents in parallel and handle whatever comes back. You are the only one who talks to the user and the only one who writes shared files.
+**Establish what access is permitted, prove only what the gate allows, and route Phase 2.** Register account A only under explicit official permission for account creation on that exact asset; otherwise record access as `NOT RUN`/`BLOCKED` and route to local/passive work. You are the only one who talks to the user and the only one who writes shared files.
 
 Three outcomes, all of which continue to Phase 2. None stop the target.
 
@@ -85,14 +87,13 @@ Three outcomes, all of which continue to Phase 2. None stop the target.
 
 **Hard limits:**
 - **Desktop Chrome only. Never register or log in on a phone.** Phones are SMS inboxes only in this phase.
-- **Five distinct flow-capable desktop profiles before identity fallback**, per required account. One controlled native-signup pass each. Do not ask the user after the first four recoverable signup failures. After those passes, exhaust applicable social identities, then allow one final matching platform-alias native retry at the most promising proven native condition. The platform-alias retry changes identity, not the five-pass egress diagnosis, and does not restart that ladder.
-- **Email-domain validation is not an egress retry.** If the form deterministically rejects an address before creating an account, replace only the address in the same controlled pass and continue the documented email ladder. Do not acquire a new profile merely to change an invalid email domain.
-- **The five passes must vary useful conditions.** Cover fresh static <YOUR_PROXY_PROVIDER> IPs in the expected geo, an alternate <YOUR_PROXY_PROVIDER> geo when the target is not country-locked, and a fresh same-country sticky <YOUR_PROXY_PROVIDER> provider path when available. Account B starts with Account A's proven working geo/provider, not a guessed default.
+- **One permitted account route only.** No five-profile, identity, email-domain, social, alias, proxy, geo, stealth, or captcha-solver ladder. If the explicitly permitted operator-owned route fails, record `BLOCKED`/PARTIAL/UNAUTH.
+- **Do not vary IP, geo, proxy, identity, or browser fingerprint to evade signup, captcha, rate-limit, geo, or abuse controls.** Registration attempts, if explicitly permitted, use the operator's normal permitted route and stop at controls the rules do not explicitly permit bypassing.
 - **One pass per profile.** Never repeat the same submission on the same profile with unchanged conditions.
 - **Release confirmed-failed leases promptly.** Save diagnostics, check whether signup partially succeeded, then release a profile as soon as it is confirmed unauthenticated. Never release a profile holding authenticated or uncertain state.
-- **Identity fallback order is fixed.** Start with the configured catch-all domains on native signup. After native signup is exhausted, use distinct researcher-owned social identities only when the target visibly offers that sign-in method. After applicable social identities fail, try one unique matching platform alias through native signup: `<PLATFORM_ALIAS_BASE>+<unique>@<HACKERONE_ALIAS_DOMAIN>` for HackerOne or `<PLATFORM_ALIAS_BASE>+<unique>@<BUGCROWD_ALIAS_DOMAIN>` for Bugcrowd. Other platforms have no configured platform-alias fallback. Never use one platform's alias on another platform. This Phase 1 final fallback is an explicit exception to the general reservation of platform aliases for post-finding validation. Social profiles may be CDP-only and may not provide traffic-capture files.
+- **One permitted account route only.** Use the operator-owned identity route official rules explicitly permit for testing on that exact asset. Catch-all domains, social identities, and platform aliases are not a fallback ladder and must not be cycled to evade email-domain, identity, captcha, geo, or abuse controls. If the permitted route fails, record `BLOCKED`/PARTIAL/UNAUTH.
 - **Never connect to VNC. Ever.** It is a user-only escape hatch. Surface it only for an unresolved interactive CAPTCHA or anti-bot challenge that remains actionable in a held profile.
-- **Automatic access verdict is the default.** Missing signup, unavailable or pending platform credentials, expired mail, deterministic identity rejection, invite-only access, KYC, payment, national ID, unavailable SMS/MFA, SSO-only access, thin coverage, and exhausted signup ladders never ask whether to continue unauthenticated. Select RICH, PARTIAL, or UNAUTH from evidence and continue.
+- **Automatic access verdict is the default.** Missing signup, unavailable or pending platform credentials, expired mail, deterministic identity rejection, invite-only access, KYC, payment, national ID, unavailable SMS/MFA, SSO-only access, thin coverage, and a failed permitted signup route never ask whether to continue unauthenticated. Select RICH, PARTIAL, or UNAUTH from evidence and continue.
 
 ## Phase tracking
 
@@ -105,7 +106,7 @@ $YOUR_HUNT_BIN/hunt-phase-event start \
 
 ## User intervention notify: CAPTCHA only
 
-Fire this only when an unresolved interactive CAPTCHA or anti-bot challenge is still visible and actionable in a held browser profile after the bounded automated solver, token fallback, profile, provider, geo, Google, and platform-alias paths that apply. A user clicking **Show** and solving that exact challenge must plausibly change the outcome. Generic 403s, blank pages, fingerprint rejection, missing fields, unavailable credentials, MFA, SMS, KYC, payment, invite, SSO, provisioning, and exhausted access are not intervention reasons. **Only the orchestrator fires it. Subagents have no user channel.** In an autonomous public workflow run this pauses only this Phase 1 cycle's timeout while preserving wall time and intervention wait time.
+Fire this only when account creation/authenticated testing is explicitly permitted, an unresolved interactive CAPTCHA is visible in a held profile, and the operator manually solving that exact challenge is permitted and would plausibly change the outcome. Automated solver, token fallback, profile/provider/geo rotation, social fallback, and alias fallback are not prerequisites and must not be used to evade controls. Generic 403s, blank pages, fingerprint rejection, missing fields, unavailable credentials, MFA, SMS, KYC, payment, invite, SSO, provisioning, and exhausted access are not intervention reasons. **Only the orchestrator fires it. Subagents have no user channel.**
 
 ```bash
 $YOUR_HUNT_BIN/hunt-intervention wait \
@@ -166,7 +167,7 @@ RESOURCE_GRAPH_VALIDATOR="$HELP/validate-resource-graph.py"
 Phase 01 uses canonical public workflow helpers. Both subagents need readable script files because they do not inherit orchestrator shell functions. Source stays outside generated prompt and is referenced through `$HELP`.
 
 ```bash
-for helper in dump-auth.py prewalk.py walk.sh validate-resource-graph.py captcha-fallback.py your-sms-helper.py; do
+for helper in dump-auth.py prewalk.py walk.sh validate-resource-graph.py your-sms-helper.py; do
   [ -r "$HELP/$helper" ] || { echo "ERROR: missing public workflow Phase 01 helper: $HELP/$helper"; exit 1; }
 done
 [ -r "$OP_CANDIDATE_HELPER" ] || { echo "ERROR: missing public workflow operation candidate helper"; exit 1; }
@@ -174,16 +175,16 @@ done
 
 # Record exact helper revision used by this target without copying source into prompt.
 sha256sum "$HELP/dump-auth.py" "$HELP/prewalk.py" "$HELP/walk.sh" \
-  "$RESOURCE_GRAPH_VALIDATOR" "$HELP/captcha-fallback.py" "$HELP/your-sms-helper.py" \
+  "$RESOURCE_GRAPH_VALIDATOR" "$HELP/your-sms-helper.py" \
   "$OP_CANDIDATE_HELPER" "$THREAT_MODEL_HELPER" \
   > "$YOUR_TARGET_ROOT/raw/phase01-helper-sha256.txt"
 cat "$YOUR_TARGET_ROOT/raw/phase01-helper-sha256.txt"
 ```
 ## Testing Policy (read before any work)
 
-**No custom headers. No researcher-identifying headers. No program-mandated rate limits.** Non-negotiable; overrides any program scope instruction telling you otherwise.
+**Program rules win.** Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Obey every program-mandated header, rate limit, account rule, testing window, and stop condition literally. Never evade a WAF, rate limit, captcha, geo restriction, or access control to obtain proof; document the block and stop or use a permitted local alternative.
 
-A real attacker doesn't send `X-Bug-Bounty: <handle>`, doesn't add `X-Forwarded-For: 127.0.0.1` "just in case", and doesn't throttle to 1 RPS because the program asked. Findings that only fire WITH researcher headers reflect known issues, not real attack surface.
+If a required researcher header, rate limit, or other program condition changes what can be proved, state that limit in the evidence. Do not remove the condition to manufacture a stronger claim.
 
 Auth headers (`Cookie`, `Authorization: Bearer ...`) and explicit test-payload headers are the payload itself, allowed.
 
@@ -191,11 +192,11 @@ If an unannotated request returns 403 / WAF-block / Cloudflare challenge, docume
 
 ## Inputs
 
-1. `hunt/phase-00-recon.md`, especially **Auth Surface**: registration URL, login URL, captcha provider, verification method, and Phase 1 research account policy. Note any **auth-sibling host** the target redirects to during signup (`www.X.com` → `id.X.com` / `auth.X.com` / `account.X.com`). Phase 1 policy is always CATCHALL. Preserve any Final submission account policy for P09, but never apply it here. If the lightweight registration or login map is missing or vague, perform one targeted unauthenticated discovery pass against the listed host and evidence-backed first-party siblings, update the handoff files, and continue. Do not request a full Phase 0 rerun solely to fill an auth-map field.
+If the lightweight registration or login map is missing or vague, use official docs and already-collected evidence first. A targeted unauthenticated discovery pass is live testing: run it only on hosts explicitly in official scope and only if official rules explicitly permit that probing method; never extend it to sibling candidates on flow evidence alone. Update the handoff files with what was permitted, what was not run, and why.
 2. `$YOUR_ACCOUNTS_FILE`, the empty run-local non-secret account inventory. It may hold account labels, roles, login URLs, MFA methods, and operator vault entry names only, never credential values. Never read or reuse global or prior-run accounts.
 3. `raw/scope-hosts.txt` (Phase 0), for the auth-state dump across in-scope siblings.
 4. `raw/recon-endpoints.txt`, `raw/operation-candidates.jsonl`, and any SPA route manifests from Phase 0. These seed authenticated route coverage instead of relying on guessed paths alone.
-5. `sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND list`. If the browser manager is unreachable, surface and stop.
+5. `$YOUR_BROWSER_PROFILE_COMMAND list`. If the browser manager is unreachable, surface and stop.
 6. When present, `raw/mobile-handoff/import-manifest.json`, imported package
    reports, seeds, and `python3 $YOUR_HELPERS_ROOT/mobile-handoff-results.py list`.
    They describe exact P02 hypotheses whose account, subscription, object, role,
@@ -227,30 +228,25 @@ recipe and resource graph. If payment, KYC, SMS, special enterprise entitlement,
 or another unavailable prerequisite prevents that state, record the exact gap so
 P02 can return `partial` or `blocked` rather than rebuilding accounts later.
 
-### Scope nuance: first-party functional siblings are target surface
+### Scope nuance: sibling hosts do not expand scope
 
-Many programs list `www.X` while signup, login, account management, or the application API lives on `app.X.example`, `id.X.com`, `auth.X.com`, `account.X.com`, `login.X.com`, or `api.X.com`. **A first-party sibling directly used by the listed application is part of the same target surface.** Following that flow is normal user behavior.
-
-- Phase 1 may walk signup, verification, login, onboarding, account, and application routes on that sibling to establish access.
-- Record each sibling in `raw/functional-sibling-hosts.tsv` with role and flow evidence, and ensure its hostname exists in `raw/scope-hosts.txt`. Phase 2 and later phases may test it as part of the target.
-- Passive DNS discovery or a suggestive hostname is not enough. Third-party identity providers, captcha, analytics, CDN, support SaaS, and payment processors remain external.
-- A program rule explicitly excluding the sibling wins. Generic scope wording that names `www.X` does not exclude a directly linked first-party `account.X`, `auth.X`, or `api.X`.
+Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there.
 
 ### Hard blockers
 
-These stop a registration ladder early. They do **not** stop the phase; you continue with whatever access exists and finish PARTIAL or UNAUTH.
+These stop the permitted registration route. They do **not** stop the phase; you continue with whatever access exists and finish PARTIAL or UNAUTH.
 
-An obvious deterministic wall does not justify repeating five unchanged native submissions. Skip redundant native passes, then try Google only if changing the authentication route could plausibly bypass the wall. A target-side post-auth KYC, payment, invite, residency, or entitlement wall proven identical after social login is exhausted after that proof; do not burn the remaining Gmail identities or a platform alias against the same post-auth requirement.
+A deterministic wall ends that route. Do not repeat submissions or switch authentication route, identity, profile, proxy, geo, or solver to bypass it.
 
-**This shortcut is scoped to post-auth walls and never skips the platform-alias fallback.** A pre-auth identity rejection, meaning an email-domain constraint, tenant or org allowlist, or a signup route that rejects the identity before any account exists, is the exact condition the alias fallback exists to defeat. Advance to it rather than terminating, as Step 4's five-pass classification already requires. Never derive UNAUTH or PARTIAL from an inferred wall: an access mode is valid only when the ladder it claims to have exhausted produced at least one recorded live attempt per rung, or the rung is genuinely unavailable for a stated reason. A Phase 0 observation is a hypothesis to test in Step 4, never a substitute for an attempt. When the credential status file names a required researcher email domain, go straight to the matching platform-alias attempt without first spending the catch-all and Google rungs against a domain that is already known to fail.
+**Identity rejection is a stop signal for that route.** Email-domain constraints, tenant/org allowlists, and signup identity rejection are not conditions to defeat with alias, social, profile, proxy, or geo fallbacks. Derive PARTIAL/UNAUTH/`BLOCKED` from the permitted route actually attempted or the gate reason it was not run. A Phase 0 observation is a hypothesis, never authorization for a live attempt.
 
 - KYC document upload required (passport / ID / bank statement)
 - Mandatory paid plan with no free tier
 - Hard invite-only or paid waitlist with no public signup
 - Federated SSO ONLY with no supported social option usable by the configured research identities
 - National-ID or strict-checksum field (Finnish HETU, Swedish personnummer)
-- SMS verification no available number can receive after the owned US, UK, <YOUR_SMS_PROVIDER> AU, AU device SIM, and bounded <YOUR_SMS_PROVIDER> fallback
-- Program rules EXPLICITLY forbid interacting with the auth sibling. Generic "don't test out-of-scope hosts" does NOT count.
+- SMS verification required but no operator-owned number/route is explicitly permitted and available
+- Official scope/rules do not explicitly include the auth host or permit the account/authenticated method
 
 ## Things to know before you start
 
@@ -258,13 +254,12 @@ An obvious deterministic wall does not justify repeating five unchanged native s
 - If the site offers English, switch to it.
 - Match inputs generically (type, name, id, autocomplete, placeholder, label). Don't hardcode per-site selectors.
 - React inputs need the prototype `value` setter + dispatched `input`/`change` events. `el.value = x` alone does not update React state.
-- <YOUR_CAPTCHA_SOLVER> attempts reCAPTCHA, hCaptcha, Turnstile, Cloudflare, and GeeTest in-page. Wait up to 30s and never click the widget during the extension pass. A timeout means the extension pass failed, not that every <YOUR_CAPTCHA_SOLVER> API path is unavailable.
-- Record the captcha iframe host and version. Custom hCaptcha asset hosts may not match the extension's `*.hcaptcha.com/captcha/*` content-script rule. Legacy GeeTest v3 (`.geetest_panel`) differs from current GeeTest v4 (`.geetest_captcha`). Do not group them under a generic captcha failure.
-- SMS OTP: prefer email. Use provider order, current number inventory, and inbox commands in `$YOUR_RESOURCE_GUIDE` section "SMS OTP (last resort)." Poll only messages newer than send time and use physical SIMs only after virtual options fail. After all fixed US, UK, and AU numbers fail, use the bounded <YOUR_SMS_PROVIDER> ladder: cheapest available different-country `opt19` number first, then the target's exact service code. The helper enforces USD 2.00 per number and at most three <YOUR_SMS_PROVIDER> allocations are allowed per target account. Cancel a number immediately when the site rejects it. Block it after 580 seconds with no SMS.
+- **Captcha/anti-bot:** stop and record `BLOCKED` unless official rules explicitly permit the exact automated solving method. Operator manual solving only where account creation/authenticated testing is explicitly permitted. Never use solver services, token injection, stealth, proxy/IP/identity rotation, or profile ladders to evade the control.
+- SMS OTP: use only an operator-owned number/route official rules explicitly permit; never cycle virtual numbers, countries, providers, or allocations to obtain access. If unavailable, record `BLOCKED`.
 - Multi-step signup: after submit, re-read the page. New form? Fill it. Repeat.
-- Email verification for catch-all accounts: poll `https://<EMAIL_API_HOST>/emails?to=<exact-address>`. For Bugcrowd or HackerOne aliases, poll `$YOUR_FORWARDED_INBOX` and isolate mail by expected subject and request timestamp. Pull the link or OTP only from that matching message.
-- "Ready, you can now log in" does NOT count as authenticated. Drive to a real authed view and confirm the session cookie.
-- **Social sign-in precedes the platform-alias fallback.** Start with fresh catch-all native signup. After the native profile ladder fails, use distinct configured social identities only if the target visibly offers that sign-in method. Use a different identity per target account. Clear only target-origin state before each social attempt; preserve social-provider cookies. Do not test the social provider itself. Social profiles may provide CDP evidence but no traffic-capture file, so access can remain PARTIAL even when authentication succeeds. If social sign-in is unavailable or exhausted and the failure supports an email-domain or identity restriction, make the final matching platform-alias native retry described below.
+- Email verification: poll only the operator-owned mailbox for the permitted account route, matching subject/timestamp. Do not cycle mailbox domains or aliases to evade identity controls.
+- "Ready, you can now log in" does not count as authenticated. Confirm authenticated state only inside the explicitly permitted authenticated-testing route.
+- **Account routes:** use only account-creation/authentication routes official rules explicitly permit for testing on that exact asset, with operator-owned identities. Social sign-in, catch-all domains, and platform aliases are not fallbacks to evade identity, email-domain, captcha, geo, or abuse controls. If the permitted route fails, record `BLOCKED`/PARTIAL/UNAUTH honestly.
 
 ### MFA and TOTP vault handling
 
@@ -281,7 +276,7 @@ Do not enable optional MFA merely for setup. If signup, onboarding, login, or us
 ## Step 1: Pre-flight
 
 ```bash
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND list
+$YOUR_BROWSER_PROFILE_COMMAND list
 cat "$YOUR_ACCOUNTS_FILE"
 
 READ_KEY="$($YOUR_EMAIL_API_KEY_COMMAND)"
@@ -313,7 +308,7 @@ fi
 
 ### Blind-run identity rule
 
-Create new unique identities for native signup. Never log in with an account found outside the non-secret `$YOUR_ACCOUNTS_FILE` inventory, except a platform-supplied account referenced by an operator vault entry, the configured social fallback after native failures, and the final matching platform-alias native fallback. The social exception uses dedicated researcher-owned identities and may create a new target account or reopen a prior target-side account linked to that identity. The platform-alias exception always creates a fresh unique plus alias for this run and account. Record `target_account_state=new|existing|unknown`; never claim an existing social account was freshly registered. Validate every usable identity live, store its credential values only in the operator vault, and record only its label and vault entry name in the run-local inventory. Never read canonical or prior-run target credentials. If registration fails for a recoverable profile, IP, geo, or bot-wall reason, apply the five-profile ladder from Step 4.
+Create operator-owned test identities only if official rules explicitly permit account creation for testing on that exact asset. Never use fake identities to evade account, KYC, rate-limit, geo, captcha, or abuse controls, and never log in with an account found outside the non-secret inventory except a platform-supplied account referenced by an operator vault entry. Social or alias fallback only when program rules explicitly permit that account route. Validate identity live only under explicit authenticated-testing permission; store credential values only in the operator vault and record only label and vault entry name. If registration is blocked by profile, IP, geo, captcha, or bot-wall controls, document the block; do not rotate identities/IPs or use solver services to evade it unless official rules explicitly permit that exact method.
 
 When platform-supplied access exists, map each operator vault entry name and
 its labelled account or role to the target login, retrieving values only
@@ -375,24 +370,13 @@ look for a Forgot Password route on a target that has no password. When the
 program issued one identity per tenant, drive each through the same route to get
 A and B rather than registering anything natively.
 
-If an archived
-activation link or temporary password has expired, or neither store has matching
-provisioning mail, try the target's Forgot Password flow once for each exact
-requested alias when the target exposes a reset route. Record the reset request
-time, then check the active store for only the matching newer reset message. A
-successful reset proves that the program provisioned the account even when the
-original message aged out. An unknown-account response, no matching reset mail,
-or an absent reset route exhausts that alias without intervention. Check this
-sequence once at Phase 1 start. Do not wait or ask the user when it yields no
-access. Continue the normal native signup ladder, then PARTIAL or UNAUTH as
-appropriate. A later platform sync may still turn the pending request into
-claimed credential values for a future run.
+If an archived activation link or temporary password has expired, do not use Forgot Password, reset, alias cycling, or signup ladders to manufacture access unless official rules explicitly permit that exact account-recovery/creation method. Record the provisioning blocker and route PARTIAL/UNAUTH/`BLOCKED`.
 
 ## Step 2: Acquire Account A's first browser profile
 
-Never hardcode a native-signup profile number. Pass a geo supported by your browser manager when the target is region-specific, or `acquire` with no geo when region does not matter. Keep any reserved social identities in the browser manager's own configuration, not in these prompts.
+Never hardcode a native-signup profile number. Do not select geo/proxy/provider conditions to evade region, abuse, or identity controls; use the operator's normal permitted route only.
 
-Acquire only A now. Do not reserve B before A proves a working configuration. B is acquired after A succeeds and starts on A's exact working geo/provider.
+Acquire only A now, and only for an explicitly permitted account/authenticated route. B is acquired after A succeeds through the same permitted route; no geo/provider condition is inherited as an evasion recipe.
 
 ```bash
 # EXPECTED_CC="us"  # target's expected 2-letter country from recon/locale
@@ -405,12 +389,12 @@ PROFILE_A=$(echo "$ACQ_A" | grep -oE '^[0-9]+' | head -1)
 CDP_A=$((YOUR_CDP_BASE_PORT + PROFILE_A)); MITM_A=$((YOUR_MITM_BASE_PORT + PROFILE_A))
 
 if [ -n "${EXPECTED_CC:-}" ] && [ -z "${GEO:-}" ]; then
-  sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_A" "$EXPECTED_CC"
+  $YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_A" "$EXPECTED_CC"
 fi
 
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND list
+$YOUR_BROWSER_PROFILE_COMMAND list
 echo "A=p$PROFILE_A CDP=$CDP_A mitm=$MITM_A"
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_A"
+$YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_A"
 ```
 
 If `acquire` returns "no free profile", STOP. Do not release another client's profile. Surface contention.
@@ -420,8 +404,8 @@ A and B are not each other's fallbacks. If A fails, acquire a new profile for A.
 ## Step 3: Pick identities
 
 - **Names**: realistic first + last matching the target's locale. TLD is the primary signal (`.fi` Finnish, `.de` German, `.uk` British; `.com`/`.io`/`.net` default to US/UK English unless recon says otherwise). A and B differ. Never "Test", "BugBounty", "Admin", "asdf".
-- **Email policy**: use configured catch-all domains in order: `<CATCH_ALL_DOMAIN_1>`, `<CATCH_ALL_DOMAIN_2>`, `<CATCH_ALL_DOMAIN_3>`, then `<CATCH_ALL_DOMAIN_4>`. Move to the next catch-all only after a deterministic domain rejection. If all configured domains fail, exhaust applicable social sign-in identities, then make one final native-signup attempt per required account with the matching platform alias.
-- **Platform-alias final fallback**: HackerOne uses a fresh `<PLATFORM_ALIAS_BASE>+<unique>@<HACKERONE_ALIAS_DOMAIN>`; Bugcrowd uses a fresh `<PLATFORM_ALIAS_BASE>+<unique>@<BUGCROWD_ALIAS_DOMAIN>`. Use only the alias matching `{{platform}}`. Both forward to `$YOUR_FORWARDED_INBOX`; query that destination and filter by expected subject and request timestamp. Never use the bare alias, reuse an alias, or use a platform alias before the configured catch-alls and applicable social identities are exhausted. On platforms without a configured alias, record `platform alias unavailable` and continue PARTIAL or UNAUTH.
+- **Email policy**: use one operator-owned mailbox identity official rules explicitly permit for testing. Do not cycle catch-all domains, social identities, or platform aliases after rejection.
+- **Platform alias**: use only if official rules explicitly require or permit that exact identity route for this program; never as a fallback to defeat email-domain or identity rejection.
 - **Supplied credentials are exempt from the alias-shape rules above.** Those rules govern identities *you* generate for native signup. An identity the program provisioned and the operator imported into the vault is used exactly as issued, including a bare `<PLATFORM_ALIAS_BASE>@<HACKERONE_ALIAS_DOMAIN>` with no plus suffix, and including reuse across A and B when the program issued one identity per tenant. Never regenerate, substitute, or add a plus suffix to a supplied identity, and never reject one for failing the freshness or plus-alias rule.
 - **Phone**: use a researcher-owned test number permitted by the target and your program rules. A and B must use distinct numbers when the workflow requires it. Never use a real person's number.
 - **DOB**: pre-1990. A and B can share.
@@ -454,9 +438,11 @@ echo "Email policy: $ACCOUNT_EMAIL_POLICY  mailbox A=$MAILBOX_QUERY_A mailbox B=
 
 Record `ACCOUNT_EMAIL_POLICY`, `CATCHALL_DOMAIN`, any platform alias used, and every domain rejection in `hunt/account-creation-process.md`. Before requesting each verification message, record UTC send time. Query only the exact catch-all account address for catch-all identities. For a platform alias, query destination `$YOUR_FORWARDED_INBOX` and isolate the message by expected subject and request timestamp.
 
-The email ladder is bounded and separate from the five-profile egress ladder. On an exact `email domain not allowed`, `invalid email`, or equivalent rejection before account creation, try `<CATCH_ALL_DOMAIN_1>`, then `<CATCH_ALL_DOMAIN_2>`, then `<CATCH_ALL_DOMAIN_3>`, then `<CATCH_ALL_DOMAIN_4>` in the same profile. After all configured domains fail, continue through applicable social identities first. If social sign-in is unavailable or exhausted, use one final matching platform-alias native retry at the most promising proven native condition. Do not treat captcha, generic 403, timeout, fraud rejection, or `security_not_allowed` as proof an email domain failed. Those remain profile or egress diagnostics.
+Email-domain rejection is a stop signal for that route unless official rules explicitly permit another operator-owned mailbox route. Do not cycle catch-all domains, social identities, aliases, profiles, proxies, or geos to evade identity or abuse controls.
 
-## Step 4: Register Account A
+## Step 4: Register Account A (only by explicit scope permission)
+
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. If account creation is not explicitly permitted on this exact asset, skip every registration step below and record `NOT RUN`/`BLOCKED`.
 
 **You do this one yourself.** A is the reference run; everything you learn here becomes the recipe B replays.
 
@@ -479,163 +465,27 @@ fi
 echo "REG_URL=$REG_URL"
 ```
 
-Reconcile registration host before navigation. If `REG_URL` is a first-party functional sibling documented by Phase 0, or directly reached from the listed target's signup flow now, add it to both files before authenticated walk. Record concrete redirect, link, form action, or API evidence. Never add a third-party IdP or payment host.
+Reconcile the registration host against the official scope text before navigation. Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there. Never add a third-party IdP or payment host, and never add a sibling to the operational host list on flow evidence alone.
 
-```bash
-REG_HOST=$(printf '%s\n' "$REG_URL" | sed -E 's|^[A-Za-z][A-Za-z0-9+.-]*://||; s|/.*||; s|:[0-9]+$||' | tr '[:upper:]' '[:lower:]')
-FUNCTIONAL_SIBLING_HOST=""  # set to REG_HOST only after the evidence review above
-FUNCTIONAL_ROLE="auth/account"
-FUNCTIONAL_EVIDENCE=""      # exact listed-target URL and redirect/link/form evidence
-if [ -n "$FUNCTIONAL_SIBLING_HOST" ]; then
-  [ "$FUNCTIONAL_SIBLING_HOST" = "$REG_HOST" ] || { echo "ERROR: sibling does not match registration host"; exit 1; }
-  [ -n "$FUNCTIONAL_EVIDENCE" ] || { echo "ERROR: functional sibling evidence is required"; exit 1; }
-  printf '%s\t%s\t%s\n' "$FUNCTIONAL_SIBLING_HOST" "$FUNCTIONAL_ROLE" "$FUNCTIONAL_EVIDENCE" \
-    >> raw/functional-sibling-hosts.tsv
-  { cat "$SCOPE_HOSTS_FILE"; printf '%s\n' "$FUNCTIONAL_SIBLING_HOST"; } \
-    | sort -u > "$SCOPE_HOSTS_FILE.tmp"
-  mv "$SCOPE_HOSTS_FILE.tmp" "$SCOPE_HOSTS_FILE"
-fi
-```
+Record any sibling host only in `raw/functional-sibling-hosts.tsv` as an unverified candidate with role and flow evidence. Do not merge it into `scope-hosts.txt` and do not navigate, register, log in, probe, or test it unless official scope explicitly names it or a stated wildcard covers it and official rules explicitly permit the exact live method.
 
-Open Chrome via CDP on `http://$YOUR_CDP_HOST:$CDP_A`, navigate the registration URL, read the page, do the next thing. Repeat until authed.
+Only under explicit official permission for account creation and authenticated testing on that exact asset, open Chrome via CDP, navigate the registration URL, and complete the permitted operator-owned signup flow. Obey captcha, rate-limit, geo, and account rules literally; stop at any control the rules do not explicitly permit bypassing.
 
-**Tools:** CDP (`/json/list`, `Page.navigate`, `Runtime.evaluate`, `Network.getCookies`, `Input.dispatchKeyEvent`); <YOUR_CAPTCHA_SOLVER> in-page; catch-all email at `GET https://<EMAIL_API_HOST>/emails?to=<exact-account-address>` with `X-Api-Key` loaded from your protected secret store; traffic capture at `$YOUR_BROWSER_FLOW_DIR/p$PROFILE_A/current.flow`.
+**Tools:** CDP and operator-owned mailbox access only within explicit live-testing permission. Captcha is operator-manual where permitted or `BLOCKED`; automated solving only with explicit official permission for that exact method. Traffic capture only for permitted operator-owned test traffic.
 
 **Done means:** form submitted, verification completed, page on a real authed view, a session credential present in cookies / localStorage / sessionStorage, and any mandatory MFA enrolled with its seed and recovery codes saved only in the operator vault. A live session whose mandatory device-bound factor cannot be recovered is `MFA session-only`, not durable reusable access.
 
 That is registration done, not *access* done. Step 6 is where you establish whether there is anything behind the login. Do not declare A finished at an onboarding wall.
 
-### Five-profile native ladder, Google social fallback, then platform alias
+### Permitted account route only; no profile/geo/social ladder
 
-Record a diagnostics row before each pass:
+Record one diagnostics row for the single permitted account route: account, profile, official permission citation, outcome, released, and exact failure signature. Do not record or run pass 1/2/3/4/5, social, alias, proxy, geo, stealth, or captcha-solver fallbacks.
 
-| Account | Pass | Profile | Egress mode and country | Outcome | Released | Failure signature |
-|---------|------|---------|-------------------------|---------|----------|-------------------|
-| A | 1/2/3/4/5 or social | pN | `us-ws`, `gb-sticky`, `google-native-tls` | success/fail | yes/no + reason | exact page error, HTTP status, captcha vendor, or timeout |
+Track the permitted lease explicitly with the profile and owner actually acquired. Before any replacement, check whether signup partially succeeded through operator-owned mailbox/session evidence; never submit again merely to diagnose a control. Release only a confirmed-failed lease.
 
-Run `browser-profile-command country N` before navigation to capture live egress. Never use rotating mode for signup; IP rotation breaks sessions.
+If the one permitted account route fails, save diagnostics, release only the failed lease, and derive PARTIAL/UNAUTH/`BLOCKED`. Do not retry through other profiles, identities, social sign-in, platform aliases, proxies, geos, stealth, or captcha solvers to obtain access.
 
-**Pass 1:** the Step 2 profile, expected geo. One complete pass. Multi-step pages and email verification are part of this single pass.
-
-Track the winning lease explicitly. Initialize before the first pass:
-
-```bash
-WINNING_PROFILE_A="$PROFILE_A"
-WINNING_OWNER_A="$OWNER_A"
-WINNING_GEO_A="${GEO:-${EXPECTED_CC:-}}"
-WINNING_PROVIDER_A=<YOUR_PROXY_PROVIDER>
-WINNING_CAPTURE_MODE_A=mitm
-AUTH_METHOD_A=native
-```
-
-**Before every replacement:** poll email and try login to determine whether the previous pass actually created the account. Save diagnostics. If it is confirmed unauthenticated, release it immediately with `browser-lease.py release --profile N --owner OWNER --role access-a-failed-pass-N`. If state is authenticated or uncertain, keep it held and reconcile before another submission.
-
-**Pass 2, fresh profile, same geo and <YOUR_PROXY_PROVIDER> provider:** required if Pass 1 fails recoverably. This separates one exit-IP failure from a geo/provider failure.
-
-```bash
-ACCOUNT_LABEL=a
-PASS_N=2
-RETRY_OWNER="${YOUR_LEASE_OWNER_PREFIX}:${YOUR_LEASE_CYCLE}:profile-${ACCOUNT_LABEL}-retry-${PASS_N}"
-ACQ_RETRY=$(python3 "$YOUR_HELPERS_ROOT/browser-lease.py" acquire \
-  --owner "$RETRY_OWNER" --role "access-${ACCOUNT_LABEL}-retry" --geo "${GEO:-}" \
-  --origins-file "$SCOPE_HOSTS_FILE")
-PROFILE_RETRY=$(echo "$ACQ_RETRY" | grep -oE '^[0-9]+' | head -1)
-# Do not exit on one unavailable retry. Record it and continue through the
-# remaining planned conditions. After the ladder, derive access automatically unless an actionable CAPTCHA remains.
-if [ -z "$PROFILE_RETRY" ]; then
-  echo "WARN: pass $PASS_N unavailable; continue remaining conditions"
-else
-  CDP_RETRY=$((YOUR_CDP_BASE_PORT + PROFILE_RETRY)); MITM_RETRY=$((YOUR_MITM_BASE_PORT + PROFILE_RETRY))
-  if [ -n "${EXPECTED_CC:-}" ] && [ -z "${GEO:-}" ]; then
-    sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_RETRY" "$EXPECTED_CC"
-  fi
-  sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_RETRY"
-fi
-```
-
-**Passes 3 through 5 use distinct useful conditions:**
-
-- **Pass 3:** fresh <YOUR_PROXY_PROVIDER> profile in a different supported geo. Prefer `us` when Passes 1 and 2 were not US; prefer `gb` when they were US. Warm-browse the target origin first.
-- **Pass 4:** change provider. If country-locked, use a fresh profile with a validated sticky <YOUR_PROXY_PROVIDER> exit in the expected country. Otherwise use another supported <YOUR_PROXY_PROVIDER> geo not yet tried. Never use rotating mode.
-- **Pass 5:** use the most promising condition reached so far with a fresh exit IP. If no pass progressed further than the others, use an untried <YOUR_PROXY_PROVIDER> geo or same-country <YOUR_PROXY_PROVIDER>. Do not duplicate Pass 4's geo, provider, and exit condition without recording that all alternatives failed validation or were unavailable.
-- Verify live country and IP before navigation. Retry <YOUR_PROXY_PROVIDER> validation once. A dead proxy validation does not consume a signup pass; acquire another condition.
-
-Classify conservatively:
-- One profile fails, later same-geo profiles succeed → profile / exit-IP block.
-- Both <YOUR_PROXY_PROVIDER> fail, same-geo <YOUR_PROXY_PROVIDER> succeeds → <YOUR_PROXY_PROVIDER> provider block.
-- Two same-geo <YOUR_PROXY_PROVIDER> profiles fail, alternate-geo succeeds → original geo/provider reputation condition; do not call it an application blocker.
-- All 5 fail with the same deterministic validation response → **application or identity requirement, not profile-specific.** Continue to Google fallback if offered, then the matching platform-alias fallback when relevant, before using this classification at Step 9.
-
-Whenever Pass 2 through Pass 5 succeeds, immediately set `WINNING_PROFILE_A`, `WINNING_OWNER_A`, `WINNING_GEO_A`, `WINNING_PROVIDER_A`, and `WINNING_CAPTURE_MODE_A=mitm`. Then rebind the canonical A variables before writing the recipe, provisioning, or dispatching the walker:
-
-```bash
-if [ "$WINNING_PROFILE_A" != "$PROFILE_A" ]; then
-  PROFILE_A="$WINNING_PROFILE_A"
-  OWNER_A="$WINNING_OWNER_A"
-  CDP_A=$((YOUR_CDP_BASE_PORT + PROFILE_A)); MITM_A=$((YOUR_MITM_BASE_PORT + PROFILE_A))
-fi
-echo "winning A profile: p$PROFILE_A CDP=$CDP_A mitm=$MITM_A owner=$OWNER_A"
-```
-
-Do not dispatch the walker with the original failed profile. Save its diagnostics, then release only that failed lease as shown.
-
-**Social fallback after five native passes:**
-
-Use it only when a visible supported social sign-in control exists on the target. Try available configured social identities in order, skipping identities already attempted for this target. Each social identity is used for at most one target account and one pass. Never reuse A's social identity for B.
-
-Identity map: use only researcher-owned social identities configured for this run. Keep their addresses and recovery material outside the prompt. If the provider requests recovery, use a fresh challenge timestamp and the configured recovery destination or SMS inbox. Query only the matching newer challenge. After applicable social identities, automated recovery, and the platform-alias fallback are exhausted, derive PARTIAL or UNAUTH without asking unless an actionable CAPTCHA remains.
-
-```bash
-SOCIAL_OWNER="${YOUR_LEASE_OWNER_PREFIX}:${YOUR_LEASE_CYCLE}:profile-a-social-${SOCIAL_N}"
-SOCIAL_ACQ=$(python3 "$YOUR_HELPERS_ROOT/browser-lease.py" prepare-social \
-  --profile "$SOCIAL_N" --owner "$SOCIAL_OWNER" --role access-a-google \
-  --origins-file "$SCOPE_HOSTS_FILE")
-```
-
-`prepare-social` clears only target-origin cookies, storage, cache, and tabs. It preserves Google cookies and verifies target cookies are empty. Drive the target's real Google button via CDP. Do not navigate Google account settings, change recovery data, or test Google. A successful social pass must end on a real target-authenticated view with a target session credential.
-
-After OAuth, classify whether the target created a new account, reopened an existing Google-linked account, or leaves that unknown. Existing researcher-owned target state is usable fallback access but must be recorded as such. Distinct A/B Google identities remain mandatory for cross-account work.
-
-On social failure, record the target error and release that exact owner through `browser-lease.py release` before trying the next unused identity. On success set `WINNING_PROFILE_A=$SOCIAL_N`, `WINNING_OWNER_A=$SOCIAL_OWNER`, `WINNING_GEO_A=<observed-geo>`, `WINNING_PROVIDER_A=<YOUR_PROXY_PROVIDER>-native-tls`, `WINNING_CAPTURE_MODE_A=cdp-only-native-tls`, and `AUTH_METHOD_A=social`; then recompute `PROFILE_A`, `OWNER_A`, `CDP_A`, and `MITM_A`. Keep the winner leased. The authenticated walk uses CDP route evidence, ignores any flow file, and cannot be RICH solely from this capture.
-
-**Platform-alias native fallback after Google:**
-
-Use this once per required account only after all four catch-all domains were deterministically rejected or the target explicitly requires the matching platform researcher domain, and applicable Google identities are unavailable or exhausted. Do not use it to relabel a captcha, bot, IP, geo, KYC, payment, invite, or generic fraud rejection as an email-domain failure.
-
-```bash
-case "{{platform}}" in
-  hackerone) PLATFORM_ALIAS_DOMAIN="<HACKERONE_ALIAS_DOMAIN>" ;;
-  bugcrowd)  PLATFORM_ALIAS_DOMAIN="<BUGCROWD_ALIAS_DOMAIN>" ;;
-  *)         PLATFORM_ALIAS_DOMAIN="" ;;
-esac
-
-if [ -n "$PLATFORM_ALIAS_DOMAIN" ]; then
-  ACCOUNT_EMAIL_POLICY="platform-alias"
-  ACCT_A_EMAIL="<PLATFORM_ALIAS_BASE>+workflow-a-${TS}@${PLATFORM_ALIAS_DOMAIN}"
-  MAILBOX_QUERY_A="$YOUR_FORWARDED_INBOX"
-else
-  echo "platform alias unavailable for {{platform}}"
-fi
-```
-
-Use a fresh flow-capable profile configured to the most promising proven native geo/provider condition. This is one identity fallback attempt, not a new five-profile egress ladder. Drive native signup with the new alias, record UTC send time, then query `$YOUR_FORWARDED_INBOX` for only the matching newer subject or request. On failure, save diagnostics and release that exact lease. On success set the literal winning profile and owner, `WINNING_CAPTURE_MODE_A=mitm`, `AUTH_METHOD_A=platform-alias`, and `target_account_state=new`; keep the winner leased. Account B uses `<PLATFORM_ALIAS_BASE>+workflow-b-${TS}@${PLATFORM_ALIAS_DOMAIN}` and its own fresh profile. Add a further unique suffix if any generated alias was already attempted.
-
-**Bot-wall handling.** Identify the vendor and apply the fix to the *next fresh profile*:
-- **Kasada** (`KPSDK` / `ips.js` + `KP_UIDz` cookie; blank or stuck page): caused by stealth injector JS patches. Profiles default to webrtc-only, which passes. If the full set is on, `echo off > $YOUR_STEALTH_MODE` or remove `$YOUR_STEALTH_FEATURES` before the next acquire. MITM is irrelevant to Kasada.
-- **CDN bot protection** (`_abck=~-1~` + `403 Access Denied` / `cdn.example` on POST): MITM TLS fails the edge sensor; the flow needs MITM off. Stealth is irrelevant.
-- **Captcha unresolved after ~30s:** classify before rotating. Record provider, version, iframe host, visible challenge text, response-token length, and whether the flow contains a <YOUR_CAPTCHA_SOLVER> recognition request. A recognition request plus an empty target token means the solver acted but the challenge was rejected. No recognition request with a custom iframe host usually means an injection or unsupported-widget gap.
-- **Supported token captcha fallback:** before rotating, run at most one <YOUR_CAPTCHA_SOLVER> token job for that distinct sitekey/profile condition. Currently the helper supports hCaptcha:
-
-  ```bash
-  python3 "$HELP/captcha-fallback.py" \
-    --profile "$PROFILE_A" --provider hcaptcha --url-prefix "$REG_URL"
-  ```
-
-  It reads the key from the managed extension, sends the exact profile <YOUR_PROXY_PROVIDER> proxy, cookies, page URL, sitekey, and real browser User-Agent through <YOUR_CAPTCHA_SOLVER>'s documented Token API, then injects through the widget's page callback. It never prints the key, proxy credentials, or token. It rejects an active <YOUR_PROXY_PROVIDER> override because that would make the API solve from a different IP than Chrome. It does **not** submit the target form. Submit normally and verify the target response. `token-injected-target-unverified` is not success. A provider timeout remains unresolved and proceeds to the next useful profile condition. A target rejection, such as HTTP 422, remains a captcha failure and must not be relabeled as an email-domain rejection. Custom vendor endpoints can reject an otherwise valid standard hCaptcha token.
-- **Legacy GeeTest v3 (`.geetest_panel`):** <YOUR_CAPTCHA_SOLVER> v0.6.1 may detect the panel without moving the slider. <YOUR_CAPTCHA_SOLVER> has a GeeTest recognition API but no GeeTest Token API. Do not claim API fallback success unless a version-matched drag executor reaches the target's verified state. Otherwise continue the bounded profile/geo ladder, then Google fallback when offered.
-- **Fingerprint reject, form error, blank page, or two fill attempts with no progress:** next fresh profile.
-
-**If all five native profiles, all applicable social identities, and the matching platform-alias fallback fail or are unavailable for A:** do not dispatch subagents. Record the exact failure and derive UNAUTH or PARTIAL without asking. Only go to the CAPTCHA intervention block if the final failure is an unresolved actionable CAPTCHA or anti-bot challenge. If no supported social button exists, record `social fallback unavailable` rather than attempting unrelated IdPs. If `{{platform}}` is neither HackerOne nor Bugcrowd, record `platform alias unavailable` rather than borrowing another platform's domain.
+**Bot-wall handling:** document the vendor/control and stop that route. Do not enable stealth, patch fingerprints, rotate proxies/IPs, disable capture to evade an edge sensor, or use solver services unless official rules explicitly permit that exact method. Captcha is operator-manual only where account creation/authenticated testing is explicitly permitted, otherwise `BLOCKED`. Fingerprint rejection, form error, blank page, or no progress ends the route; there is no next fresh profile.
 
 ## Step 5: Write the recipe
 
@@ -646,20 +496,20 @@ It must be operational, not prose. B should be able to follow it without re-deri
 ```markdown
 # Account creation process, $TARGET
 Date: {date}
-Derived from: Account A, profile p{PROFILE_A}, pass {N}
+Derived from: Account A, profile p{PROFILE_A}, permitted account route
 
 ## Working configuration
 - Registration URL: {REG_URL}
-- Account email policy: {catchall / google / platform-alias}
-- Catch-all domain: {<CATCH_ALL_DOMAIN_1> / <CATCH_ALL_DOMAIN_2> / <CATCH_ALL_DOMAIN_3> / <CATCH_ALL_DOMAIN_4> / not-applicable}
-- Platform alias: {exact unique alias / not-used}
-- Email policy reason: identity ladder outcome; include rejected catch-all, Google, and platform-alias diagnostics
-- Inbox query: {exact catch-all account address / $YOUR_FORWARDED_INBOX for platform alias / social recovery destination}
-- Functional auth/account sibling (included in `raw/scope-hosts.txt`): {host, role, evidence; or none}
-- Geo: {us/gb/...}  Egress mode: {us-ws / gb-sticky / ...}
-- Winning profile: p{PROFILE_A} (native pass {N} of 5, social fallback, or platform-alias native fallback)
+- Account email policy: {operator-owned route explicitly permitted by official rules}
+- Mailbox route: {operator-owned mailbox / not-applicable}
+- Platform alias: {only if official rules explicitly require/permit it; otherwise not-used}
+- Email policy reason: permitted account-route outcome and exact blocker, if any
+- Inbox query: {operator-owned mailbox query for the permitted route}
+- Sibling candidate: {host, role, flow evidence, official-scope status; never included in scope-hosts on flow evidence alone}
+- Official live-testing permission: {exact quote, asset, method, account/data boundary, stop condition}
+- Winning profile: p{PROFILE_A} (permitted account route only; record official permission citation)
 - Stealth setting required: {default webrtc-only / off}
-- Capture: {traffic capture for catch-all or platform-alias native signup / CDP-only native TLS for social fallback}
+- Capture: {permitted traffic capture / CDP-only evidence; record gate limits}
 
 ## Page sequence
 1. {URL} - {what is on it}
@@ -674,9 +524,9 @@ Derived from: Account A, profile p{PROFILE_A}, pass {N}
 - Provider: {recaptcha / hCaptcha / Turnstile / Cloudflare / GeeTest / none}
 - Version and frame host: {e.g. hCaptcha custom `newassets-captcha.example`; GeeTest v3/v4}
 - Appeared at: {which step}
-- <YOUR_CAPTCHA_SOLVER> cleared it: {yes / no, took ~Ns}
+- Captcha: {provider; operator-manual where permitted / blocked / not encountered; automated solver only with explicit official permission citation}
 - Extension evidence: {recognition request seen / no request; final token length; exact challenge text}
-- Token API fallback: {not applicable / not attempted / injected then target accepted / injected then target rejected with status}
+- Captcha route: {not encountered / operator-manual where permitted / blocked; automated solver only with explicit official permission citation}
 
 ## Verification
 - Type: {email / SMS / none}
@@ -800,7 +650,7 @@ if [ "${WINNING_CAPTURE_MODE_A:-mitm}" = "mitm" ]; then
   if [ -n "$PROFILE_B" ]; then
     CDP_B=$((YOUR_CDP_BASE_PORT + PROFILE_B)); MITM_B=$((YOUR_MITM_BASE_PORT + PROFILE_B))
     if [ "${WINNING_PROVIDER_A:-<YOUR_PROXY_PROVIDER>}" = "<YOUR_ALTERNATE_PROXY_PROVIDER>" ]; then
-      sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_B" "$WINNING_GEO_A"
+      $YOUR_BROWSER_PROFILE_COMMAND country "$PROFILE_B" "$WINNING_GEO_A"
     fi
   fi
 else
@@ -847,24 +697,26 @@ Substitute the literal values for every `$VAR` below before dispatching. The sub
 
 > You are establishing account B for target `$TARGET` by replaying a known-good recipe. Read `$YOUR_TARGET_ROOT/hunt/account-creation-process.md` first and follow it exactly. It records what worked for account A and what did not; do not repeat the failed approaches. Start any bash with `set +u`.
 >
-> **Mode: REGISTER_OR_IDENTITY_FALLBACK.** Drive native signup from the recipe using a new run-unique identity. Prior target-account reuse is forbidden. Dedicated social identities are allowed only after the native ladder, or immediately when A already proved native signup exhausted and social sign-in worked. A fresh matching platform alias is allowed only after the configured catch-alls and applicable social identities are exhausted, or immediately when A proved that exact platform-alias path works.
+> **Mode: PERMITTED_ACCOUNT_ROUTE_ONLY.** Establish B only if official rules explicitly permit account creation/authenticated testing on that exact asset and the recipe uses that permitted operator-owned route. No identity, social, alias, profile, proxy, geo, stealth, or captcha-solver fallback.
 >
 > Inputs: `BASE=$BASE`, `TARGET=$TARGET`, initial profile `p$PROFILE_B` when present, CDP `$CDP_B`, mitm `$MITM_B`, helpers in `$HELP`, scope hosts `$SCOPE_HOSTS_FILE`. Identity: `$B_FIRST $B_LAST`, `$ACCT_B_EMAIL`, `$PHONE_B`, vault entry `$VAULT_ENTRY_B` (retrieve the password ephemerally through the approved vault flow; never return or log it), DOB `$DOB`. A's proven configuration is `WINNING_GEO_A`, `WINNING_PROVIDER_A`, and `WINNING_CAPTURE_MODE_A`; start there. Read the recipe and its attempted social-profile list.
 >
 > 1. Establish B via CDP on `$CDP_B`, following the recipe's page sequence.
-> 2. Up to 5 distinct native-signup profiles total. Pass 1 uses A's exact proven geo/provider. Pass 2 uses a fresh IP under that same condition. Pass 3 uses an alternate <YOUR_PROXY_PROVIDER> geo when not country-locked. Pass 4 changes provider with same-country sticky <YOUR_PROXY_PROVIDER> when country-locked, otherwise another untried <YOUR_PROXY_PROVIDER> geo. Pass 5 uses the most promising condition with a fresh exit or an untried validated condition. Warm-browse before changed-egress passes. Record diagnostics before each pass. After each confirmed unauthenticated failure, save evidence and immediately release that exact lease through `browser-lease.py release --profile N --owner OWNER --role access-b-failed-pass-N`. Never release authenticated or uncertain state.
-> 2a. If SMS is mandatory, exhaust the fixed US, UK, <YOUR_SMS_PROVIDER> AU, and AU device inventory in documented order. Then use `$HELP/your-sms-helper.py`: cheapest different-country `opt19` first, exact target service second, hard maximum USD 2.00 per number, and no more than three <YOUR_SMS_PROVIDER> allocations for B. Cancel a site-rejected number immediately. Block an order after 580 seconds without SMS. Record quote, order, and cleanup evidence.
-> 3. If all five native passes fail and the target visibly offers a supported social sign-in, try unused social identities through `browser-lease.py prepare-social`. Preserve provider cookies, clear only target-origin state, and never reuse A's social identity or any social identity already attempted for this target. Release each failed social lease after diagnostics. Exhaust available distinct social identities before the platform-alias fallback. If A's proven route was social, start B with the next unused social identity rather than repeating native conditions A already exhausted.
-> 3a. After applicable social identities fail or are unavailable, try one final native signup with B's fresh matching platform alias: `<PLATFORM_ALIAS_BASE>+workflow-b-<unique>@<HACKERONE_ALIAS_DOMAIN>` for HackerOne or `<PLATFORM_ALIAS_BASE>+workflow-b-<unique>@<BUGCROWD_ALIAS_DOMAIN>` for Bugcrowd. Use only the matching platform domain. Query forwarded verification mail at `$YOUR_FORWARDED_INBOX`, filtered by expected subject and request timestamp. Use a fresh flow-capable profile at the most promising native geo/provider. Do not restart the five-pass ladder. If A already proved the platform-alias route, use it directly for B after acquiring a distinct profile.
+> 2. One permitted account route only. If it fails, stop and return the blocker; do not cycle profiles, IPs, geos, providers, identities, social sign-in, or aliases.
+> 2a. If SMS is mandatory, use only an operator-owned number/route official rules explicitly permit. Never cycle virtual numbers, countries, providers, or allocations; otherwise return blocked.
+> 3. If the permitted account route fails, stop and return the exact blocker. Do not cycle native profiles, social identities, platform aliases, proxies, geos, stealth, or captcha solvers to obtain access.
+> 3a. No social or platform-alias fallback. A failed permitted route is blocked/PARTIAL/UNAUTH.
 > 4. If mandatory MFA appears, follow the MFA vault-handling contract in this prompt. Enroll B's own factor, enter B's TOTP seed and any recovery codes directly into B's operator vault entry before confirmation, and verify one vault-generated TOTP when applicable. Never reuse A's factor. Return only the MFA method, vault entry name, code count, and verification status; never return, echo, or write seed or recovery-code values anywhere.
 > 5. Provision B's own equivalents for every `b_equivalent_required` object in `raw/resource-graph.json`, following recipe. Append B object IDs and ownership evidence to your own `raw/resource-graph-b.json`. Never share A's object as B's substitute. If a child object cannot be created, record exact gap and continue.
 > 6. Dump redacted auth-state metadata only: `python3 $HELP/dump-auth.py $CDP_B b $YOUR_TARGET_ROOT/raw/auth-b.json $SCOPE_HOSTS_FILE`. The JSON may contain authenticated status, cookie or storage-key names, and URLs, never cookie, token, or storage values.
 >
-> **You have no user channel.** Never wait for a human, poll a captcha indefinitely, or fire the notify endpoint. Return blocked only after five useful native conditions, all applicable unused social identities, and the matching platform-alias fallback, or immediately for a truly non-bypassable KYC, mandatory payment, invite-only, explicit scope, or unavailable required-value wall. The orchestrator handles the user.
+> **You have no user channel.** Never wait for a human or poll a captcha indefinitely. Return blocked when the permitted account route fails, permission is absent/ambiguous, or a KYC/payment/invite/scope/required-value wall applies. The orchestrator handles the user.
 >
 > Return exactly: `{"role":"registrar","status":"ok|blocked","auth_b_ok":bool,"profile_b":int,"profile_b_owner":"exact lease owner","auth_method":"native|google|platform-alias","target_account_state":"new|existing|unknown","capture_mode":"mitm|cdp-only-native-tls","mfa_method":"none|email-otp|sms-otp|totp|push|passkey|webauthn|vendor","vault_entry_b":"operator vault entry name only","mfa_vault_entry_b":"operator vault entry name or not-applicable","recovery_code_count":0,"mfa_relogin_verified":bool,"mfa_reusable":bool,"primary_resource_b":"...","blocker":"...","failure_class":"profile-ip|proxy-provider|geo|deterministic|captcha|anti-bot|none","attempts":[{"pass":"1|2|3|4|5|social-pN|platform-alias","profile":N,"owner":"exact lease owner","egress":"us-ws","outcome":"fail","signature":"...","released":true}],"anomalies":["..."],"note":"..."}`
 
-## Step 8: What the walk does (reference)
+## Step 8: What the permitted walk does (reference)
+
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. The authenticated walk below runs only under explicit official permission for authenticated testing on that exact asset.
 
 `$HELP/walk.sh` is the canonical public workflow executable run by walker. This section describes expected outputs; do not copy or rewrite helper source.
 
@@ -875,7 +727,7 @@ Substitute the literal values for every `$VAR` below before dispatching. The sub
 | 3 | Mines the mitm flow for endpoints and status codes, merges with Phase 0's unauth list, diffs out the auth-only surface, appends `discover` + `probe` events to the catalog, rebuilds the tier-1 host list. | `recon-endpoints-authwalk-a.txt`, `-status.txt`, `recon-endpoints-merged.txt`, `recon-endpoints-auth-only.txt`, `tier1-hosts.txt` |
 | 4 | Pulls auth-only JS chunks (diffed against Phase 0's), downloads each plus any source map. | `js-urls-authwalk.txt`, `raw/js/authwalk-*.js[.map]`, `source-maps-authwalk.txt` |
 | 5 | Collapses the merged endpoint list to shapes (ids, uuids, hashes, JWTs, tx/eth addresses). | `recon-shapes-merged.txt` |
-| 6 | OPTIONS probe over up to 300 unique shape-roots, **10-way parallel**, recording `Allow:` / `Access-Control-Allow-Methods` as `method-probe` events. Serial this would be up to 25 min and the long pole in the fork; parallel it is ~2-3 min. | `options-probe-urls.txt` |
+| 6 | OPTIONS/method probing only if official rules explicitly permit automated probing of that exact method on those exact hosts; otherwise `NOT RUN`. When permitted, keep it minimal, obey rate limits, use operator-owned state only, and stop once the method map is proven. | `options-probe-urls.txt` |
 | 7 | Emits every count as JSON so walker verdict is mechanical, not hand-tallied. | `raw/walk-counts.json` |
 
 `recon-endpoints-merged.txt` is the canonical endpoint list Phase 2 reads.
@@ -908,18 +760,17 @@ echo "A=$AUTH_A_OK B=$AUTH_B_OK auth_only=$AUTH_ONLY_N"
 
 `dump-auth.py` uses credential-name heuristics and writes redacted metadata only, never cookie, token, or storage values. If a subagent returned `auth_a_ok=true` or `auth_b_ok=true` and named a concrete working session cookie or storage-key name, but the corresponding JSON says `authenticated=false`, correct that JSON to `authenticated=true`, add an `authentication_basis` field naming only the credential type or key name, then rerun the block above. Do not override based only on a successful-looking page or a CSRF cookie.
 
-If A failed its native and social ladders at Step 4 and no fork happened, these all come back false/0, which is correct: the mode is UNAUTH.
+If A's permitted account route failed at Step 4 and no fork happened, these all come back false/0, which is correct: the mode is UNAUTH.
 
 **If the walker returned `thin`:** distinguish the two causes before writing PARTIAL.
-- Dead auth (every captured request redirected to `/login`) → check `auth-a.json`, re-login via the recipe, re-dispatch the walker once. If still dead, derive PARTIAL or UNAUTH automatically.
+- Dead auth (every captured request redirected to `/login`) → check `auth-a.json`; re-login and re-dispatch the walker once only if authenticated live testing is explicitly permitted. Otherwise derive PARTIAL or UNAUTH and record the gate limit.
 - Un-provisioned surface (few routes existed to walk) → Step 6 did not actually take. Make one bounded provisioning repair and re-dispatch once. If still thin, select PARTIAL automatically.
 - Native-TLS social capture (`capture_mode=cdp-only-native-tls`) → keep the authenticated account, do not re-dispatch expecting a `.flow`, and select at most PARTIAL unless independent evidence proves the small app is fully covered.
 
 **Automatic blocker policy:** paid plans, purchases, bookings, deposits, card funding,
 subscriptions, KYC, invite-only access, missing signup, pending or unavailable
 platform credentials, expired provisioning mail, deterministic identity rejection,
-unavailable SMS/MFA, SSO-only access, thin coverage, and exhausted native/social/
-platform-alias ladders are not intervention reasons. Record the exact blocker,
+unavailable SMS/MFA, SSO-only access, thin coverage, and a failed permitted account route is not an intervention reason. Record the exact blocker,
 preserve any access already obtained, choose PARTIAL or UNAUTH from actual state,
 and continue. Registration succeeding while provisioning silently fails is still
 recorded as PARTIAL, not RICH.
@@ -937,7 +788,7 @@ ACCESS CAPTCHA BLOCKED. Human challenge remains actionable.
 
 Account: {A or B} on pN
 Challenge: {captcha or anti-bot vendor, version, iframe host, visible state}
-Automated attempts: {<YOUR_CAPTCHA_SOLVER> extension, supported token fallback, and useful profile conditions exhausted}
+Automated attempts: {none, or exact method with explicit official permission citation}
 Failure class: {captcha | anti-bot}
 
 Open your browser handoff interface for profile pN and solve the visible
@@ -1086,7 +937,7 @@ Never copy A's factor into B's row. Vault entry names only: never write a TOTP s
 - Working configuration: {geo, egress, anti-bot setting}
 
 ## Blockers
-- Captcha: {provider}, solved via <YOUR_CAPTCHA_SOLVER> / user / not solved
+- Captcha: {provider}, operator-manual where permitted / blocked / not encountered; automated solver only with explicit official permission citation
 - Phone verification: {not required / number used / all rejected + reason}
 - KYC: {not encountered / REQUIRED}
 - Paid plan: {not required / REQUIRED for provisioning}
@@ -1151,7 +1002,7 @@ only.
 
 ## Don't release successful profiles
 
-Phase 2 inherits logged-in state. Winning authenticated profiles stay running and leased until the close-out phase. Tmux session end does not release browser services. A failed replacement profile may be released once its diagnostics are saved and you confirm it holds no authenticated session. Release only profiles leased by this phase, always with `--if-owner`.
+Phase 2 inherits logged-in state only when authenticated live testing was explicitly permitted and remains permitted. Winning operator-owned authenticated profiles stay leased until close-out; otherwise release them and route local/passive. Release only profiles leased by this phase, always with `--if-owner`.
 
 ## Anomalies to flag, not pursue
 
@@ -1171,13 +1022,13 @@ Log a non-secret reference in the sensitive-findings index (source location, cre
 ## What NOT to do
 - Do NOT test for vulnerabilities. Log signals; Phase 2 pursues them.
 - Do NOT stop the target because account setup failed. UNAUTH is a productive mode.
-- Do NOT dispatch the subagents if A exhausted five native profiles, all applicable social identities, and the matching platform-alias fallback. Notify first.
+- Do NOT dispatch authenticated subagents if the permitted account route failed or live permission is absent. Record PARTIAL/UNAUTH/`BLOCKED` and route to local/passive work.
 - Do NOT let a subagent talk to the user, wait on a human, or write a shared file.
 - Do NOT report a usable state you did not reach. An account at an onboarding wall is PARTIAL, not RICH.
 - Do NOT give B a share of A's resource. It needs its own or cross-tenant testing is impossible.
 - Do NOT use real personal email or phone numbers.
-- Do NOT use a Bugcrowd or HackerOne alias before the configured catch-all domains and applicable social identities are exhausted. The final alias must match the current platform, be a fresh plus alias, and be used for only one required account attempt.
-- Do NOT register on hosts outside canonical `raw/scope-hosts.txt`, or through phone Chrome. Evidence-backed first-party functional siblings belong in that file before use.
+- Do NOT use catch-all, social, or platform-alias identities as fallbacks to defeat identity, email-domain, captcha, geo, or abuse controls. Use only the identity route official rules explicitly permit.
+- Do NOT register on any host unless official scope explicitly includes that host and official rules explicitly permit account creation there. Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there.
 - Do NOT KYC test accounts with real documents.
 - Do NOT write credentials or secrets to any file, archive, log, screenshot, runbook, or report. Operator vault entry names only; values stay in the vault or live browser profile.
 - Do NOT submit forms, click destructive buttons, or log out during the walk.

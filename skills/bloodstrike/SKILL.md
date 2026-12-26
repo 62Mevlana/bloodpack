@@ -17,6 +17,7 @@ description: Core hunt: phase router, critical hunt, and in-scope cluster sweep 
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 # Phase router
 
@@ -34,11 +35,12 @@ Pick the phase that fits the candidate's state: bloodhound (recon), gatekeeper (
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
 
-/goal Find 10 NEW not-yet-reported CRITICAL bugs with real impact on {{target_display}}. In-scope assets only.
+/goal Walk only the verified in-scope surface, read-only/local by default. There is no finding quota: zero findings is a valid result, and severity is never a target to manufacture. Authenticated, state-changing, upload, or other live testing only where official scope/rules explicitly permit that exact method on that exact asset, with operator-owned accounts/data, non-destructive minimal proof, and stopping once proven.
 
 Cross-phase coverage: read `$YOUR_HELPERS_ROOT/coverage-angles.md` and inspect the shared ledger before each concrete angle. Load the matching local ref and status-checked historical examples when useful; load `$YOUR_REFERENCE_ROOT/ref-browser-state-techniques.md` only for browser-context, cross-origin, worker/cache, or client-side URL leads. Give subagents the relevant citations and record which sources actually informed each result. Reuse strong exact-angle evidence, but test any materially different mechanism, context, identity, route, method, payload family, or stronger independent proof. Record planned and final outcomes alongside own phase-local ledgers. A peer's result is advisory, never authority to skip an untested angle; preserve peer isolation.
 
@@ -61,7 +63,7 @@ Browser lease lifecycle, run before browsing:
 ```bash
 BROWSER_PREFIX="${YOUR_LEASE_OWNER_PREFIX}:${YOUR_LEASE_CYCLE}:"
 BROWSER_OWNER="${BROWSER_PREFIX}browser"
-sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND release-prefix "$BROWSER_PREFIX"
+$YOUR_BROWSER_PROFILE_COMMAND release-prefix "$BROWSER_PREFIX"
 ACQ=$(python3 "$YOUR_HELPERS_ROOT/browser-lease.py" acquire \
   --owner "$BROWSER_OWNER" --role critical --origins-file "$YOUR_TARGET_ROOT/raw/scope-hosts.txt")
 BROWSER_PROFILE=$(echo "$ACQ" | grep -oE '^[0-9]+' | head -1)
@@ -86,11 +88,11 @@ exact resource. Subagents use same run and cycle ownership labels.
 
 Scope loaded previously; stay strictly within it. `*.` = wildcard (any subdomain of that apex) minus Out of Scope.
 
-Use `$YOUR_TARGET_ROOT/raw/scope-hosts.txt` as operational host list. Evidence-backed first-party functional siblings in it are part of target surface, including auth, account, application UI, API, and billing hosts. Do not discard them merely because display scope names `www.X`. Explicit named exclusions and third-party providers remain outside.
+Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there. `scope-hosts.txt` may contain only hosts verified against the official scope text; keep unverified siblings in a separate candidate file.
 
 Shared discovery handoff. Read `raw/threat-model.json`, `raw/operation-candidates.jsonl`, and `raw/api-contract-candidates.jsonl` when present before choosing angles. Compare declared API operations and object/role boundaries with the endpoint catalog and live browser walk; use uncovered high-value operations to guide tests, not as proof that an endpoint or vulnerability exists. The threat model is a hypothesis and coordination record, not scope authority. Keep any critical-phase boundary correction in your own phase memory; do not overwrite earlier evidence.
 
-For this phase's own leased flow-capable profile, `python3 "$YOUR_HELPERS_ROOT/bin/flow-replay.py" "$YOUR_BROWSER_FLOW_DIR/p${BROWSER_PROFILE}/current.flow" list --scope-hosts "$YOUR_TARGET_ROOT/raw/scope-hosts.txt" --limit 40` can search requests after the capture exists. Export or replay only one selected in-scope request when it advances a concrete lead. Replay requires explicit confirmation, researcher-owned credentials, the bounded state-change rules, and evidence under `$YOUR_PHASE_RAW_ROOT`. Never replay an earlier phase's authenticated capture.
+Replay is live testing and requires explicit official scope permission for that exact request/method and asset, operator-owned credentials/data, minimal non-destructive proof, and evidence under `$YOUR_PHASE_RAW_ROOT`. Operator confirmation alone is not program permission. Never replay an earlier phase's authenticated capture.
 
 Web/API assets only. Android apps, even if in scope, are a separate pipeline: do NOT test here.
 
@@ -111,10 +113,10 @@ Manage the search as a changing portfolio of mechanism families, not a fixed ass
 - Before marking a finding `CONFIRMED-CRITICAL`, use an independent adversarial agent to try to disprove reachability, prerequisites, reproducibility, scope, and claimed impact.
 
 Stage A: serial browser walk (you; apply Authentication mode above)
-Drive Chrome via CDP. When the Authentication mode authorizes test accounts, log in by retrieving those accounts' credentials ephemerally from their named operator vault entries; never copy or log the values. Stay unauthenticated when the capability record confirms `UNAUTH`; when authentication is expected, use available authorized test accounts or record the account blocker before continuing public coverage. Walk every menu / form / multi-step flow end to end. Log new mitm, HAR, and screenshot evidence under `$YOUR_PHASE_RAW_ROOT`. Hunt browser-driven bugs yourself: UI-reachable IDOR / access-control, OAuth / SAML / SSO flow, DOM XSS, postMessage, CSRF. Uploads first; every upload surface (profile pic, avatar, doc, attachment, image, import): oversize, bad MIME / extension, `x.php.png` trick, path-traversal filename, SVG / HTML content render, EXIF injection.
-These classes need the live logged-in session, so YOU confirm them; do NOT delegate them.
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Drive Chrome via CDP only for permitted methods. Log in only if official rules explicitly permit authenticated testing on that exact asset and the account/data are operator-owned; retrieve credentials ephemerally from named vault entries and never copy or log values. Walk only permitted flows. Uploads and state-changing actions require explicit permission for that exact method; use harmless operator-owned data, minimal non-destructive proof, and stop once proven. Without explicit permission, stay local/passive or unauthenticated on official/public pages and record authenticated angles as `NOT RUN`/`BLOCKED`.
+These classes may need a live logged-in session, but that need never authorizes one. Confirm them live only under explicit official permission; otherwise use local/existing evidence or record `NOT RUN`/`BLOCKED`.
 
-Browser coverage is mandatory. Complete every reachable menu, form, upload surface, settings page, integration, and multi-step flow before ending the phase. Maintain `$YOUR_PHASE_RAW_ROOT/browser/coverage.jsonl` with append-only JSON events shaped as `{url, surface, auth_state, actions, status: pending|tested|blocked}`. Append `pending` before testing and a terminal event after verdict so compaction cannot erase coverage state. When browsing exposes a stateless server-side lead, dispatch it and immediately continue the browser walk. A promising lead does not satisfy browser coverage. Subagent fan-out supplements the walk; it does not replace it.
+Browser coverage is bounded by permission, not mandatory completion. Cover only menus, forms, upload surfaces, settings, integrations, and flows that official rules explicitly permit testing on that exact asset, with operator-owned accounts/data and minimal non-destructive proof. Record every unpermitted surface as `NOT RUN`/`BLOCKED`, never as clean. Maintain coverage events for permitted work and gate-blocked surfaces so compaction cannot erase the distinction.
 
 Stage B: fan-out on sighting (background subagents)
 The moment the walk exposes a server-side lead, spawn a background subagent to dig while you keep walking. Delegate ONLY stateless, session-independent work:
@@ -129,7 +131,7 @@ Session safety (the rule that makes this work)
 Subagents MUST NOT touch your CDP Chrome. Each subagent gets its own assigned account label and vault entry reference, retrieves session material only ephemerally at runtime or uses its own browser profile, and drives its own curl / scripts / OOB, never the shared browser. Cookies and tokens are never copied into briefs, files, or logs. Concurrent navigation on your session corrupts the walk. Cap concurrent background subagents at 3-4 (see `$YOUR_REFERENCE_ROOT/ref-parallel-subagents.md`).
 
 Testing bounds (bounded non-destructive standard; brief subagents verbatim)
-Non-destructive means no deletion, lockout, denial of service, irreversible change, or spam. It does not mean read-only or own-records-only: GET, POST, PUT, PATCH, and other state-changing requests are in bounds when they are the finding's mechanism. Prove each mechanism on researcher-owned objects first (own account, record, domain), then confirm cross-entity reach on at most three non-owned objects with the smallest request that proves the boundary, then characterize enumerability without bulk collection. For writes on non-owned objects prefer reversible values, restore originals where possible, and record every touched object ID in evidence. Program text such as "stop testing once a flaw could modify data" means stop after this bounded proof and submit; it does not forbid the proof and never requires vendor pre-authorization.
+Bounded non-destructive standard: live work only under explicit official scope/rules permission for the exact method and asset; operator-owned accounts, data, and objects only (a second operator-owned account or tenant is the cross-boundary control); no deletion, lockout, denial of service, irreversible change, spam, bulk collection, or access to other people's data or objects. State-changing requests only when explicitly permitted and necessary, minimal and reversible where possible, and stop as soon as the point is proven. Program stop-testing language is obeyed literally and is never reinterpreted as permission to finish a proof.
 
 Lead ledger (compaction-safe)
 Maintain `$YOUR_PHASE_RAW_ROOT/leads.jsonl`, one line per lead: `{id, surface, url/field, class, status: queued|dispatched|confirmed|dead, agent, report}`. Append the line BEFORE spawning. You are the single point that knows every in-flight lead, so dedup against own ledger before spawning a duplicate. On compaction, re-read own ledger to recover in-flight state.
@@ -150,7 +152,7 @@ Report rules
 You are the only report writer. Subagents return verdicts. Write a report for every confirmed MEDIUM-or-above. Drop low/info into the hunt log only when it chains. Use the next free `REPORT-NN.md` inside `$YOUR_PHASE_REPORT_ROOT`, then stamp it with `stamp_report "$REPORT_PATH" "<found by>"`. Format is `$YOUR_HELPERS_ROOT/report-format.md`. Severity is one bare uppercase word. Impact says actual attacker outcome. For delegated findings, found-by includes returned identity verbatim. Deduplicate against all existing root report files before writing.
 
 Stop condition
-Ten CONFIRMED-CRITICAL distinct findings, each with working PoC and clear impact, dedup-checked against prior reports. Stop when all ten exist.
+Stop at the operator-set timebox, when the permitted coverage is complete, when the gate blocks further methods, or immediately when the operator says stop. There is no required number or severity of findings; record zero findings plainly if that is the result.
 
 
 ## Sweep phase
@@ -164,6 +166,7 @@ Ten CONFIRMED-CRITICAL distinct findings, each with working PoC and clear impact
 > entities or other people's objects, the final report is the hunter's own work, and submission
 > and fees are the operator's decision. Upstream $YOUR_* placeholders are not runnable and must
 > not be filled with any infrastructure or credentials without the operator's explicit approval.
+> Live testing is conditional, never assumed: default to local/passive work; production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction require explicit permission in the official program scope/rules for that exact method and asset, operator-owned accounts/data only, non-destructive minimal proof, and stopping once proven. Silence or ambiguity means `NOT RUN`/`BLOCKED`.
 
 > [!IMPORTANT]
 > Public reference prompt. Private helpers, infrastructure, RAG, accounts, and orchestration are not included. Replace every `$YOUR_*`, `<YOUR_*>`, and project-specific command before use. See [ADAPTATION.md](../../ADAPTATION.md). Never commit secrets.
@@ -195,7 +198,7 @@ This is a coverage phase, not a bug-count phase. The goal cycles that follow cha
 
 ### Operational target surface
 
-`raw/scope-hosts.txt` is the canonical host list for this target. It includes the listed asset plus evidence-backed first-party functional siblings that the application directly uses for signup, login, account management, application UI, API, or billing. Test those siblings normally. `account.X`, `auth.X`, or `api.X` is not out of scope merely because program display text names `www.X` when the listed application routes normal product traffic there.
+Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there. `raw/scope-hosts.txt` is canonical only after every host in it is verified against the official scope text.
 
 `raw/functional-sibling-hosts.tsv` supplies role and evidence for additions. Do not broaden from passive subdomain names. Third-party IdPs, captcha, analytics, CDN, support SaaS, and payment providers remain external. An explicit program exclusion naming a host overrides the local list.
 
@@ -409,7 +412,7 @@ First render intentionally shows `PENDING`. Re-render after completing any class
 
 ### OOB listener
 
-Several Stage B classes need an out-of-band callback: SSRF, XXE, deserialization, SSTI, JNDI, blind injection. Stand it up once here and hand `$OAST_URL` to any subagent whose class needs it.
+OOB callbacks, listeners, VPS responders, and DNS-rebinding checks are live methods. Stand one up only if official rules explicitly permit that exact OOB/SSRF/XXE/deserialization/SSTI/JNDI/blind-injection method on that exact asset, with operator-owned data, minimal non-destructive proof, and stopping once proven. Without explicit permission, do not start a listener or send callback payloads; record `NOT RUN`. When permitted, hand the callback URL only to subagents whose class needs it.
 
 ```bash
 OAST_PID_FILE="$R/phase02-oast.pid"
@@ -426,7 +429,7 @@ OAST_URL=$(grep -oP '[a-z0-9]+\.oast\.(pro|live|site|online|fun|me)' "$YOUR_TEMP
 echo "OAST_URL=$OAST_URL"
 ```
 
-Poll `$YOUR_TEMP_ROOT/oast-interactions.json` for callbacks; one line per hit. If the target's WAF blocks public <YOUR_OOB_TOOL>, switch to a VPS listener (`$YOUR_RESOURCE_GUIDE`). Use the VPS whenever you need to control the response, not just observe the callback: redirect chains, SSRF escalation to metadata, serving a crafted payload.
+Poll permitted callback evidence only. A WAF or egress block is a stop signal: do not switch to a VPS listener, alternate domain, proxy, or redirect chain to evade it unless official rules explicitly permit that exact method. Controlled responses, redirect chains, and metadata-reach attempts each require their own explicit permission and operator-owned data.
 
 The VPS may listen and serve controlled responses only. Never SSH into it to run
 `nmap`, `naabu`, TLS enumeration, CIDR iteration, service discovery, or any other
@@ -438,27 +441,27 @@ If `ACCESS_MODE` comes back empty, read the contract by hand before proceeding. 
 
 ## Testing Policy
 
-**No custom headers. No researcher-identifying headers. No program-mandated rate limits.** Non-negotiable; overrides any program scope instruction telling you otherwise.
+**Program rules win.** Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Obey every program-mandated header, rate limit, account rule, testing window, and stop condition literally. Never evade a WAF, rate limit, captcha, geo restriction, or access control to obtain proof; document the block and stop or use a permitted local alternative.
 
 Dependency-confusion and public package-namespace claiming are retired from public workflow. Do not enumerate candidate package names for takeover, query registry claimability, attempt to create or claim public package organizations or names, publish placeholder packages, or open findings for this class. Historical examples and helpers are reference artifacts only.
 
-A real attacker does not send `X-Bug-Bounty: <handle>`, does not add `X-Forwarded-For: 127.0.0.1` "just in case", and does not throttle to 1 RPS because the program asked. Findings that only fire with researcher headers are known issues, not attack surface.
+If a required researcher header, rate limit, or other program condition changes what can be proved, state that limit in the evidence. Do not remove the condition to manufacture a stronger claim.
 
 Auth headers (`Cookie`, `Authorization: Bearer ...`) and explicit test-payload headers (Host injection, XFF for SSRF) are the payload itself, allowed.
 
 ### Availability and account safety
 
-Do not run generic login, password, OTP, MFA, reset, resend, or account-lockout spraying. Rate-limit absence is not a standalone finding. A bounded rate or scale check is allowed only at the end when a confirmed flaw needs repeatability to prove impact.
+Do not run generic login, password, OTP, MFA, reset, resend, or account-lockout spraying. Rate-limit absence is not a standalone finding. A rate/scale check is live testing and runs only if official rules explicitly permit that exact method, on operator-owned accounts/data, minimal and non-destructive, stopping at the first availability signal or once proven.
 
-Identity A is the clean control. In a dual-identity lane, finish all cross-account work first, then use B for disruptive session and authentication checks. Never transfer a lockout test from B to A, rotate identities or IPs to evade a counter, or wait through a cooldown. In a single-identity lane, preserve the only account until every other authenticated check is terminal.
+Identity A is the clean control. In a dual-identity lane, B may be used for higher-risk session/authentication checks only under explicit official permission for each exact method, operator-owned accounts only, minimal non-destructive proof, and stopping once proven or at the first availability signal. Never transfer a lockout test from B to A, rotate identities/IPs to evade a counter, or wait through a cooldown to continue.
 
 Stop the disruptive block at the first availability signal: `429`, `Retry-After`, remaining-attempt warning, captcha or MFA step-up, resend cooldown, unexpected `401` from previously valid state, session revocation, password-change effect, or lockout email. Record the affected class `partial` or `skipped` with exact evidence and continue work that does not need the affected identity.
 
-403 / WAF-block on a direct request: retry that request once through the configured proxy wrapper, then once through the configured alternate proxy profile if still blocked. Do not change headers or payload. If all three paths block, document it and move on. Browser challenges remain browser work.
+403 / WAF-block is a stop signal for that method: document it and move on. Do not retry through alternate proxies, IPs, headers, identities, or browser stealth to evade the control unless official rules explicitly permit that exact method; even then stay minimal and obey rate limits.
 
 ### Bounded non-destructive standard
 
-Non-destructive means no deletion, lockout, denial of service, irreversible change, or spam. It does not mean read-only or own-records-only: GET, POST, PUT, PATCH, and other state-changing requests are in bounds when they are the finding's mechanism. Prove each mechanism on researcher-owned objects first (own account, record, domain), then confirm cross-entity reach on at most three non-owned objects with the smallest request that proves the boundary, then characterize enumerability without bulk collection. For writes on non-owned objects prefer reversible values, restore originals where possible, and record every touched object in evidence. Program text such as "stop testing once a flaw could modify data" means stop after this bounded proof and submit; it does not forbid the proof and never requires vendor pre-authorization.
+Bounded non-destructive standard: live work only under explicit official scope/rules permission for the exact method and asset; operator-owned accounts, data, and objects only (a second operator-owned account or tenant is the cross-boundary control); no deletion, lockout, denial of service, irreversible change, spam, bulk collection, or access to other people's data or objects. State-changing requests only when explicitly permitted and necessary, minimal and reversible where possible, and stop as soon as the point is proven. Program stop-testing language is obeyed literally and is never reinterpreted as permission to finish a proof.
 
 Web and API assets only. Mobile apps are a separate pipeline even when in scope, with one exception in UNAUTH mode below.
 
@@ -526,7 +529,7 @@ fi
 
 Treat replay output as sensitive evidence. Record the flow index, operation,
 modifications, response, and any restored object state in the normal endpoint
-event. Replay follows the two-account, bounded cross-entity, and reversible
+event. Replay is live testing: only under explicit official scope permission for that exact request/method and asset, with operator-owned accounts/data, minimal non-destructive proof, reversible state where possible, and stopping once proven.
 state rules.
 
 ## Imported mobile hypothesis lane
@@ -705,7 +708,7 @@ Do not combine several target rows into one angle file. One-to-one records make 
 | Function-level access: admin and internal wordlist (`func-level`) | B | all |
 | GraphQL access control and introspection (`graphql-authz`) | B | all |
 
-`api-version` eligibility is derived, not discovered. Include every shape carrying a version marker: path `/vN/`, `version=`/`api-version=` query, `api-version`/`LD-API-Version`-style header, `vnd.*.vN` content type. When no marker was observed, still include a bounded set of representative API operations (auth, object read and write, admin, workflow transitions) and probe `/v1`, `/v2`, `/v3`, and unversioned spellings. One test event per eligible shape covers its derived variant set: replay the original request across versions and across verbs the variant accepts (GET plus POST/PUT/PATCH/DELETE). Compare status, schema, and fields between versions; older versions often keep weaker authz or extra fields after the current version adds controls. Uniform 404 across variants is `dead` evidence.
+`api-version` eligibility is derived, not discovered, but derived variants are live requests and require explicit official permission for automated probing/replay and each verb/method on that exact asset. Without that permission, analyze version markers locally/from existing evidence and record variant probing as `NOT RUN`. When explicitly permitted, probe the minimum representative variants, operator-owned data only, obey rate limits, avoid destructive verbs unless explicitly permitted and necessary on operator-owned objects, and stop once the differential is proven.
 
 ### Authentication and session - `ref-auth-techniques.md`
 
@@ -826,7 +829,7 @@ BROWSER_NEW="$R/phase02-browser-new.txt"
 if [ "$LIVE_A" = true ] && [ "${PROFILE_A:-0}" -gt 0 ] 2>/dev/null \
    && curl -fsS "http://$YOUR_CDP_HOST:$CDP_A/json/version" >/dev/null 2>&1; then
   MD=$YOUR_MITMDUMP
-  sudo -u "$YOUR_BROWSER_USER" "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${PROFILE_A}/current.flow" \
+  "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${PROFILE_A}/current.flow" \
     -s /dev/stdin <<'PY' | sort -u > "$BROWSER_BEFORE"
 def response(flow):
     print(f'{flow.response.status_code} {flow.request.method} {flow.request.pretty_url}')
@@ -842,7 +845,7 @@ PY
     --min-routes 6 --max-routes 10 \
     --settle-seconds 3 --post-seconds 2 --captcha-timeout 15 || true
 
-  sudo -u "$YOUR_BROWSER_USER" "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${PROFILE_A}/current.flow" \
+  "$MD" -nr "$YOUR_BROWSER_FLOW_DIR/p${PROFILE_A}/current.flow" \
     -s /dev/stdin <<'PY' | sort -u > "$BROWSER_AFTER"
 def response(flow):
     print(f'{flow.response.status_code} {flow.request.method} {flow.request.pretty_url}')
@@ -900,14 +903,14 @@ Authenticated controller classes need live state, identity correlation, or order
 1. **Baseline health.** Confirm each available identity still reaches one known authenticated page or API. Save request, status, identity, profile, and UTC time in `raw/identity-health-before.json`. A live CDP is useful but not required when copied auth still works.
 2. **Nondestructive browser coverage.** Run DOM XSS, postMessage, OAuth observation, token leakage, cache behavior, UI-reachable access control, and auth-aware infrastructure without changing credentials or revoking sessions.
 3. **Dual-identity access control.** Run the bidirectional matrix below when `IDENTITY_LANE=dual`.
-4. **Reversible state changes.** First prove normal happy path for exact operation. Then run workflow, numeric, mass-assignment, method-swap, entitlement, upload UI, and second-order checks against test-owned data. Restore changed values where practical.
+4. **Reversible state changes only by explicit scope permission.** State-changing checks require official permission for that exact method and asset, operator-owned data, minimal non-destructive proof, restoration where possible, and stopping once proven. Without explicit permission, record them as `NOT RUN`.
 5. **Wait on disruptive work.** Logout, revocation, password or email change, reset completion, OTP or MFA attempt counters, resend limits, races, idempotency bursts, and scale checks belong to the tail after stateless agents return.
 
 ### Bidirectional cross-account matrix
 
 Run this only when both `auth-a.json` and `auth-b.json` are authenticated. `PARTIAL` with two identities still runs it. `RICH` missing a second working identity does not pretend it ran.
 
-Create `raw/identity-object-map.json` before replay by reconciling `raw/resource-graph.json` with live browser and API evidence. For every relevant object type, record at least one A-owned and one B-owned object ID, exact operation, ownership proof, parent or tenant relationship, current workflow state, and whether operation is read or write. Include tenant/account, primary business object, workflow instance, upload/attachment, invitation/member, subscription/order/booking/entitlement, and status transition whenever target exposes them. Do not stop after first convenient object type.
+Create `raw/identity-object-map.json` before any permitted replay by reconciling `raw/resource-graph.json` with existing evidence and, only under explicit live-testing permission, live browser/API evidence. Record operator-owned A/B objects only; never map or touch other people's objects to complete the matrix.
 
 If required A or B object is missing, attempt smallest reversible happy-path creation first. Save happy-path request and response before any mutation. If prerequisite cannot be created, exact affected operations remain PARTIAL with gap. Missing child state is not DEAD and does not make workflow or business-logic class N/A when operation candidate exists.
 
@@ -916,7 +919,7 @@ For each eligible object operation:
 1. Prove A can access A and B can access B as controls.
 2. Replay B's object through A's identity.
 3. Replay A's object through B's identity. This catches asymmetric tenant and role behavior.
-4. Try unauthenticated replay when safe and relevant.
+4. Try unauthenticated replay only if official rules explicitly permit replay of that exact request/method on that exact asset; otherwise analyze the captured request locally.
 5. For writes, use a reversible marker, verify result from the owner's profile, then restore it. Never use deletion or an irreversible action as the first proof.
 6. Record a separate `idor-x` test event per concrete operation and retain both attacker response and owner-side verification.
 
@@ -986,24 +989,26 @@ You are the only one who knows every in-flight lead. Dedupe against the ledger b
 
 When a verdict returns, update that lead's existing ledger entry to its terminal status and add evidence/report fields before collecting another completed lead. Do not leave a completed subagent recorded as `dispatched`.
 
-## Stage A tail: disruptive checks after normal coverage
+## Stage A tail: higher-risk checks only by explicit scope permission
 
-Do not enter this section until all cross-account work is terminal and every stateless subagent has returned. This ordering preserves both identities for higher-value coverage. Closeout does not need a live B session. In dual lane, B becomes sacrificial after normal coverage and must be used for applicable reversible tail checks.
+Live testing condition: default to local/passive work. Production requests, automated probing/scanning, login, account creation, uploads, state-changing actions, and live reproduction are allowed only when official program scope/rules explicitly permit that exact method on that exact asset. Use only operator-owned accounts/data, keep proof non-destructive and minimal, and stop as soon as the point is proven. Silence or ambiguity means not allowed: record `NOT RUN`/`BLOCKED` and use local or existing evidence. Any check that is disruptive, state-changing, rate-sensitive, or availability-affecting runs only if official rules explicitly permit that exact method; otherwise record `NOT RUN`. Non-destructive minimal proof and stopping once proven still apply.
+
+Do not enter this section until all permitted cross-account work is terminal and every stateless subagent has returned. No account is sacrificial: higher-risk session/authentication checks run only under explicit official permission for that exact method, on operator-owned accounts, minimal and non-destructive, stopping once proven; otherwise record `NOT RUN`.
 
 Route by identity lane:
 
-- **Dual:** use B for logout, revocation, reset completion, email or password change, OTP or MFA counter checks, races, and idempotency. Keep A authenticated as clean control. Recheck A after each B-side test. Never skip an applicable B-side check to preserve B for closeout.
+- **Dual:** use B for logout, revocation, reset, email/password change, OTP/MFA counter, race, and idempotency checks only where official rules explicitly permit each exact method; otherwise record `NOT RUN`. Keep A authenticated as clean control when authenticated testing is permitted. Never skip a gate record to preserve B for closeout.
 - **Single:** preserve the only identity. Run reversible logout and old-token replay last. Do not run generic failed-login, OTP, MFA, resend, reset, or lockout counting. A concrete bypass can be tested only with the bounded proof below.
 - **Unauth:** authenticated disruptive work is not applicable. Pre-auth bypass checks remain low-volume and must not target anyone except the owned test identity named by Phase 1, if one exists.
 
-Build applicable checklist before running anything: logout, access-token replay, refresh-token replay, protected-resource verification, revocation, `password-email-change`, `reset-completion`, OTP/MFA counters, resend, race, and idempotency. Each item must end as `completed`, `partial`, `not-applicable`, or `policy-excluded`, with reason and evidence. Dual lane always includes named `password-email-change` and `reset-completion` items. They may be not applicable only when surface is absent, policy excludes it, or concrete safety or prerequisite evidence blocks it. "Preserve account for closeout" is never a valid reason. A class being low priority does not make it not applicable.
+Build the applicable checklist before running anything, with an explicit official-permission citation or `NOT RUN` reason per item: logout, access-token replay, refresh-token replay, protected-resource verification, revocation, password/email change, reset completion, OTP/MFA counters, resend, race, and idempotency. Each item ends `completed`, `partial`, `not-applicable`, `policy-excluded`, or `not-run-gate`, with reason and evidence.
 
 For reportable session behavior, minimum sequence is: capture the pre-logout protected-resource baseline and hold the access/refresh tokens only in memory or the live profile for the immediate replay, perform normal logout, replay the access token, replay the refresh token, then request the protected resource with any newly issued or replayed token. Evidence records statuses, token types, and redacted identifiers only, never token values. Missing refresh token is `not-applicable`; failure to capture or exercise one that exists is `partial`.
 
 Use minimum proof:
 
 - Race or duplicate processing starts with two concurrent requests against a reversible test-owned action. Increase only when first pair is ambiguous, with a hard ceiling of five requests.
-- Identity-sensitive failure checks require a concrete bypass or ATO hypothesis. Use B only and stop after three invalid attempts, or one attempt before an advertised lockout threshold, whichever is lower.
+- Identity-sensitive failure checks require a concrete bypass/ATO hypothesis and explicit official permission for that exact method. Use operator-owned B only, stop before lockout/harm, and never guess secrets. Without explicit permission, record `NOT RUN`.
 - Do not rotate IPs, sessions, endpoint spelling, accounts, or custom headers to evade a counter. Do not use A after B reaches any stop signal.
 - Do not repeatedly send email or SMS. One delivery proves trigger behavior. A second is allowed only when replay or counter reset is the exact hypothesis.
 
@@ -1055,7 +1060,7 @@ Shapes that have paid here:
 | A logic flaw + absence of a rate limit or cap | the same flaw at scale, which is usually the severity jump |
 | Second-order: a value planted in one surface that executes in another | stored impact from a reflected-looking bug |
 
-**Also do the scale pass, last.** For each confirmed medium, ask what makes it a high: can it be repeated, does it reach other tenants, does it touch money or PII in bulk, or can victim interaction be removed. This is hypothesis-driven escalation, not a generic rate-limit sweep.
+**Scale pass is analysis first, live last only by explicit permission.** For each confirmed medium, ask what makes it a high from local/existing evidence. Live repetition, cross-tenant reach, bulk money/PII, or victim-interaction removal is never tested against other people's data; any live scale check requires explicit official permission for that exact method, operator-owned objects only, minimal proof, and stopping once proven.
 
 Apply these limits:
 
@@ -1215,8 +1220,8 @@ Do not spend the sweep's budget on one deep chain while half the catalog is unve
 - Do NOT default ACCESS_MODE to UNAUTH because the parse failed. Read the contract.
 - Do NOT release the Phase 1 browser profiles. Close-out releases them.
 - Do NOT use direct `systemctl` or bare `browser-profile-command acquire` to restore an inactive Phase 1 profile.
-- Do NOT test hosts outside canonical `raw/scope-hosts.txt`. Evidence-backed first-party functional siblings in that file are target surface and should be tested. Third-party providers and explicitly excluded hosts are not.
-- Do NOT add custom or researcher-identifying headers.
+- Do NOT test hosts outside the verified official scope. Sibling hosts are scope candidates only, never scope by association. Flow evidence (redirect, link, form action, API call) does not authorize testing a sibling. Treat a sibling as in scope only when the official program scope explicitly names it or a stated wildcard covers it, and treat each live method on it as allowed only when the official rules explicitly permit that exact method. Otherwise record it as an unverified candidate and do not log in, register, probe, upload, or send state-changing requests there.
+- Obey program-mandated headers and rate limits exactly; never evade them to strengthen proof.
 - Do NOT connect to VNC.
 
 ---
