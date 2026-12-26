@@ -16,5 +16,5 @@ Dissect one in-scope cluster in depth with local testing. Output: candidates wit
 - No auto-submit, no submission fees or deposits, no public disclosure, no external contact without the operator's separate explicit decision.
 - No production scanning, no logging into targets, no accessing other people's data.
 - Reports are the human hunter's own original work. The agent helps research, verify facts, structure, and review drafts; it does not produce paste-ready reports to submit as the hunter's own, and never disguises authorship.
-- Secrets, seed phrases, private keys, passwords, and API keys never go into chat, files, or forms.
+- Credentials and secrets (passwords, tokens, cookies, API keys, TOTP seeds, recovery codes, seed phrases, private keys) never go into chat, files, archives, logs, screenshots, or reports. Reference only the operator vault entry name, never its value; disposable test accounts are recreated by the operator or triage.
 - "Stop" means stop immediately.

@@ -54,7 +54,7 @@ mkdir -p "$YOUR_PHASE_RAW_ROOT/browser"
 
 Root `hunt/*.md` and root `reports/*.md` contain earlier shared phases. Read full shared `raw/` normally. Write new phase memory, reports, lead ledger, and evidence only through the phase roots above.
 
-Authentication mode: use only researcher-owned test accounts recorded in `sensitive/`. If no valid account exists, record `[BLOCKED -- needs: valid test account]` in the coverage ledger and continue every public surface without inventing credentials.
+Authentication mode: use only researcher-owned disposable test accounts listed by label and operator vault entry name in the non-secret account inventory; credential values stay in the vault. If no valid account exists, record `[BLOCKED -- needs: valid test account]` in the coverage ledger and continue every public surface without inventing credentials.
 
 Browser lease lifecycle, run before browsing:
 
@@ -111,7 +111,7 @@ Manage the search as a changing portfolio of mechanism families, not a fixed ass
 - Before marking a finding `CONFIRMED-CRITICAL`, use an independent adversarial agent to try to disprove reachability, prerequisites, reproducibility, scope, and claimed impact.
 
 Stage A: serial browser walk (you; apply Authentication mode above)
-Drive Chrome via CDP. When the Authentication mode authorizes test accounts, log in with those `sensitive/` accounts. Stay unauthenticated when the capability record confirms `UNAUTH`; when authentication is expected, use available authorized test accounts or record the account blocker before continuing public coverage. Walk every menu / form / multi-step flow end to end. Log new mitm, HAR, and screenshot evidence under `$YOUR_PHASE_RAW_ROOT`. Hunt browser-driven bugs yourself: UI-reachable IDOR / access-control, OAuth / SAML / SSO flow, DOM XSS, postMessage, CSRF. Uploads first; every upload surface (profile pic, avatar, doc, attachment, image, import): oversize, bad MIME / extension, `x.php.png` trick, path-traversal filename, SVG / HTML content render, EXIF injection.
+Drive Chrome via CDP. When the Authentication mode authorizes test accounts, log in by retrieving those accounts' credentials ephemerally from their named operator vault entries; never copy or log the values. Stay unauthenticated when the capability record confirms `UNAUTH`; when authentication is expected, use available authorized test accounts or record the account blocker before continuing public coverage. Walk every menu / form / multi-step flow end to end. Log new mitm, HAR, and screenshot evidence under `$YOUR_PHASE_RAW_ROOT`. Hunt browser-driven bugs yourself: UI-reachable IDOR / access-control, OAuth / SAML / SSO flow, DOM XSS, postMessage, CSRF. Uploads first; every upload surface (profile pic, avatar, doc, attachment, image, import): oversize, bad MIME / extension, `x.php.png` trick, path-traversal filename, SVG / HTML content render, EXIF injection.
 These classes need the live logged-in session, so YOU confirm them; do NOT delegate them.
 
 Browser coverage is mandatory. Complete every reachable menu, form, upload surface, settings page, integration, and multi-step flow before ending the phase. Maintain `$YOUR_PHASE_RAW_ROOT/browser/coverage.jsonl` with append-only JSON events shaped as `{url, surface, auth_state, actions, status: pending|tested|blocked}`. Append `pending` before testing and a terminal event after verdict so compaction cannot erase coverage state. When browsing exposes a stateless server-side lead, dispatch it and immediately continue the browser walk. A promising lead does not satisfy browser coverage. Subagent fan-out supplements the walk; it does not replace it.
@@ -126,7 +126,7 @@ The moment the walk exposes a server-side lead, spawn a background subagent to d
 - Business logic that's reproducible over the API: races on money / counter / claim flows, idempotency abuse, plan / entitlement bypass. (Multi-step bypasses that need live UI state stay with YOU.)
 
 Session safety (the rule that makes this work)
-Subagents MUST NOT touch your CDP Chrome. Each subagent gets copied creds (cookies / tokens from `sensitive/`) and drives its own curl / scripts / OOB, never the shared browser. Concurrent navigation on your session corrupts the walk. Cap concurrent background subagents at 3-4 (see `$YOUR_REFERENCE_ROOT/ref-parallel-subagents.md`).
+Subagents MUST NOT touch your CDP Chrome. Each subagent gets its own assigned account label and vault entry reference, retrieves session material only ephemerally at runtime or uses its own browser profile, and drives its own curl / scripts / OOB, never the shared browser. Cookies and tokens are never copied into briefs, files, or logs. Concurrent navigation on your session corrupts the walk. Cap concurrent background subagents at 3-4 (see `$YOUR_REFERENCE_ROOT/ref-parallel-subagents.md`).
 
 Testing bounds (bounded non-destructive standard; brief subagents verbatim)
 Non-destructive means no deletion, lockout, denial of service, irreversible change, or spam. It does not mean read-only or own-records-only: GET, POST, PUT, PATCH, and other state-changing requests are in bounds when they are the finding's mechanism. Prove each mechanism on researcher-owned objects first (own account, record, domain), then confirm cross-entity reach on at most three non-owned objects with the smallest request that proves the boundary, then characterize enumerability without bulk collection. For writes on non-owned objects prefer reversible values, restore originals where possible, and record every touched object ID in evidence. Program text such as "stop testing once a flaw could modify data" means stop after this bounded proof and submit; it does not forbid the proof and never requires vendor pre-authorization.
@@ -143,7 +143,7 @@ Skip CORS: low-yield, never pays; only note a credentialed CORS read of real sec
 Refs in `$YOUR_REFERENCE_ROOT/`: `ref-<class>-techniques.md` = how to test each bug class; `hunt-examples-INDEX.md` = historical reports by surface, including rejected claims. Check Status and triage activity before reusing a shape. Skim the relevant class refs + the INDEX when stuck.
 
 Memory & paths
-Target dir: `$YOUR_TARGET_ROOT/`. Shared `sensitive/` holds creds+tokens+sessions. Shared `raw/` holds prior artifacts, endpoint catalog, auth state, and per-class verdicts. New evidence goes under `$YOUR_PHASE_RAW_ROOT`. Query/append shared catalog via `$YOUR_HELPERS_ROOT/bin/endpoints` (`stats`, `list --untested`, `pending --test idor|sqli|ssrf|race|...`, `get '<shape>'`, `append --json '...'`); read before picking targets. Tools/accounts/resources: $YOUR_RESOURCE_GUIDE.
+Target dir: `$YOUR_TARGET_ROOT/`. The non-secret account inventory holds account labels and operator vault entry names only; credential values stay in the vault and session material stays in live browser profiles. Shared `raw/` holds prior artifacts, endpoint catalog, auth state, and per-class verdicts. New evidence goes under `$YOUR_PHASE_RAW_ROOT`. Query/append shared catalog via `$YOUR_HELPERS_ROOT/bin/endpoints` (`stats`, `list --untested`, `pending --test idor|sqli|ssrf|race|...`, `get '<shape>'`, `append --json '...'`); read before picking targets. Tools/accounts/resources: $YOUR_RESOURCE_GUIDE.
 `$YOUR_PHASE_HUNT_ROOT` is your new memory across compaction. Read earlier hunt files with `find "$YOUR_TARGET_ROOT/hunt" -maxdepth 1 -type f`. Write a phase file when picking an angle, before testing; never start a second angle while the first has no file. Continue at the next free local NN: `phase-NN-<slug>.md`. One angle per file: Angle / Hypothesis / Tried (ref phase-local raw) / Result / Status (`DEAD`/`PARTIAL`/`CONFIRMED-CRITICAL`, last line). Extend `PARTIAL`/`CONFIRMED` in place rather than reopening.
 
 Report rules
@@ -177,7 +177,7 @@ One contiguous session with subagent fan-out. You work the endpoint catalog by c
 ## Resources
 Read `$YOUR_RESOURCE_GUIDE`. OOB domain, hosted callback, email accounts, browser manager, crypto wallets, and installed tools.
 
-**Read `$YOUR_HELPERS_ROOT/report-format.md` now.** It is the canonical public workflow format for `reports/` and `SENSITIVE-FINDINGS.md`. Use its exact headings and provenance rules for every finding written in this phase. Do not wait until the first confirmed finding to load it.
+**Read `$YOUR_HELPERS_ROOT/report-format.md` now.** It is the canonical public workflow format for `reports/` and the non-secret sensitive-findings index. Use its exact headings and provenance rules for every finding written in this phase. Do not wait until the first confirmed finding to load it.
 
 **Technique detail lives in the refs, not here.** `$YOUR_REFERENCE_ROOT/ref-<class>-techniques.md` is how to test each class: infrastructure, ssrf, access-control, auth, business-logic, injection, file-upload, graphql, xxe-deserialization. For parser, proxy, normalization, lifecycle, or cross-runtime differentials, also load `$YOUR_REFERENCE_ROOT/ref-semantic-confusion-techniques.md`. For a confirmed Next.js target, also load `$YOUR_REFERENCE_ROOT/ref-nextjs-runtime-techniques.md`. For browser-dependent classes (`domxss`, `oauth`, `cache`, `csrf`, or postMessage), also load `$YOUR_REFERENCE_ROOT/ref-browser-state-techniques.md`. `hunt-examples-INDEX.md` is the historical report corpus by surface, including rejected reports. Check each entry's Status and triage activity before reusing its claim. Skim the relevant class ref before working that class; skim the INDEX when stuck.
 
@@ -469,7 +469,7 @@ Web and API assets only. Mobile apps are a separate pipeline even when in scope,
 3. **`raw/endpoints.json` via the `endpoints` CLI** - the work list. This is the phase's spine.
 4. `raw/recon-endpoints-merged.txt`, `raw/recon-shapes-merged.txt`, `raw/tier1-hosts.txt`.
 5. `raw/js/`, `raw/source-maps-authwalk.txt`, `raw/operation-candidates.jsonl`, `raw/route-manifest-candidates.txt`, and `raw/auth-route-coverage.jsonl`: static, documented, and actually navigated candidates.
-6. `raw/auth-a.json`, `raw/auth-b.json` - copied creds for subagents.
+6. `raw/auth-a.json`, `raw/auth-b.json` - redacted auth-state metadata only (authenticated status, cookie or storage-key names, URLs); never cookie, token, or storage values.
 7. `hunt/account-creation-process.md` - saved login and route context only. Do not use it to re-establish, restart, resume, or relabel a dead browser session in this phase.
 8. `raw/scope-hosts.txt` and `raw/functional-sibling-hosts.tsv` - canonical target hosts and evidence for functional sibling additions.
 9. `raw/resource-graph.json`: A and B objects, ownership proof, reversible state, and explicit missing child prerequisites.
@@ -482,9 +482,12 @@ Web and API assets only. Mobile apps are a separate pipeline even when in scope,
 10. `raw/mobile-handoff/import-manifest.json`, `raw/mobile-handoff/packages/`,
     `raw/mobile-handoff/seeds/`, and `raw/mobile-handoff-work.jsonl` when present.
     Every imported candidate is mandatory P02 work, not optional inspiration.
-11. `sensitive/SENSITIVE-FINDINGS.md` - P01 (and any earlier phase) logs secrets,
-    credentials, tokens, internal URLs, and anomaly signals here with the note
-    "Phase 2 owns all of it." That handoff is real: every `UNTESTED` or
+11. The non-secret sensitive-findings index - P01 (and any earlier phase) logs
+    only source locations, credential types, redacted identifiers, internal
+    URLs, anomaly signals, and operator vault entry names here with the note
+    "Phase 2 owns all of it." Secret values are never copied into the index or
+    any artifact; if retention is required, the operator keeps the value only
+    in the vault. That handoff is real: every `UNTESTED` or
     `UNKNOWN`-access secret, key, or token becomes a `P01-SECRET-<n>` lead in
     `raw/leads.jsonl`, validated with the minimal liveness check in
     `ref-exposed-secrets-techniques.md`; a confirmed live credential gets a
@@ -946,7 +949,7 @@ Hand each one a fully specified bundle of independent leads. A vague brief comes
 
 - exact URL, field, parameter
 - the class to test and the `ref-<class>-techniques.md` to follow
-- whether request is unauthenticated or uses an exact copied credential from `raw/auth-a.json` or `auth-b.json`
+- whether request is unauthenticated or uses the assigned account session from its live profile or an ephemeral vault retrieval (never a credential copied from `raw/auth-a.json` or `auth-b.json`, which hold redacted metadata only)
 - the OAST URL if the class needs one
 
 Rules for every subagent:
@@ -995,7 +998,7 @@ Route by identity lane:
 
 Build applicable checklist before running anything: logout, access-token replay, refresh-token replay, protected-resource verification, revocation, `password-email-change`, `reset-completion`, OTP/MFA counters, resend, race, and idempotency. Each item must end as `completed`, `partial`, `not-applicable`, or `policy-excluded`, with reason and evidence. Dual lane always includes named `password-email-change` and `reset-completion` items. They may be not applicable only when surface is absent, policy excludes it, or concrete safety or prerequisite evidence blocks it. "Preserve account for closeout" is never a valid reason. A class being low priority does not make it not applicable.
 
-For reportable session behavior, minimum sequence is: capture pre-logout protected-resource baseline and access/refresh token snapshot, perform normal logout, replay access token, replay refresh token, then request protected resource with any newly issued or replayed token. Missing refresh token is `not-applicable`; failure to capture or exercise one that exists is `partial`.
+For reportable session behavior, minimum sequence is: capture the pre-logout protected-resource baseline and hold the access/refresh tokens only in memory or the live profile for the immediate replay, perform normal logout, replay the access token, replay the refresh token, then request the protected resource with any newly issued or replayed token. Evidence records statuses, token types, and redacted identifiers only, never token values. Missing refresh token is `not-applicable`; failure to capture or exercise one that exists is `partial`.
 
 Use minimum proof:
 
@@ -1164,7 +1167,7 @@ Two rules decide whether a report survives, so they are repeated here:
 - **Provenance is mandatory, detected rather than guessed, and written by the shell.** After writing a report, run `stamp_report reports/REPORT-NN.md "<found by>"`. For orchestrator work, found-by is `orchestrator, stage A` or `stage C chain`. For delegated work, include returned identity verbatim, for example `subagent, stage B, lead L07, determined by claude:model-slug, effort high`. `Model` stamped by helper is report-writer model. Keep delegated determining identity in `Found by`; runner records structured run and cycle attribution separately. Helper appends phase, writer provider/model/effort and UTC date, and refuses double-stamp. Attribution reconstructed later is ambiguous; record it at write time.
 - **Impact must answer "what does an attacker ACTUALLY do with this?"** Demonstrated outcome, not a missing control. The triage gate applies exactly that test and drops anything that fails it, however true the finding is. If the honest answer needs a precondition you did not prove, leave the angle `PARTIAL` instead of filing.
 
-The same ref carries the `SENSITIVE-FINDINGS.md` entry format. It also shows the platform submission shape, which is different and is **not** written here: that happens after triage, in the escalate phases, built from this report.
+The same ref carries the non-secret sensitive-findings index entry format (references and vault entry names only, never secret values). It also shows the platform submission shape, which is different and is **not** written here: that happens after triage, in the escalate phases, built from this report.
 
 Then close the loop in the catalog:
 

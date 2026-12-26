@@ -474,8 +474,9 @@ The DEAD count is the number the goal cycles will not have to re-test. It is a
 deliverable, not a failure count.
 
 ## Sensitive findings
-{N entries in sensitive/SENSITIVE-FINDINGS.md; M elevated to a report; remainder
-supporting evidence or credentials.}
+{N entries in the non-secret sensitive-findings index; M elevated to a report;
+remainder supporting evidence or credential references. Vault entry names only,
+never secret values.}
 
 ## Cleanup
 - Profiles expected from access contract: A p{A or none}, B p{B or none}

@@ -132,9 +132,8 @@ set +u
 : "${ACCESS_MODE:=UNAUTH}"
 : "${PROFILE_A:=}" "${PROFILE_B:=}" "${CDP_A:=}" "${CDP_B:=}"
 : "${MFA_METHOD_A:=none}" "${MFA_METHOD_B:=none}"
-: "${MFA_DESTINATION_A:=not-applicable}" "${MFA_DESTINATION_B:=not-applicable}"
-: "${TOTP_SECRET_A:=not-applicable}" "${TOTP_SECRET_B:=not-applicable}"
-: "${RECOVERY_CODES_A:=none-issued}" "${RECOVERY_CODES_B:=none-issued}"
+: "${VAULT_ENTRY_A:=not-created}" "${VAULT_ENTRY_B:=not-created}"
+: "${MFA_VAULT_ENTRY_A:=not-applicable}" "${MFA_VAULT_ENTRY_B:=not-applicable}"
 
 : "${YOUR_WORKSPACE_ROOT:?runner did not provide isolated workspace}"
 : "${YOUR_TARGET_ROOT:?runner did not provide target root}"
@@ -150,7 +149,7 @@ APEX="$TARGET"; APEX="${APEX#wild.}"
 # $TARGET is the folder identifier; for wildcard scopes (wild.X) it is NOT DNS-resolvable.
 # Use $APEX for tooling that needs the bare apex domain.
 
-mkdir -p "$YOUR_TARGET_ROOT"/{hunt,raw/{responses,prewalk-logs},sensitive}
+mkdir -p "$YOUR_TARGET_ROOT"/{hunt,raw/{responses,prewalk-logs}}
 
 export PHASE=phase-01-access
 EP=$YOUR_HELPERS_ROOT/bin/endpoints
@@ -193,7 +192,7 @@ If an unannotated request returns 403 / WAF-block / Cloudflare challenge, docume
 ## Inputs
 
 1. `hunt/phase-00-recon.md`, especially **Auth Surface**: registration URL, login URL, captcha provider, verification method, and Phase 1 research account policy. Note any **auth-sibling host** the target redirects to during signup (`www.X.com` → `id.X.com` / `auth.X.com` / `account.X.com`). Phase 1 policy is always CATCHALL. Preserve any Final submission account policy for P09, but never apply it here. If the lightweight registration or login map is missing or vague, perform one targeted unauthenticated discovery pass against the listed host and evidence-backed first-party siblings, update the handoff files, and continue. Do not request a full Phase 0 rerun solely to fill an auth-map field.
-2. `$YOUR_ACCOUNTS_FILE`, the empty run-local ledger. Never read or reuse global or prior-run accounts.
+2. `$YOUR_ACCOUNTS_FILE`, the empty run-local non-secret account inventory. It may hold account labels, roles, login URLs, MFA methods, and operator vault entry names only, never credential values. Never read or reuse global or prior-run accounts.
 3. `raw/scope-hosts.txt` (Phase 0), for the auth-state dump across in-scope siblings.
 4. `raw/recon-endpoints.txt`, `raw/operation-candidates.jsonl`, and any SPA route manifests from Phase 0. These seed authenticated route coverage instead of relying on guessed paths alone.
 5. `sudo -u "$YOUR_BROWSER_USER" $YOUR_BROWSER_PROFILE_COMMAND list`. If the browser manager is unreachable, surface and stop.
@@ -201,14 +200,16 @@ If an unannotated request returns 403 / WAF-block / Cloudflare challenge, docume
    reports, seeds, and `python3 $YOUR_HELPERS_ROOT/mobile-handoff-results.py list`.
    They describe exact P02 hypotheses whose account, subscription, object, role,
    collaboration, shared-link, or workflow prerequisites must be considered now.
-7. When present, `sensitive/platform-credential-status.json` and
-   `sensitive/platform-supplied-credentials.json`. The status file is
-   non-secret inventory context. The supplied file is the first access source.
-   Validate supplied accounts before attempting native or social signup. Never
-   echo, paste into chat, or copy secret values outside the three approved
-   sensitive account locations. Both files are re-read from the platform at
-   every cycle spawn, so trust the on-disk copy over any earlier Phase 0 note
-   about credential availability. Read the status file's `instruction` and
+7. When present, `raw/platform-credential-status.json`, the non-secret
+   inventory context. Platform-supplied credential values are imported by the
+   operator directly into the operator vault; this workflow receives only the
+   vault entry names and account or role labels, never a credential file.
+   Validate supplied accounts before attempting native or social signup by
+   retrieving each value ephemerally through the operator-approved vault flow.
+   Never echo, paste into chat, save, or copy secret values into any artifact.
+   The status file is re-read from the platform at every cycle spawn, so trust
+   the on-disk copy over any earlier Phase 0 note about credential
+   availability. Read the status file's `instruction` and
    per-asset `inquiry_description` in full: a program that grants access by
    researcher email domain rather than by a claimed value states it only
    there, and that text alone satisfies the "target explicitly requires the
@@ -265,18 +266,17 @@ An obvious deterministic wall does not justify repeating five unchanged native s
 - "Ready, you can now log in" does NOT count as authenticated. Drive to a real authed view and confirm the session cookie.
 - **Social sign-in precedes the platform-alias fallback.** Start with fresh catch-all native signup. After the native profile ladder fails, use distinct configured social identities only if the target visibly offers that sign-in method. Use a different identity per target account. Clear only target-origin state before each social attempt; preserve social-provider cookies. Do not test the social provider itself. Social profiles may provide CDP evidence but no traffic-capture file, so access can remain PARTIAL even when authentication succeeds. If social sign-in is unavailable or exhausted and the failure supports an email-domain or identity restriction, make the final matching platform-alias native retry described below.
 
-### MFA and TOTP persistence
+### MFA and TOTP vault handling
 
 Do not enable optional MFA merely for setup. If signup, onboarding, login, or usable product access requires MFA, complete it with a researcher-owned factor and make the account reusable before calling it confirmed.
 
-- Set `MFA_METHOD_A` and `MFA_METHOD_B` to one of `none`, `email-otp`, `sms-otp`, `totp`, `push`, `passkey`, `webauthn`, or a precise vendor method.
-- For TOTP, capture the full `otpauth://` URI or visible manual Base32 secret before confirming enrollment. If only a QR is shown, decode it locally with `zbarimg`; never use an online QR or TOTP service. Do not rely on a retained QR screenshot as the only copy.
-- Store a distinct `TOTP_SECRET_A` or `TOTP_SECRET_B`. Generate the confirmation code locally with `oathtool --totp -b "$TOTP_SECRET_A"` or the B equivalent. Verify one generated code succeeds. Never save an expired six-digit TOTP code as a credential.
-- Capture every recovery or backup code when issued. Store each account's codes separately in `RECOVERY_CODES_A` or `RECOVERY_CODES_B`. If a code is later used, mark that exact code consumed in all saved credential records.
-- For email or SMS MFA, save the method, full researcher-owned destination, and inbox retrieval route. Do not save transient email or SMS OTP values.
-- For push, passkey, WebAuthn, or another device-bound factor, record the enrolled device/profile and recovery path. If no reusable factor or recovery path can be preserved, label the account `MFA session-only`; keep the authenticated profile, but do not count it as durable reusable access or `usable=true` critical capacity.
-- Save reusable MFA material only in the three existing credential records: `$YOUR_ACCOUNTS_FILE`, `sensitive/SENSITIVE-FINDINGS.md`, and `hunt/phase-01-access.md`. Do not place seeds, `otpauth://` URIs, recovery codes, or live OTPs in `raw/`, normal logs, screenshots, or reports.
-- A and B must have separate factors and seeds. Never enroll both accounts with one TOTP secret or treat A's recovery codes as B's.
+- Set `MFA_METHOD_A` and `MFA_METHOD_B` to one of `none`, `email-otp`, `sms-otp`, `totp`, `push`, `passkey`, `webauthn`, or a precise vendor method. Set `MFA_VAULT_ENTRY_A` and `MFA_VAULT_ENTRY_B` to the operator vault entry names only.
+- For TOTP, enroll the `otpauth://` URI or manual Base32 secret directly into the operator vault through the approved secure-entry flow before confirming enrollment. Never screenshot, decode to a file, log, return, or otherwise copy the QR or seed; never use an online QR or TOTP service. Generate the confirmation code from the vault entry at runtime and verify one generated code succeeds. Never save an expired six-digit TOTP code.
+- Enter every recovery or backup code directly into that account's operator vault entry when issued. Artifacts may record only that codes were issued, their count, and the vault entry name. If a code is later used, update its consumed status inside the vault only.
+- For email or SMS MFA, record the method and the vault entry that holds the researcher-owned destination and retrieval route. Do not save transient email or SMS OTP values anywhere.
+- For push, passkey, WebAuthn, or another device-bound factor, record the enrolled device/profile label and that its recovery path is in the operator vault. If no reusable factor or recovery path can be preserved in the vault, label the account `MFA session-only`; keep the authenticated profile, but do not count it as durable reusable access or `usable=true` critical capacity.
+- TOTP seeds, `otpauth://` URIs, and recovery codes live only in the operator vault. Never place them, or live OTPs, in `$YOUR_ACCOUNTS_FILE`, `hunt/phase-01-access.md`, `raw/`, logs, screenshots, archives, runbooks, or reports; those artifacts carry the vault entry name only.
+- A and B must have separate factors, seeds, vault entries, and recovery codes. Never enroll both accounts with one TOTP secret or treat A's recovery codes as B's.
 
 ## Step 1: Pre-flight
 
@@ -291,8 +291,7 @@ curl -s -H "X-Api-Key: $READ_KEY" \
   -o /dev/null -w "%{http_code}\n"
 # Expect 200. If not, email is down; flag and proceed without verification polling.
 
-SUPPLIED_CREDENTIALS="$YOUR_TARGET_ROOT/sensitive/platform-supplied-credentials.json"
-CREDENTIAL_STATUS="$YOUR_TARGET_ROOT/sensitive/platform-credential-status.json"
+CREDENTIAL_STATUS="$YOUR_TARGET_ROOT/raw/platform-credential-status.json"
 if [ -s "$CREDENTIAL_STATUS" ]; then
   # instruction and inquiry_description are non-secret program text and often
   # carry the real grant, including a required researcher email domain. Always
@@ -303,37 +302,35 @@ if [ -s "$CREDENTIAL_STATUS" ]; then
          request_submitted_at}]}' \
     "$CREDENTIAL_STATUS"
 fi
-if [ -s "$SUPPLIED_CREDENTIALS" ]; then
-  jq -e '
-    .credentials.claimed | type == "array" and length > 0 and
-    all(.[]; (.value | type == "string" and length > 0))
-  ' "$SUPPLIED_CREDENTIALS" >/dev/null \
-    || { echo "ERROR: malformed platform-supplied credential inventory"; exit 1; }
-  jq '{source,platform,program_handle,
-       claimed_count:(.credentials.claimed|length),
-       credential_sets:[.credentials.claimed[]|(.bucket_name // .bucketName // "unlabelled")]}' \
-    "$SUPPLIED_CREDENTIALS"
+# Platform-supplied values never land in a workflow file. The operator imports
+# them into the vault; status may expose only labels and vault entry names.
+if [ -s "$CREDENTIAL_STATUS" ]; then
+  jq '{source,platform,program_handle,state,
+       vault_entries:(.vault_entries // [])}' \
+    "$CREDENTIAL_STATUS"
 fi
 ```
 
 ### Blind-run identity rule
 
-Create new unique identities for native signup. Never log in with an account found outside `$YOUR_ACCOUNTS_FILE`, except frozen run-local `sensitive/platform-supplied-credentials.json` when present, the configured social fallback after native failures, and the final matching platform-alias native fallback. The social exception uses dedicated researcher-owned identities and may create a new target account or reopen a prior target-side account linked to that identity. The platform-alias exception always creates a fresh unique plus alias for this run and account. Record `target_account_state=new|existing|unknown`; never claim an existing social account was freshly registered. Validate every usable identity live, then copy confirmed target credentials into the run-local ledger. Never read canonical or prior-run target credentials. If registration fails for a recoverable profile, IP, geo, or bot-wall reason, apply the five-profile ladder from Step 4.
+Create new unique identities for native signup. Never log in with an account found outside the non-secret `$YOUR_ACCOUNTS_FILE` inventory, except a platform-supplied account referenced by an operator vault entry, the configured social fallback after native failures, and the final matching platform-alias native fallback. The social exception uses dedicated researcher-owned identities and may create a new target account or reopen a prior target-side account linked to that identity. The platform-alias exception always creates a fresh unique plus alias for this run and account. Record `target_account_state=new|existing|unknown`; never claim an existing social account was freshly registered. Validate every usable identity live, store its credential values only in the operator vault, and record only its label and vault entry name in the run-local inventory. Never read canonical or prior-run target credentials. If registration fails for a recoverable profile, IP, geo, or bot-wall reason, apply the five-profile ladder from Step 4.
 
-When the supplied file exists, privately read each `credentials.claimed[]` value
-and map its labelled account or role to the target login. Test supplied accounts
-before creating Account A or B. A supplied account counts only after a live
-authenticated view proves it works. Copy each validated account into
-`$YOUR_ACCOUNTS_FILE` and `sensitive/SENSITIVE-FINDINGS.md`, then use it as A, B,
-C, or D as appropriate.
+When platform-supplied access exists, map each operator vault entry name and
+its labelled account or role to the target login, retrieving values only
+ephemerally through the approved vault flow. Test supplied accounts before
+creating Account A or B. A supplied account counts only after a live
+authenticated view proves it works. Record each validated account's label and
+vault entry name in `$YOUR_ACCOUNTS_FILE`, then use it as A, B, C, or D as
+appropriate.
 
 If a supplied value is an email address without a password, do not try the shared
 research password. Use the target's normal **Forgot password** flow with that
 email, once. Record the request timestamp before submitting it. For a supplied
 Bugcrowd or HackerOne researcher-domain address, query the forwarded destination
 `$YOUR_FORWARDED_INBOX`; isolate only the matching reset message by subject and timestamp.
-Set a fresh run-specific password, validate the real authenticated view, and save
-the resulting account in the three approved sensitive locations. If reset is not
+Set a fresh run-specific password, save it only in the operator vault, validate
+the real authenticated view, and record only the vault entry name in the
+non-secret account inventory. If reset is not
 offered, no matching message arrives, or the reset remains blocked after the
 bounded flow, mark that supplied identity unusable and continue native signup.
 
@@ -365,7 +362,8 @@ exact forwarded destination and run-owned identity markers.
 
 An activation link, temporary password, password-setup link, or reset message is
 supplied access: drive it in the target browser, validate the authenticated view,
-and save the account in the three approved sensitive locations.
+and save any resulting credential only in the operator vault, recording only
+its entry name in the non-secret account inventory.
 
 A supplied identity often carries no password at all because the target is
 passwordless. When the credential value is an email or username and the target
@@ -424,10 +422,10 @@ A and B are not each other's fallbacks. If A fails, acquire a new profile for A.
 - **Names**: realistic first + last matching the target's locale. TLD is the primary signal (`.fi` Finnish, `.de` German, `.uk` British; `.com`/`.io`/`.net` default to US/UK English unless recon says otherwise). A and B differ. Never "Test", "BugBounty", "Admin", "asdf".
 - **Email policy**: use configured catch-all domains in order: `<CATCH_ALL_DOMAIN_1>`, `<CATCH_ALL_DOMAIN_2>`, `<CATCH_ALL_DOMAIN_3>`, then `<CATCH_ALL_DOMAIN_4>`. Move to the next catch-all only after a deterministic domain rejection. If all configured domains fail, exhaust applicable social sign-in identities, then make one final native-signup attempt per required account with the matching platform alias.
 - **Platform-alias final fallback**: HackerOne uses a fresh `<PLATFORM_ALIAS_BASE>+<unique>@<HACKERONE_ALIAS_DOMAIN>`; Bugcrowd uses a fresh `<PLATFORM_ALIAS_BASE>+<unique>@<BUGCROWD_ALIAS_DOMAIN>`. Use only the alias matching `{{platform}}`. Both forward to `$YOUR_FORWARDED_INBOX`; query that destination and filter by expected subject and request timestamp. Never use the bare alias, reuse an alias, or use a platform alias before the configured catch-alls and applicable social identities are exhausted. On platforms without a configured alias, record `platform alias unavailable` and continue PARTIAL or UNAUTH.
-- **Supplied credentials are exempt from the alias-shape rules above.** Those rules govern identities *you* generate for native signup. An identity the program provisioned in `sensitive/platform-supplied-credentials.json` is used exactly as issued, including a bare `<PLATFORM_ALIAS_BASE>@<HACKERONE_ALIAS_DOMAIN>` with no plus suffix, and including reuse across A and B when the program issued one identity per tenant. Never regenerate, substitute, or add a plus suffix to a supplied identity, and never reject one for failing the freshness or plus-alias rule.
+- **Supplied credentials are exempt from the alias-shape rules above.** Those rules govern identities *you* generate for native signup. An identity the program provisioned and the operator imported into the vault is used exactly as issued, including a bare `<PLATFORM_ALIAS_BASE>@<HACKERONE_ALIAS_DOMAIN>` with no plus suffix, and including reuse across A and B when the program issued one identity per tenant. Never regenerate, substitute, or add a plus suffix to a supplied identity, and never reject one for failing the freshness or plus-alias rule.
 - **Phone**: use a researcher-owned test number permitted by the target and your program rules. A and B must use distinct numbers when the workflow requires it. Never use a real person's number.
 - **DOB**: pre-1990. A and B can share.
-- **Password**: start with a researcher-chosen test password stored outside the prompt. If the target explicitly rejects it under a concrete password policy, make the smallest compliant change and record the actual account password. A password-policy rejection is not a domain, captcha, profile, or egress failure.
+- **Password**: generate a unique disposable test password and store it only in the operator vault entry for that account before signup; retrieve it ephemerally at runtime and never put it in a prompt, file, log, or report. If the target explicitly rejects it under a concrete password policy, make the smallest compliant change, update the vault entry, and record only the policy outcome and entry name. A password-policy rejection is not a domain, captcha, profile, or egress failure.
 
 ```bash
 TS=$(date +%s)
@@ -503,7 +501,7 @@ Open Chrome via CDP on `http://$YOUR_CDP_HOST:$CDP_A`, navigate the registration
 
 **Tools:** CDP (`/json/list`, `Page.navigate`, `Runtime.evaluate`, `Network.getCookies`, `Input.dispatchKeyEvent`); <YOUR_CAPTCHA_SOLVER> in-page; catch-all email at `GET https://<EMAIL_API_HOST>/emails?to=<exact-account-address>` with `X-Api-Key` loaded from your protected secret store; traffic capture at `$YOUR_BROWSER_FLOW_DIR/p$PROFILE_A/current.flow`.
 
-**Done means:** form submitted, verification completed, page on a real authed view, a session credential present in cookies / localStorage / sessionStorage, and any mandatory MFA enrolled with reusable access material saved. A live session whose mandatory device-bound factor cannot be recovered is `MFA session-only`, not durable reusable access.
+**Done means:** form submitted, verification completed, page on a real authed view, a session credential present in cookies / localStorage / sessionStorage, and any mandatory MFA enrolled with its seed and recovery codes saved only in the operator vault. A live session whose mandatory device-bound factor cannot be recovered is `MFA session-only`, not durable reusable access.
 
 That is registration done, not *access* done. Step 6 is where you establish whether there is anything behind the login. Do not declare A finished at an onboarding wall.
 
@@ -690,10 +688,10 @@ Derived from: Account A, profile p{PROFILE_A}, pass {N}
 - Required for: {signup / onboarding / login / product access / optional / none}
 - Method: {none / email-otp / sms-otp / totp / push / passkey / webauthn / vendor method}
 - Enrollment steps: {ordered steps sufficient for B to enroll its own distinct factor}
-- Destination or enrolled device/profile: {researcher-owned destination / profile / not-applicable}
-- TOTP secret saved: {yes / no / not-applicable; never put the secret itself in this recipe}
-- Recovery codes saved: {count / none issued / not-applicable; never put code values in this recipe}
-- Re-login verified with saved factor: {yes / no and reason}
+- Destination or enrolled device/profile: {operator vault entry name holding the destination, enrolled profile label, or not-applicable; never the destination value}
+- TOTP seed in operator vault: {yes / no / not-applicable; vault entry name only, never the secret itself in this recipe}
+- Recovery codes in operator vault: {count / none issued / not-applicable; vault entry name only, never code values in this recipe}
+- Re-login verified with vault-held factor: {yes / no and reason}
 
 ## Success signal
 - Final authed URL: {url}
@@ -815,7 +813,7 @@ Dispatch both subagents in one message after this preparation. A social-login A 
 ### Rules that apply to both
 
 - **Neither subagent talks to the user.** No notify, no waiting for a human. If blocked, return a verdict and stop.
-- **Neither writes a shared file.** Run-local `$YOUR_ACCOUNTS_FILE` and `SENSITIVE-FINDINGS.md` are orchestrator-only. Subagents own only their own artifacts.
+- **Neither writes a shared file.** Run-local `$YOUR_ACCOUNTS_FILE` and the non-secret sensitive-findings index are orchestrator-only and contain vault entry names, never credential values. Subagents own only their own artifacts.
 - **Distinct lease owners.** The registrar uses label-specific `...:profile-b*` owners. The walker never acquires a profile; it inherits p{PROFILE_A}.
 - **Open with the defensive prelude.** Subagents do not inherit the orchestrator's shell. First two lines of any bash: `set +u` and the `: "${VAR:=}"` defaults they need. A subagent that inherits `set -u` aborts on the first unset reference otherwise.
 - Return a JSON verdict as the final message, nothing else.
@@ -832,8 +830,8 @@ Substitute the literal values for every `$VAR` below before dispatching. The sub
 > `export EP=$YOUR_HELPERS_ROOT/bin/endpoints HELP="$HELP" SCOPE_HOSTS_FILE="$SCOPE_HOSTS_FILE"`
 >
 > 1. Dump auth state:
->    `python3 $HELP/dump-auth.py $CDP_A a $YOUR_TARGET_ROOT/raw/auth-a.json $SCOPE_HOSTS_FILE`
->    If it reports `authenticated=false` but cookies exist, inspect the JSON; if you can identify a credential cookie or storage key, treat A as authenticated and say so in your note.
+>    `python3 $HELP/dump-auth.py $CDP_A a $YOUR_TARGET_ROOT/raw/auth-a.json $SCOPE_HOSTS_FILE` (redacted metadata only: authenticated status, cookie or storage-key names, and URLs; never values)
+>    If it reports `authenticated=false` but credential cookie or storage-key names exist, inspect only that redacted metadata; if a concrete session credential name is present, treat A as authenticated and say so in your note.
 > 2. Build `$YOUR_TARGET_ROOT/raw/route-manifest-candidates.txt`, one absolute in-scope browser route per line. Extract SPA route tables, menu/navigation links, authenticated JS route strings, source maps, and routes exposed by `raw/resource-graph.json`. Add locale variants or any manual extras to `raw/prewalk-extra.txt`. Do not put API POST/PUT/PATCH/DELETE URLs in browser route files.
 > 3. Run the walk: `bash $HELP/walk.sh`
 >    It builds URL union, adaptively follows visible in-scope menu links, and writes actual navigation evidence to `raw/auth-route-coverage.jsonl`. On flow-capable profiles it also mines traffic capture, extracts auth-only JS chunks and source maps, collapses shapes, and runs method probes. On CDP-only social profiles, `capture_mode=cdp-only-native-tls`; traffic-capture counts are zero and must never be presented as full authenticated coverage.
@@ -851,20 +849,20 @@ Substitute the literal values for every `$VAR` below before dispatching. The sub
 >
 > **Mode: REGISTER_OR_IDENTITY_FALLBACK.** Drive native signup from the recipe using a new run-unique identity. Prior target-account reuse is forbidden. Dedicated social identities are allowed only after the native ladder, or immediately when A already proved native signup exhausted and social sign-in worked. A fresh matching platform alias is allowed only after the configured catch-alls and applicable social identities are exhausted, or immediately when A proved that exact platform-alias path works.
 >
-> Inputs: `BASE=$BASE`, `TARGET=$TARGET`, initial profile `p$PROFILE_B` when present, CDP `$CDP_B`, mitm `$MITM_B`, helpers in `$HELP`, scope hosts `$SCOPE_HOSTS_FILE`. Identity: `$B_FIRST $B_LAST`, `$ACCT_B_EMAIL`, `$PHONE_B`, password `$PASSWORD`, DOB `$DOB`. A's proven configuration is `WINNING_GEO_A`, `WINNING_PROVIDER_A`, and `WINNING_CAPTURE_MODE_A`; start there. Read the recipe and its attempted social-profile list.
+> Inputs: `BASE=$BASE`, `TARGET=$TARGET`, initial profile `p$PROFILE_B` when present, CDP `$CDP_B`, mitm `$MITM_B`, helpers in `$HELP`, scope hosts `$SCOPE_HOSTS_FILE`. Identity: `$B_FIRST $B_LAST`, `$ACCT_B_EMAIL`, `$PHONE_B`, vault entry `$VAULT_ENTRY_B` (retrieve the password ephemerally through the approved vault flow; never return or log it), DOB `$DOB`. A's proven configuration is `WINNING_GEO_A`, `WINNING_PROVIDER_A`, and `WINNING_CAPTURE_MODE_A`; start there. Read the recipe and its attempted social-profile list.
 >
 > 1. Establish B via CDP on `$CDP_B`, following the recipe's page sequence.
 > 2. Up to 5 distinct native-signup profiles total. Pass 1 uses A's exact proven geo/provider. Pass 2 uses a fresh IP under that same condition. Pass 3 uses an alternate <YOUR_PROXY_PROVIDER> geo when not country-locked. Pass 4 changes provider with same-country sticky <YOUR_PROXY_PROVIDER> when country-locked, otherwise another untried <YOUR_PROXY_PROVIDER> geo. Pass 5 uses the most promising condition with a fresh exit or an untried validated condition. Warm-browse before changed-egress passes. Record diagnostics before each pass. After each confirmed unauthenticated failure, save evidence and immediately release that exact lease through `browser-lease.py release --profile N --owner OWNER --role access-b-failed-pass-N`. Never release authenticated or uncertain state.
 > 2a. If SMS is mandatory, exhaust the fixed US, UK, <YOUR_SMS_PROVIDER> AU, and AU device inventory in documented order. Then use `$HELP/your-sms-helper.py`: cheapest different-country `opt19` first, exact target service second, hard maximum USD 2.00 per number, and no more than three <YOUR_SMS_PROVIDER> allocations for B. Cancel a site-rejected number immediately. Block an order after 580 seconds without SMS. Record quote, order, and cleanup evidence.
 > 3. If all five native passes fail and the target visibly offers a supported social sign-in, try unused social identities through `browser-lease.py prepare-social`. Preserve provider cookies, clear only target-origin state, and never reuse A's social identity or any social identity already attempted for this target. Release each failed social lease after diagnostics. Exhaust available distinct social identities before the platform-alias fallback. If A's proven route was social, start B with the next unused social identity rather than repeating native conditions A already exhausted.
 > 3a. After applicable social identities fail or are unavailable, try one final native signup with B's fresh matching platform alias: `<PLATFORM_ALIAS_BASE>+workflow-b-<unique>@<HACKERONE_ALIAS_DOMAIN>` for HackerOne or `<PLATFORM_ALIAS_BASE>+workflow-b-<unique>@<BUGCROWD_ALIAS_DOMAIN>` for Bugcrowd. Use only the matching platform domain. Query forwarded verification mail at `$YOUR_FORWARDED_INBOX`, filtered by expected subject and request timestamp. Use a fresh flow-capable profile at the most promising native geo/provider. Do not restart the five-pass ladder. If A already proved the platform-alias route, use it directly for B after acquiring a distinct profile.
-> 4. If mandatory MFA appears, follow the MFA persistence contract in this prompt. Enroll B's own factor, capture B's reusable TOTP seed or recovery material before confirmation, and verify one locally generated TOTP when applicable. Never reuse A's factor. Return reusable material only in the structured verdict for immediate central-writer persistence; do not echo it in prose or write it under `raw/`.
+> 4. If mandatory MFA appears, follow the MFA vault-handling contract in this prompt. Enroll B's own factor, enter B's TOTP seed and any recovery codes directly into B's operator vault entry before confirmation, and verify one vault-generated TOTP when applicable. Never reuse A's factor. Return only the MFA method, vault entry name, code count, and verification status; never return, echo, or write seed or recovery-code values anywhere.
 > 5. Provision B's own equivalents for every `b_equivalent_required` object in `raw/resource-graph.json`, following recipe. Append B object IDs and ownership evidence to your own `raw/resource-graph-b.json`. Never share A's object as B's substitute. If a child object cannot be created, record exact gap and continue.
-> 6. Dump auth state: `python3 $HELP/dump-auth.py $CDP_B b $YOUR_TARGET_ROOT/raw/auth-b.json $SCOPE_HOSTS_FILE`
+> 6. Dump redacted auth-state metadata only: `python3 $HELP/dump-auth.py $CDP_B b $YOUR_TARGET_ROOT/raw/auth-b.json $SCOPE_HOSTS_FILE`. The JSON may contain authenticated status, cookie or storage-key names, and URLs, never cookie, token, or storage values.
 >
 > **You have no user channel.** Never wait for a human, poll a captcha indefinitely, or fire the notify endpoint. Return blocked only after five useful native conditions, all applicable unused social identities, and the matching platform-alias fallback, or immediately for a truly non-bypassable KYC, mandatory payment, invite-only, explicit scope, or unavailable required-value wall. The orchestrator handles the user.
 >
-> Return exactly: `{"role":"registrar","status":"ok|blocked","auth_b_ok":bool,"profile_b":int,"profile_b_owner":"exact lease owner","auth_method":"native|google|platform-alias","target_account_state":"new|existing|unknown","capture_mode":"mitm|cdp-only-native-tls","mfa_method":"none|email-otp|sms-otp|totp|push|passkey|webauthn|vendor","mfa_destination":"literal researcher-owned destination, enrolled profile, or not-applicable","totp_secret":"Base32 secret or not-applicable","recovery_codes":["literal unused code",...],"mfa_relogin_verified":bool,"mfa_reusable":bool,"primary_resource_b":"...","blocker":"...","failure_class":"profile-ip|proxy-provider|geo|deterministic|captcha|anti-bot|none","attempts":[{"pass":"1|2|3|4|5|social-pN|platform-alias","profile":N,"owner":"exact lease owner","egress":"us-ws","outcome":"fail","signature":"...","released":true}],"anomalies":["..."],"note":"..."}`
+> Return exactly: `{"role":"registrar","status":"ok|blocked","auth_b_ok":bool,"profile_b":int,"profile_b_owner":"exact lease owner","auth_method":"native|google|platform-alias","target_account_state":"new|existing|unknown","capture_mode":"mitm|cdp-only-native-tls","mfa_method":"none|email-otp|sms-otp|totp|push|passkey|webauthn|vendor","vault_entry_b":"operator vault entry name only","mfa_vault_entry_b":"operator vault entry name or not-applicable","recovery_code_count":0,"mfa_relogin_verified":bool,"mfa_reusable":bool,"primary_resource_b":"...","blocker":"...","failure_class":"profile-ip|proxy-provider|geo|deterministic|captcha|anti-bot|none","attempts":[{"pass":"1|2|3|4|5|social-pN|platform-alias","profile":N,"owner":"exact lease owner","egress":"us-ws","outcome":"fail","signature":"...","released":true}],"anomalies":["..."],"note":"..."}`
 
 ## Step 8: What the walk does (reference)
 
@@ -895,7 +893,7 @@ python3 "$OP_CANDIDATE_HELPER" "$YOUR_TARGET_ROOT" seed || exit 1
 $EP rebuild
 ```
 
-First verify every failed B attempt in the registrar verdict has `released=true`, unless its note explicitly says authenticated or uncertain state required it to remain held. Then rebind B to returned `profile_b`, `profile_b_owner`, `auth_method`, `target_account_state`, `capture_mode`, `mfa_method`, `mfa_destination`, `totp_secret`, `recovery_codes`, `mfa_relogin_verified`, and `mfa_reusable`. A retry may have succeeded on a different slot, or B may have started without a pre-acquired profile when A used Google or a platform alias. Set `PROFILE_B`, `OWNER_B`, `MFA_METHOD_B`, `MFA_DESTINATION_B`, `TOTP_SECRET_B`, and `RECOVERY_CODES_B` to the returned literal values, then recompute `CDP_B` and `MITM_B`. Do not release an already-released initial lease again. All contracts and sensitive entries must name the winning slot, auth method, target-account state, capture mode, and reusable MFA state.
+First verify every failed B attempt in the registrar verdict has `released=true`, unless its note explicitly says authenticated or uncertain state required it to remain held. Then rebind B to returned `profile_b`, `profile_b_owner`, `auth_method`, `target_account_state`, `capture_mode`, `mfa_method`, `vault_entry_b`, `mfa_vault_entry_b`, `recovery_code_count`, `mfa_relogin_verified`, and `mfa_reusable`. A retry may have succeeded on a different slot, or B may have started without a pre-acquired profile when A used Google or a platform alias. Set `PROFILE_B`, `OWNER_B`, `MFA_METHOD_B`, `VAULT_ENTRY_B`, and `MFA_VAULT_ENTRY_B` to the returned non-secret values, then recompute `CDP_B` and `MITM_B`. Do not release an already-released initial lease again. All contracts and account-index entries must name the winning slot, auth method, target-account state, capture mode, vault entry names, and reusable MFA state, never credential values.
 
 **Re-derive state from disk first.** The subagents ran in their own shells; your variables are stale or unset. Never compute the mode from shell state you did not set yourself.
 
@@ -908,7 +906,7 @@ AUTH_ONLY_N=$(wc -l < $R/recon-endpoints-auth-only.txt 2>/dev/null || echo 0)
 echo "A=$AUTH_A_OK B=$AUTH_B_OK auth_only=$AUTH_ONLY_N"
 ```
 
-`dump-auth.py` uses credential-name heuristics. If a subagent returned `auth_a_ok=true` or `auth_b_ok=true` and named a concrete working session cookie or storage credential, but the corresponding JSON says `authenticated=false`, correct that JSON to `authenticated=true`, add an `authentication_basis` field naming the credential, then rerun the block above. Do not override based only on a successful-looking page or a CSRF cookie.
+`dump-auth.py` uses credential-name heuristics and writes redacted metadata only, never cookie, token, or storage values. If a subagent returned `auth_a_ok=true` or `auth_b_ok=true` and named a concrete working session cookie or storage-key name, but the corresponding JSON says `authenticated=false`, correct that JSON to `authenticated=true`, add an `authentication_basis` field naming only the credential type or key name, then rerun the block above. Do not override based only on a successful-looking page or a CSRF cookie.
 
 If A failed its native and social ladders at Step 4 and no fork happened, these all come back false/0, which is correct: the mode is UNAUTH.
 
@@ -972,25 +970,22 @@ Override only with a stated reason. A genuinely small app can be RICH under 20 a
 
 **You write all shared files. The subagents wrote none of these.**
 
-### 10a. SENSITIVE-FINDINGS.md
+### 10a. Non-secret sensitive-findings index
 
-Entry format is specified in `$YOUR_HELPERS_ROOT/report-format.md` § 2; the test-account shape below matches it. Append, never overwrite. Substitute literal values: a saved file still containing `{PROFILE_A}` is a bug, because the next phase reads it expecting a number.
+Append non-secret references only, never credential values. Substitute literal non-secret values: a saved file still containing `{PROFILE_A}` is a bug, because the next phase reads it expecting a number. Passwords, TOTP seeds, recovery codes, cookies, and tokens stay only in the operator vault or live browser profile; this index carries vault entry names only.
 
 ```markdown
 ### [PHASE-01] Test Account A
-- **Type**: Test Account + Auth Token
-- **Name**: {A_FIRST} {A_LAST}
-- **Email**: {ACCT_A_EMAIL}
-- **Password**: {PASSWORD}
+- **Type**: Disposable Test Account Reference
+- **Account label**: A
+- **Vault entry**: {VAULT_ENTRY_A} (entry name only; username and password stay in the operator vault)
 - **MFA method**: {MFA_METHOD_A}
-- **MFA destination / enrolled factor**: {MFA_DESTINATION_A}
-- **TOTP secret**: {TOTP_SECRET_A or not-applicable}
-- **Recovery codes**: {all literal unused codes, comma-separated / none-issued / not-applicable}
+- **MFA vault entry**: {MFA_VAULT_ENTRY_A or not-applicable} (entry name only; TOTP seed and recovery codes stay in the operator vault)
+- **Recovery codes issued**: {count / none-issued / not-applicable}
 - **MFA re-login verified**: {yes / no; if no, exact limitation}
 - **Login URL**: {from auth-a.json post_login_url}
 - **Registration URL**: {REG_URL}
-- **Auth token / cookie**: {e.g. "session_id cookie + JWT in localStorage 'auth_token'"}
-- **Token location**: cookie | Authorization header | localStorage key | etc.
+- **Session credential location**: {cookie, header, or storage-key name only; never its value}
 - **Browser profile**: p{PROFILE_A} (CDP $YOUR_CDP_HOST:{CDP_A}, capture proxy $YOUR_MITM_HOST:{MITM_A})
 - **Primary resource**: {PRIMARY_RESOURCE_A}
 - **Service**: $TARGET
@@ -1004,11 +999,11 @@ Entry format is specified in `$YOUR_HELPERS_ROOT/report-format.md` § 2; the tes
 
 ### 10b. accounts.md
 
-Append confirmed rows only to `$YOUR_ACCOUNTS_FILE`:
+Append confirmed non-secret rows only to `$YOUR_ACCOUNTS_FILE` (labels and vault entry names, never credential values):
 
 ```
-| {target} | {REG_URL} | {login URL} | {ACCT_A_EMAIL} | {PASSWORD} | {ids + name; MFA method; TOTP secret and unused recovery codes when applicable; owned email/SMS destination or enrolled factor} | p{PROFILE_A} | {standard role; MFA reusable / MFA session-only} |
-| {target} | {REG_URL} | {login URL} | {ACCT_B_EMAIL} | {PASSWORD} | {ids + name; MFA method; TOTP secret and unused recovery codes when applicable; owned email/SMS destination or enrolled factor} | p{PROFILE_B} | {standard role; MFA reusable / MFA session-only} |
+| {target} | {REG_URL} | {login URL} | A | {VAULT_ENTRY_A} | {non-secret ids; MFA method; MFA vault entry name and recovery-code count when applicable} | p{PROFILE_A} | {standard role; MFA reusable / MFA session-only} |
+| {target} | {REG_URL} | {login URL} | B | {VAULT_ENTRY_B} | {non-secret ids; MFA method; MFA vault entry name and recovery-code count when applicable} | p{PROFILE_B} | {standard role; MFA reusable / MFA session-only} |
 ```
 
 `Browser Profile` is `-` if no profile is held.
@@ -1028,21 +1023,21 @@ Phase 2 routes on this value. None of the three stop the target.
 
 ## Accounts
 
-| Label | Name | Email | Password | Profile | CDP | mitm | Auth Token Location | Primary resource |
-|-------|------|-------|----------|---------|-----|------|---------------------|------------------|
-| A | {A_FIRST} {A_LAST} | {ACCT_A_EMAIL} | {PASSWORD} | p{PROFILE_A} | $YOUR_CDP_HOST:{CDP_A} | $YOUR_MITM_HOST:{MITM_A} | {cookie/Bearer/localStorage} | {PRIMARY_RESOURCE_A} |
-| B | {B_FIRST} {B_LAST} | {ACCT_B_EMAIL} | {PASSWORD} | p{PROFILE_B} | $YOUR_CDP_HOST:{CDP_B} | $YOUR_MITM_HOST:{MITM_B} | {same} | {PRIMARY_RESOURCE_B} |
+| Label | Vault entry | Profile | CDP | mitm | Session credential location | Primary resource |
+|-------|-------------|---------|-----|------|-----------------------------|------------------|
+| A | {VAULT_ENTRY_A} | p{PROFILE_A} | $YOUR_CDP_HOST:{CDP_A} | $YOUR_MITM_HOST:{MITM_A} | {cookie/header/storage-key name only} | {PRIMARY_RESOURCE_A} |
+| B | {VAULT_ENTRY_B} | p{PROFILE_B} | $YOUR_CDP_HOST:{CDP_B} | $YOUR_MITM_HOST:{MITM_B} | {same} | {PRIMARY_RESOURCE_B} |
 
 Both accounts should have their own equivalents for each cross-tenant-relevant object type in resource graph. If one is missing, name exact object gap. Relevant Phase 2 work is PARTIAL until prerequisite exists, not DEAD or N/A.
 
 ## MFA access
 
-| Label | Method | Destination or factor | TOTP secret | Recovery codes | Re-login verified | Reusable |
-|-------|--------|-----------------------|-------------|----------------|-------------------|----------|
-| A | {MFA_METHOD_A} | {MFA_DESTINATION_A} | {TOTP_SECRET_A / not-applicable} | {all unused codes / none-issued / not-applicable} | {yes/no} | {yes/no; session-only reason} |
-| B | {MFA_METHOD_B} | {MFA_DESTINATION_B} | {TOTP_SECRET_B / not-applicable} | {all unused codes / none-issued / not-applicable} | {yes/no} | {yes/no; session-only reason} |
+| Label | Method | MFA vault entry | Recovery codes issued | Re-login verified | Reusable |
+|-------|--------|-----------------|-----------------------|-------------------|----------|
+| A | {MFA_METHOD_A} | {MFA_VAULT_ENTRY_A / not-applicable} | {count / none-issued / not-applicable} | {yes/no} | {yes/no; session-only reason} |
+| B | {MFA_METHOD_B} | {MFA_VAULT_ENTRY_B / not-applicable} | {count / none-issued / not-applicable} | {yes/no} | {yes/no; session-only reason} |
 
-Never copy A's factor into B's row. Never write a transient one-time code here.
+Never copy A's factor into B's row. Vault entry names only: never write a TOTP seed, recovery code, or transient one-time code here.
 
 ## Recipe
 `hunt/account-creation-process.md` holds the working page sequence, captcha and verification path, winning geo/profile, and the approaches that failed.
@@ -1054,7 +1049,7 @@ Never copy A's factor into B's row. Never write a transient one-time code here.
 - Token type: JWT (HS256) / opaque session cookie
 - Token rotation: every request / on expiry / fixed
 - Refresh endpoint: POST {url}
-- Cross-subdomain cookies: {from auth-a.json}
+- Cross-subdomain session cookies: {cookie names and domains from redacted auth-a.json; never values}
 
 ## Walk coverage
 - Pre-walk URLs visited: {prewalk_n}
@@ -1149,8 +1144,10 @@ Before Phase 2 handoff, read `raw/threat-model.json`. Derive again with
 account, or omit identities when none exists. Append an amendment with
 `threat-model.py amend --change '{"text":"<concrete boundary correction>","evidence":["raw/<evidence>"]}'`
 for each role or ownership boundary established by the access walk. Correct
-Phase 0 inferences that changed. Keep credentials, tokens, and cookies in
-`sensitive/`.
+Phase 0 inferences that changed. Keep credentials, tokens, TOTP seeds, and
+recovery codes only in the operator vault and session material only in the
+live browser profile; artifacts carry vault entry names and redacted metadata
+only.
 
 ## Don't release successful profiles
 
@@ -1167,7 +1164,7 @@ Phase 2 inherits logged-in state. Winning authenticated profiles stay running an
 - A response showing PII for users other than A/B
 - "Generate API key" exposing a full key in the response body
 
-Log to `SENSITIVE-FINDINGS.md` using the entry format in `$YOUR_HELPERS_ROOT/report-format.md` § 2, and note it in the contract. Do NOT pursue. Phase 2 owns all of it.
+Log a non-secret reference in the sensitive-findings index (source location, credential type, redacted identifier, and operator vault entry name if the operator retained the value there), and note it in the contract. Never copy the secret value into the index or any artifact. Do NOT pursue. Phase 2 owns all of it.
 
 ---
 
@@ -1182,7 +1179,7 @@ Log to `SENSITIVE-FINDINGS.md` using the entry format in `$YOUR_HELPERS_ROOT/rep
 - Do NOT use a Bugcrowd or HackerOne alias before the configured catch-all domains and applicable social identities are exhausted. The final alias must match the current platform, be a fresh plus alias, and be used for only one required account attempt.
 - Do NOT register on hosts outside canonical `raw/scope-hosts.txt`, or through phone Chrome. Evidence-backed first-party functional siblings belong in that file before use.
 - Do NOT KYC test accounts with real documents.
-- Do NOT log credentials anywhere except the three saved locations.
+- Do NOT write credentials or secrets to any file, archive, log, screenshot, runbook, or report. Operator vault entry names only; values stay in the vault or live browser profile.
 - Do NOT submit forms, click destructive buttons, or log out during the walk.
 - Do NOT connect to VNC. Ever.
 - Do NOT silently finalise a thin contract.

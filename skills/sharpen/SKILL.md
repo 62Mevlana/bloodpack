@@ -349,7 +349,7 @@ Read completely before testing:
   attributed trust-boundary amendments
 - Matching rows, when present, in `$YOUR_TARGET_ROOT/raw/operation-candidates.jsonl`
   and `raw/api-contract-candidates.jsonl` for the claimed route and operation shape
-- `$YOUR_TARGET_ROOT/sensitive/` only when report requires test accounts or warmed profile details
+- The non-secret account inventory (labels and operator vault entry names only) only when report requires test accounts or warmed profile details
 
 Do not infer proof from filenames or claims. Open cited artifacts and confirm what each proves.
 
@@ -925,20 +925,23 @@ Do not reject or block a valid finding solely because earlier phases correctly u
 - Prepare every researcher-owned account required for repeatable verification only
   after Stages 0 through 5 establish a PASS candidate. Reuse valid account when
   role and state match. Create new self-service account when required and allowed.
-- Verify every account can be logged into from a fresh browser with recorded
-  username and password, or document exact OAuth/MFA path when password login is
-  impossible.
+- Verify every account can be logged into from a fresh browser by retrieving
+  its username and password ephemerally from the named operator vault entry, or
+  document the exact OAuth/MFA path and vault entry name when password login is
+  impossible. Never record the values.
 - Confirm the report tells triage how to obtain each account itself, not just which
   account the researcher used. A signup URL, tier, and any geo or verification
   requirement. If an account cannot be self-registered, the report must say so
   plainly and say what the program must provide.
-- Store full researcher test credentials in `archive/REPRO-RUNBOOK.md`. This file
-  is internal and never submitted. Passwords are allowed there.
-- Never put a password in `report.md`, screenshots, public PoC attachments, or
-  terminal history shown to triage.
-- Researcher test emails, usernames, OTPs, target-issued tokens, IDs, cookies,
-  and API keys may appear publicly when useful and disposable. Researcher
-  infrastructure secrets never may.
+- Never store researcher test credentials in `archive/REPRO-RUNBOOK.md` or any
+  other file, archive, log, screenshot, or report, even though the runbook is
+  internal and never submitted. The runbook names only the operator vault entry
+  (for example `vault: bloodpack/<target>/account-a`) and the steps for triage
+  to recreate its own disposable account.
+- Never put a password, OTP, token, cookie, API key, TOTP seed, or recovery
+  code in `report.md`, screenshots, public PoC attachments, terminal history,
+  or private artifacts. Use vault-reference placeholders and redact credential
+  headers before saving evidence.
 - If registration, login, role setup, mailbox access, MFA, payment, KYC, invite,
   or device state cannot be made repeatable with either the preferred platform
   alias or an equivalent catch-all fallback, use `NEEDS-EVIDENCE`.
@@ -1058,11 +1061,11 @@ Verification environment: SERVER
 
 - Login URL: <exact>
 - How triage obtains an equivalent: <signup URL, tier, requirements>
-- Username/email: <exact researcher test value>
+- Account label: <ATTACKER | VICTIM | ACCOUNT A | ACCOUNT B>
 - Email policy compliance: <PASS | PASS (CATCHALL FALLBACK), with platform-alias attempt result when fallback was used>
-- Password: <exact researcher test password | NOT REQUIRED (OAuth/passwordless)>
+- Vault entry: <vault: bloodpack/<target>/<account-label> | NOT REQUIRED (OAuth/passwordless); entry name only, never the username or password value>
 - Role and tier: <exact>
-- MFA/OTP source: <exact>
+- MFA/OTP source: <method plus operator vault entry name only; never a TOTP seed, recovery code, or live OTP>
 - Starting state: <exact>
 
 Use `Account requirement: NONE` when report is fully unauthenticated.
@@ -1107,8 +1110,10 @@ Use `Account requirement: NONE` when report is fully unauthenticated.
 1. <exact reset>
 ```
 
-Every runbook step must match final `report.md`. Report tells triage how to use
-its own accounts. Runbook substitutes exact researcher credentials and values.
+Every runbook step must match final `report.md`. Report tells triage how to recreate and use its own disposable accounts.
+Runbook substitutes vault entry references and exact non-secret values only;
+credential values are retrieved ephemerally from the operator vault at runtime
+and never written down.
 
 ### 6F. Clean layout and ready-queue handoff
 

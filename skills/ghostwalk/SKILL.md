@@ -80,7 +80,7 @@ BROWSER_MITM=$((YOUR_MITM_BASE_PORT + BROWSER_PROFILE))
 echo "browser-walk browser: p$BROWSER_PROFILE CDP=$BROWSER_CDP mitm=$BROWSER_MITM owner=$BROWSER_OWNER"
 ```
 
-Use `$BROWSER_CDP` as this cycle's single Chrome. Log in with account credentials from `sensitive/`. Before stopping normally, run:
+Use `$BROWSER_CDP` as this cycle's single Chrome. Log in by retrieving credentials ephemerally from the named operator vault entry; never copy or log the values. Before stopping normally, run:
 
 ```bash
 python3 "$YOUR_HELPERS_ROOT/browser-lease.py" release \
@@ -106,7 +106,7 @@ Use `$YOUR_TARGET_ROOT/raw/scope-hosts.txt` as operational host list. Evidence-b
 
 Web/API assets only. Android apps, even if in scope, are a separate pipeline: do NOT test here.
 
-Drive Chrome via CDP. Log in with `sensitive/` accounts and walk every menu / form / multi-step flow end to end; log to `raw/` (mitm, HAR, screenshots). Focus: browser-driven bugs; UI-reachable IDOR / access-control, OAuth / SAML / SSO flow, DOM XSS, postMessage, CSRF. Uploads first; every upload surface (profile pic, avatar, doc, attachment, image, import): oversize, bad MIME / extension, `x.php.png` trick, path-traversal filename, SVG / HTML content render, EXIF injection. Server-side, infrastructure, injection, SSRF, and business-logic fan-out belongs to P05.
+Drive Chrome via CDP. Log in with the disposable accounts referenced by vault entry name in the non-secret inventory and walk every menu / form / multi-step flow end to end; log to `raw/` (mitm, HAR, screenshots). Focus: browser-driven bugs; UI-reachable IDOR / access-control, OAuth / SAML / SSO flow, DOM XSS, postMessage, CSRF. Uploads first; every upload surface (profile pic, avatar, doc, attachment, image, import): oversize, bad MIME / extension, `x.php.png` trick, path-traversal filename, SVG / HTML content render, EXIF injection. Server-side, infrastructure, injection, SSRF, and business-logic fan-out belongs to P05.
 
 Run single-threaded: this phase is authenticated browser walking on a shared session. Do not fan out subagents; parallel investigation belongs to P05. See `$YOUR_REFERENCE_ROOT/ref-parallel-subagents.md`.
 Skip CORS: low-yield, never pays; only note a credentialed CORS read of real secrets if found incidentally.
@@ -115,7 +115,7 @@ Skip low-impact oracles (username / email enumeration, account-existence, timing
 Refs in `$YOUR_REFERENCE_ROOT/`: `ref-<class>-techniques.md` = how to test each bug class; `ref-browser-state-techniques.md` = browser context, cross-origin, worker, cache, and URL-normalization checks; `hunt-examples-INDEX.md` = historical reports by surface, including rejected claims. Check Status and triage activity before reusing a shape. Skim the relevant class refs + the INDEX when stuck.
 
 Memory & paths
-Target dir (all paths relative): $YOUR_TARGET_ROOT/ - `sensitive/` creds+tokens+sessions · `raw/` artifacts (dumps/payloads/scan output) · `raw/endpoints.json` endpoint catalog + auth state + per-class verdicts. Query/append the catalog via `$YOUR_HELPERS_ROOT/bin/endpoints` (`stats`, `list --untested`, `pending --test idor`, `get '<shape>'`, `append --json '...'`); read before picking targets. Tools/accounts/resources: $YOUR_RESOURCE_GUIDE.
+Target dir (all paths relative): $YOUR_TARGET_ROOT/ - non-secret account inventory with vault entry names only (credential values stay in the operator vault, sessions in live profiles) · `raw/` artifacts (dumps/payloads/scan output) · `raw/endpoints.json` endpoint catalog + auth state + per-class verdicts. Query/append the catalog via `$YOUR_HELPERS_ROOT/bin/endpoints` (`stats`, `list --untested`, `pending --test idor`, `get '<shape>'`, `append --json '...'`); read before picking targets. Tools/accounts/resources: $YOUR_RESOURCE_GUIDE.
 `hunt/` is your only memory across compaction: an angle not in a file gets retested, so recording DEAD ends matters MORE than wins. Write the phase file the moment you pick an angle, BEFORE testing; never start a 2nd angle while the 1st has no file. `ls hunt/` first and continue at the next free NN: `phase-NN-<slug>.md`, slug = angle YOU tested. The earlier phases leave `phase-00-recon.md`, `phase-01-access.md`, `account-creation-process.md`, their own numbered angle files, plus `RECON-NOTES.md` and `CLOSEOUT.md`. Never write into those two. One angle per file: Angle / Hypothesis / Tried (ref `raw/`) / Result / Status (`DEAD`/`PARTIAL`/`CONFIRMED-CRITICAL`, last line). Extend `PARTIAL`/`CONFIRMED` in place rather than reopening.
 
 Report rules
