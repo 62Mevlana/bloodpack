@@ -18,12 +18,13 @@ The names are savage. The gates are more savage.
 
 ---
 
-## ⚔️ The Arsenal — 10 Slash Commands
+## ⚔️ The Arsenal — 11 Slash Commands
 
 Copy `commands/` into your harness command directory (e.g. `.claude/commands/`, `.agents/commands/`) and `skills/` into its skill directory.
 
 | Command | What it does | Skill |
 |---|---|---|
+| `/preyvalue` | Weighs the prey first. Expected-value program selection: scored candidates, GO / TIMEBOX with a written kill criterion / NO-GO. |
 | `/bloodhound` | Sniffs the perimeter. Maps in-scope assets, attack surface, and the coverage matrix before a single claw comes out. | `bloodhound` |
 | `/gatekeeper` | Reads the law of the land. Verifies scope, rules, severity, fees, and bans from the official program page — nothing moves until it nods. | `gatekeeper` |
 | `/sharpen` | Hones the hypotheses. Known issues, audits, and upstream fixes get filtered out; only worthy prey survives triage. | `sharpen` |
@@ -40,6 +41,7 @@ Copy `commands/` into your harness command directory (e.g. `.claude/commands/`, 
 | Skill | Path |
 |---|---|
 | `bloodpack-core` | `skills/bloodpack-core/SKILL.md` |
+| `preyvalue` | `skills/preyvalue/SKILL.md` |
 | `bloodhound` | `skills/bloodhound/SKILL.md` |
 | `gatekeeper` | `skills/gatekeeper/SKILL.md` |
 | `sharpen` | `skills/sharpen/SKILL.md` |
@@ -52,6 +54,8 @@ Copy `commands/` into your harness command directory (e.g. `.claude/commands/`, 
 | `closecoffin` | `skills/closecoffin/SKILL.md` |
 
 The phase skills are adapted from [mdpsec/bug-bounty-hunting-prompts](https://github.com/mdpsec/bug-bounty-hunting-prompts) (MIT, legacy/frozen), each carrying an operator-gate header that always overrides the skill body.
+
+Adopted patterns are paraphrased in our own words, never copied, with sources credited in each skill: EV program selection (tinmarino/vimfiles, MIT), variant analysis, differential review, entry-point tracing and non-EVM checklists (trailofbits/skills, CC-BY-SA-4.0), coverage ledger (cloudflare/security-audit-skill, MIT), six-gate falsification (riomulyadi/bug-slop and donirmdhn42/exploit-researcher, MIT), authorization oracle and signing anatomy (fennih/hunterkit, MIT), severity calibration (bugcrowd/vulnerability-rating-taxonomy, Apache-2.0), WSTG/ASVS/CheatSheet taxonomy (OWASP, CC-BY-SA 4.0), SCSVS IDs (ComposableSecurity, CC BY-SA 4.0), DeFi per-protocol checklist (mariano-aguero/solidity-security-audit-skill, MIT), deployed-source verification (caballian/evm-security-hunter, MIT), SaaS/BaaS checklist (ApikurRahamanMolla/software-security-guard, MIT), do-not-submit filter (elementalsouls/Claude-BugHunter, shaniidev/bug-reaper, MIT). The pattern set was reviewed via aldi-pranata/bug-bounty-hunt-skill (no license; paraphrased only, no text copied).
 
 ---
 

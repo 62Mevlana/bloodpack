@@ -1449,3 +1449,37 @@ P09 LIVE GATE: <final finding folder> | <VERDICT> | <FINAL-CLASSIFICATION> | <FI
 Print verdict immediately after successful completion-hook call, then stop.
 Backend closes worker after short grace period. Report in ready queue is complete
 and needs no later screenshot or video work.
+
+---
+
+## Adopted: do-not-submit filter
+
+Before drafting anything, run the filter. Self-XSS, logout CSRF, missing
+security headers alone, clickjacking on non-sensitive pages, open redirect
+alone, and theoretical-only attacks default to skip — they are findings
+only when chained impact is proven end to end. Calibrate the realistic
+payout against disclosed reports of the same class and program before
+investing proof-of-concept hours. Weak findings submitted for volume burn
+triage goodwill and duplicate budget. Pattern paraphrased from
+elementalsouls/Claude-BugHunter and shaniidev/bug-reaper (MIT), filtered
+through the operator gate.
+
+## Adopted: SaaS/BaaS checklist — Supabase and Firebase
+
+Own-account or local only:
+
+- Row-level security enabled, with an ownership policy per row and ID; no
+  permissive `using(true)` policies.
+- No authorization decisions from user-editable metadata.
+- SECURITY DEFINER functions and views must not bypass row-level security.
+- Storage buckets private by default.
+- Service-role, admin, and secret keys never in frontend code, public env,
+  or logs; anon/publishable keys are a different species from secret keys.
+- Server-side authorization on every route, ownership checked on every ID.
+- Price and payment verified server-side, webhook signatures checked.
+- Admin checks never client-only.
+
+A finding needs file or route, evidence, impact, fix, and a regression
+test. Secret values are never printed. Pattern paraphrased from
+ApikurRahamanMolla/software-security-guard (MIT); its quick-scan script was
+not installed or run.

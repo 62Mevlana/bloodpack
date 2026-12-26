@@ -159,3 +159,15 @@ Dispatcher appends completion hook. Run it only after valid result file exists. 
 ```text
 P10 SELF-DUPLICATE CHECK: <finding> | <verdict> | candidates=<count> | result=<path>
 ```
+
+---
+
+## Adopted: anti-duplicate procedure, recorded
+
+Run it twice: before deep audit, and again immediately before submit.
+Check advisories and GHSA, known-issues lists, recent PRs, commits and
+changelog, public issues, and disclosed reports of the same class in the
+same program — the last also calibrates realistic payout. Record sources,
+queries, dates, and verdict in the report; an unrecorded check did not
+happen. Disclosed-report collections without a license are read and linked
+only, never copied as a dataset.

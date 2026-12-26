@@ -443,3 +443,52 @@ claims into proposed public text.
 Validate JSON with `jq . "$YOUR_PRE_GATE_RESULT_PATH"`. Confirm report hash,
 account restoration, profile release, process shutdown, and remote cleanup.
 Then run the dispatcher completion hook appended below. Do not close the worker session.
+
+---
+
+## Adopted: six-gate falsification (REJECT / HOLD / PASS)
+
+Final gate before odds or any submit decision. The verdict is exactly one of
+REJECT, HOLD, or PASS — no fourth state to hide in:
+
+1. **Scope and intended behavior.** The asset and version are in scope, no
+   program exclusion covers it, the behavior is not documented or intended,
+   and it is not a known issue.
+2. **Verbatim evidence.** Judge the response body and resulting state, not
+   the status code alone. A soft-200, an ignored parameter, or an upstream
+   guard/sanitizer kills the candidate.
+3. **Control versus test.** Compare own A/B accounts or a before/after diff
+   where policy allows. A single-account ID swap is HOLD, never PASS.
+4. **Boundary and impact.** Name what the attacker gains and what the victim
+   loses, with prerequisites. Public data, self-only, or theoretical impact
+   is REJECT unless a chain to real impact is proven.
+5. **False-positive traps and program rules.** Wildcard CORS without
+   credentials, missing headers alone, introspection endpoints — plus the
+   program's own anti-AI, fee, KYC, and credit gates.
+6. **Repro and redaction.** Minimal local or own-account proof rerun clean,
+   secrets and tokens redacted, duplicate recheck (advisories, PRs, issues,
+   changelog) immediately before submit.
+
+Keep a hypothesis log per lane: hypothesis, surface, test, evidence, verdict,
+duplicate sources checked, next proof needed. Scanner output is a lead, never
+a finding. Patterns paraphrased from riomulyadi/bug-slop (MIT) and
+donirmdhn42/exploit-researcher (MIT); no scripts installed or run.
+
+## Adopted: odds and realistic payout, stated before submit
+
+Before the operator decides, state acceptance odds in percent and a realistic
+payout range, calibrated against disclosed reports of the same class in the
+same program where available — not against the headline maximum. Keep
+valid-percent (chance triage accepts it as real) separate from paid-percent
+(chance cash actually lands). Confidence in the bug and chance of winning the
+bounty are different numbers; never blend them.
+
+## Adopted: severity calibration before nominal class
+
+Rate by proven impact in context, not by bug-class name: the same IDOR ranges
+from Low to Critical depending on the data or action reached. Map class to
+variant to CWE/CVSS-style reasoning, then apply the program's own table and
+exclusions — external taxonomy never sets the payout. Downgrade for elevated
+privileges, uncommon user interaction, and external dependency failure, and
+say so explicitly. Pattern paraphrased from bugcrowd/vulnerability-rating-taxonomy
+(Apache-2.0) and fennih/hunterkit (MIT).

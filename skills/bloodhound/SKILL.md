@@ -264,3 +264,48 @@ test -f "$YOUR_TARGET_ROOT/raw/endpoints.json"
 $YOUR_HUNT_BIN/hunt-phase-event finish \
   '{{platform}}' '{{handle}}' '{{target_norm}}' phase-00-recon true
 ```
+
+---
+
+## Adopted: coverage ledger before hunting
+
+Map the target into units — contract/module/route × trust boundary × bug
+class — and keep a ledger in the program workspace: unit, reviewer or agent,
+status (unchecked / checked-clean / candidate), notes. Update it as work
+proceeds so no surface is skipped and parallel agents never redo each
+other's units. Funds at risk first: bridge and staking contracts hold the
+most value, so they carry the Critical tier. Review tracks worth naming
+explicitly: bridge/message validation, staking/accounting, token migration,
+upgrade proxies, access control, signatures. Pattern paraphrased from
+cloudflare/security-audit-skill (MIT).
+
+## Adopted: entry points to sinks
+
+Start from every entry point that changes state or accepts untrusted input —
+external/public functions, HTTP routes, message handlers, deserializers,
+signing and verification endpoints — and trace each one to its sinks: state
+writes, transfers, external calls, HTML rendering, CPU-heavy verification.
+Bugs live on those paths, not in dead code. Pattern paraphrased from
+trailofbits/skills entry-point analysis (CC-BY-SA-4.0).
+
+## Adopted: authorization oracle and endpoint coverage
+
+For own-account web/API work, record each endpoint as
+`endpoint | method | authn | authz enforced? | evidence`. Prove IDOR/BOLA
+with an oracle: an endpoint that correctly enforces ownership establishes
+that the object ID is valid-but-foreign; the suspect endpoint returning or
+acting on it is then the boundary break. Control account A versus test
+account B, own accounts only. Access to a public object is not a finding.
+Pattern paraphrased from fennih/hunterkit (MIT).
+
+## Adopted: WSTG coverage ledger for live tests
+
+Every own-account live-test report carries a ledger over the 12 WSTG
+categories (INFO, CONF, IDNT, ATHN, AUTHZ, SESS, INPV, ERRH, CRYP, BUSL,
+CLNT, APIT), each marked checked-clean, candidate, or not-applicable, with
+evidence. Cite WSTG IDs with their version. "Blocked" must always state
+which surfaces were actually covered. Surface reminders while testing own
+accounts: verb tampering, content-type confusion, mass assignment, old API
+versions without the fix. Categories paraphrased from OWASP/wstg
+(CC BY-SA 4.0); active-recon steps such as subdomain bruteforce, port scans,
+and scanner sweeps are rejected by the operator gate.

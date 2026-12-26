@@ -802,3 +802,32 @@ echo "browser profile release verified"
 $YOUR_HUNT_BIN/hunt-phase-event finish \
   '{{platform}}' '{{handle}}' '{{target_norm}}' phase-03-closeout true
 ```
+
+---
+
+## Adopted: coverage-limits section, always explicit
+
+Every closeout report states what was NOT checked, alongside gate result,
+verified scope, repos reviewed with commit hashes, coverage-ledger summary,
+each finding with severity estimate, confidence percent kept separate from
+severity, prerequisites, proof status, and suggested fix. Disproved leads
+are listed with reasons. A report without a coverage-limits section is
+claiming more than it proved.
+
+## Adopted: taxonomy IDs on findings
+
+Tag findings with stable taxonomy IDs where they exist — SCSVS requirement
+IDs for contracts, versioned WSTG scenario IDs for web, SOL-0XX-style IDs
+for Solana — so triagers can see the methodology and duplicates are easier
+to spot. Cite the requirement the code violates as the expected behavior,
+and the matching OWASP CheatSheet control as the suggested fix. Draft
+structure: impact-led title, one bug per report, clean-session repro,
+verbatim evidence. Patterns paraphrased from ComposableSecurity/SCSVS
+(CC BY-SA 4.0), OWASP/wstg and OWASP/CheatSheetSeries (CC-BY-SA 4.0).
+
+## Adopted: odds in the closeout
+
+Closeout carries the same numbers verdict produced: acceptance odds in
+percent, realistic payout range calibrated to disclosed reports of the same
+class and program, valid-percent separate from paid-percent. The operator
+decides submit with those numbers on the page, not from memory.

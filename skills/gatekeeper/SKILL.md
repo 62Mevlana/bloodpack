@@ -1199,3 +1199,22 @@ $EP stats
 $YOUR_HUNT_BIN/hunt-phase-event finish \
   '{{platform}}' '{{handle}}' '{{target_norm}}' phase-01-access true
 ```
+
+---
+
+## Adopted: deployed source must match the reviewed commit
+
+HEAD is not deployed. For deployed contracts, verify the deployed source or
+bytecode actually matches the repo commit under review before hunting deep,
+and record any mismatch in the report. A flawless audit of code that is not
+the code holding the funds is a wasted hunt, and a bug in undeployed code is
+not a finding. Pattern paraphrased from caballian/evm-security-hunter (MIT).
+
+## Adopted: eligibility and cost gate, verified live
+
+Before a program is called free or hunted deep, verify on the official page
+or form: submission fee or deposit, any need for the hunter's own funds or
+volume, and identity-check stage (join versus submit versus payout). State
+each up front with its stage. The operator completes identity checks
+personally; identity data never enters chat or files. Read the program page
+itself — a listing page's summary never decides scope, rewards, or rules.

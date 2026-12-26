@@ -1353,3 +1353,32 @@ find hunt -maxdepth 1 -type f -name 'phase-02-*.md' ! -name 'phase-02-coverage.m
 $YOUR_HUNT_BIN/hunt-phase-event finish \
   '{{platform}}' '{{handle}}' '{{target_norm}}' phase-02-sweep true
 ```
+
+---
+
+## Adopted: variant analysis — sweep the whole litter
+
+Before any candidate is called done, hunt for other instances of the same
+root cause:
+
+1. State why the code is wrong, not what it does. If you cannot, the bug
+   model is not understood yet.
+2. Search with an exact pattern that matches only the known instance. If it
+   misses the known instance, the pattern — or the model — is wrong.
+3. Generalize one element at a time and read every match. Stop when more
+   than half the matches are noise.
+4. Triage each new candidate by severity. Record failed patterns too; they
+   are evidence about where the bug class does not live.
+
+A second instance is either a separate report or an impact strengthener, and
+the sweep doubles as an internal-duplicate check.
+
+## Adopted: differential review lane
+
+Review fresh commits and PRs touching auth, signing, or accounting with blame
+context: what changed, who else calls it (blast radius from caller count),
+what test coverage the changed code has, and whether an old bug was revived
+by the change. New code is the least-reviewed surface on any mature target.
+
+Patterns paraphrased from trailofbits/skills variant-analysis and
+differential-review (CC-BY-SA-4.0); no templates, hooks, or installers adopted.
