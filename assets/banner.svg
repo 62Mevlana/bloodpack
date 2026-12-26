@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">BLOODPACK</title>
+  <desc id="desc">Animated predator cyberpunk banner. Hunt like a predator.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04060c"/>
+      <stop offset="0.55" stop-color="#0a0714"/>
+      <stop offset="1" stop-color="#160409"/>
+    </linearGradient>
+    <linearGradient id="blood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#ffd7d7"/>
+      <stop offset="0.72" stop-color="#ff2a3c"/>
+      <stop offset="1" stop-color="#8f0013"/>
+    </linearGradient>
+    <linearGradient id="claw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4655" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#ff1e35"/>
+      <stop offset="1" stop-color="#5c000d" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset="0.35" stop-color="#ffb300"/>
+      <stop offset="0.75" stop-color="#ff2a3c"/>
+      <stop offset="1" stop-color="#ff2a3c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloRed" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff1e35" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ff1e35" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#00e5ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="frame"><rect x="2" y="2" width="1196" height="356" rx="18"/></clipPath>
+  </defs>
+
+  <style>
+    .title { font-family: "Arial Black", Arial, Helvetica, sans-serif; font-size: 112px; font-weight: 900; letter-spacing: 7px; }
+    .tagline { font-family: "Courier New", Courier, monospace; font-size: 30px; font-weight: 700; letter-spacing: 9px; }
+    .sub { font-family: "Courier New", Courier, monospace; font-size: 17px; letter-spacing: 6px; }
+    .hud { font-family: "Courier New", Courier, monospace; font-size: 14px; letter-spacing: 3px; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s ease-in-out infinite; }
+    .eyeGlowPulse { animation: pulse 2.3s ease-in-out infinite; }
+    .scan { animation: scan 3.8s linear infinite; }
+    .glitchR { animation: glitchR 3.4s steps(1, end) infinite; }
+    .glitchC { animation: glitchC 3.4s steps(1, end) infinite; }
+    .claws { animation: clawPulse 3.4s ease-in-out infinite; }
+    .flicker { animation: flicker 5s linear infinite; }
+    @keyframes blink {
+      0%, 88%, 100% { transform: scaleY(1); }
+      91%, 94% { transform: scaleY(0.08); }
+      97% { transform: scaleY(1); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes scan {
+      0% { transform: translateY(-70px); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(430px); opacity: 0; }
+    }
+    @keyframes glitchR {
+      0%, 91%, 100% { transform: translate(0, 0); opacity: 0; }
+      92% { transform: translate(-5px, 2px); opacity: 0.75; }
+      94% { transform: translate(4px, -1px); opacity: 0.55; }
+      96% { transform: translate(0, 0); opacity: 0; }
+    }
+    @keyframes glitchC {
+      0%, 91%, 100% { transform: translate(0, 0); opacity: 0; }
+      92% { transform: translate(5px, -2px); opacity: 0.7; }
+      95% { transform: translate(-4px, 1px); opacity: 0.5; }
+      97% { transform: translate(0, 0); opacity: 0; }
+    }
+    @keyframes clawPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes flicker {
+      0%, 96%, 100% { opacity: 1; }
+      97% { opacity: 0.55; }
+      98% { opacity: 1; }
+      99% { opacity: 0.75; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .eye, .eyeGlowPulse, .scan, .glitchR, .glitchC, .claws, .flicker { animation: none; }
+      .glitchR, .glitchC { opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <ellipse cx="600" cy="165" rx="520" ry="190" fill="url(#haloRed)"/>
+    <ellipse cx="105" cy="330" rx="330" ry="150" fill="url(#haloCyan)"/>
+    <ellipse cx="1120" cy="20" rx="300" ry="140" fill="url(#haloCyan)"/>
+
+    <!-- claw marks, left -->
+    <g class="claws" fill="url(#claw)">
+      <path d="M86 42 L118 42 L66 318 L48 318 Z"/>
+      <path d="M142 34 L176 34 L116 326 L96 326 Z"/>
+      <path d="M200 44 L230 44 L168 310 L150 310 Z"/>
+    </g>
+    <!-- claw marks, right -->
+    <g class="claws" fill="url(#claw)" opacity="0.85">
+      <path d="M1002 44 L1032 44 L970 310 L952 310 Z"/>
+      <path d="M1058 34 L1092 34 L1032 326 L1012 326 Z"/>
+      <path d="M1116 42 L1148 42 L1096 318 L1078 318 Z"/>
+    </g>
+
+    <!-- predator eyes -->
+    <g filter="url(#soft)">
+      <ellipse class="eyeGlowPulse" cx="528" cy="72" rx="58" ry="26" fill="url(#eyeGlow)"/>
+      <ellipse class="eyeGlowPulse" cx="672" cy="72" rx="58" ry="26" fill="url(#eyeGlow)"/>
+      <g class="eye">
+        <path d="M482 72 Q528 40 574 72 Q528 96 482 72 Z" fill="#1a0206" stroke="#ff2a3c" stroke-width="3"/>
+        <ellipse cx="528" cy="72" rx="13" ry="17" fill="#ffb300"/>
+        <ellipse cx="528" cy="72" rx="4" ry="14" fill="#0a0002"/>
+        <circle cx="523" cy="64" r="3" fill="#ffffff"/>
+      </g>
+      <g class="eye">
+        <path d="M626 72 Q672 40 718 72 Q672 96 626 72 Z" fill="#1a0206" stroke="#ff2a3c" stroke-width="3"/>
+        <ellipse cx="672" cy="72" rx="13" ry="17" fill="#ffb300"/>
+        <ellipse cx="672" cy="72" rx="4" ry="14" fill="#0a0002"/>
+        <circle cx="667" cy="64" r="3" fill="#ffffff"/>
+      </g>
+      <!-- brow ridges -->
+      <path d="M474 52 L580 66" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <path d="M726 52 L620 66" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- glitch ghosts (main title below always stays visible) -->
+    <text class="title glitchR" x="600" y="205" text-anchor="middle" fill="#ff1e35">BLOODPACK</text>
+    <text class="title glitchC" x="600" y="205" text-anchor="middle" fill="#00e5ff">BLOODPACK</text>
+
+    <!-- main title: static, never disappears -->
+    <text class="title flicker" x="600" y="205" text-anchor="middle" fill="url(#blood)" stroke="#2b0007" stroke-width="2">BLOODPACK</text>
+
+    <line x1="330" y1="232" x2="870" y2="232" stroke="#ff1e35" stroke-width="3"/>
+    <line x1="330" y1="232" x2="470" y2="232" stroke="#00e5ff" stroke-width="3"/>
+    <circle cx="600" cy="232" r="5" fill="#00e5ff">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <text class="tagline" x="600" y="282" text-anchor="middle" fill="#f4f7ff">HUNT LIKE A PREDATOR.</text>
+    <text class="sub" x="600" y="318" text-anchor="middle" fill="#8be9ff">AGENT SKILL PACK FOR BUG BOUNTY</text>
+
+    <!-- HUD corners -->
+    <g fill="none" stroke="#00e5ff" stroke-width="3" opacity="0.9">
+      <path d="M22 58 V22 H58"/>
+      <path d="M1142 22 H1178 V58"/>
+      <path d="M1178 302 V338 H1142"/>
+      <path d="M58 338 H22 V302"/>
+    </g>
+    <text class="hud" x="34" y="344" fill="#ff5b6a">&#9656; SCOPE LOCKED</text>
+    <text class="hud" x="1166" y="344" text-anchor="end" fill="#8be9ff">LOCAL BY DEFAULT &#9666;</text>
+
+    <!-- moving scan line -->
+    <g class="scan">
+      <rect x="0" y="0" width="1200" height="46" fill="#00e5ff" opacity="0.06"/>
+      <rect x="0" y="44" width="1200" height="2" fill="#00e5ff" opacity="0.55"/>
+    </g>
+  </g>
+
+  <rect x="2" y="2" width="1196" height="356" rx="18" fill="none" stroke="#ff1e35" stroke-opacity="0.55" stroke-width="2"/>
+</svg>
