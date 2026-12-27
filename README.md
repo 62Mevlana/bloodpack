@@ -20,7 +20,7 @@ profiles, and accounts — none of which are included. Before the first hunt:
 2. `cp bloodpack.config.example bloodpack.config`, edit it, source it.
 3. Read [ADAPTATION.md](ADAPTATION.md): every placeholder mapped, setup
    order, controller/helper substitutes, and the honest limits.
-4. Run `scripts/guardrail-check.sh /path/to/working-copy` — it must exit 0.
+4. With your config sourced (or `--config /path/to/bloodpack.config`), run `scripts/guardrail-check.sh /path/to/working-copy` — it must exit 0.
 
 Honest limit, up front: **scope enforcement in this pack is procedural**
 (gate text in prompts), not technical. No sandbox, egress allowlist, or

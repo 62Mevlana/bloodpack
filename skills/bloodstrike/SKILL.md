@@ -257,7 +257,7 @@ set +u
 : "${YOUR_WORKSPACE_ROOT:?runner did not provide isolated workspace}"
 : "${YOUR_TARGET_ROOT:?runner did not provide target root}"
 : "${YOUR_HELPERS_ROOT:?runner did not provide frozen helpers}"
-[ "$YOUR_TARGET_ROOT" = "$YOUR_WORKSPACE_ROOT" ] || { echo "ERROR: isolated target root mismatch"; exit 1; }
+python3 -c 'import os,sys; w=os.path.abspath(sys.argv[1]); t=os.path.abspath(sys.argv[2]); sys.exit(0 if t==w or t.startswith(w+os.sep) else 1)' "$YOUR_WORKSPACE_ROOT" "$YOUR_TARGET_ROOT" || { echo "ERROR: target root must be the workspace root or a per-target directory inside it"; exit 1; }
 BASE="$YOUR_WORKSPACE_ROOT"
 TARGET="{{target_norm}}"
 APEX="$TARGET"; APEX="${APEX#wild.}"

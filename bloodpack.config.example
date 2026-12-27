@@ -19,6 +19,10 @@
 
 # ---------------------------------------------------------------------------
 # Core paths (required). Relative paths resolve from where the harness runs.
+# YOUR_WORKSPACE_ROOT is the parent workspace; YOUR_TARGET_ROOT is the
+# per-target root inside it (equal only for a single-target isolated
+# workspace). Phase skills fail closed if the target root is outside the
+# workspace root.
 # ---------------------------------------------------------------------------
 YOUR_WORKSPACE_ROOT="./bloodpack-work"
 YOUR_TARGET_ROOT="./bloodpack-work/target"

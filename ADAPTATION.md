@@ -24,7 +24,8 @@ inventing paths, helpers, and accounts mid-run.
   controller has to provide it. Until then, enforcement is the operator
   reading artifacts and the agent following the gate.
 - **`scripts/guardrail-check.sh` is a static lint, not a proof.** It checks
-  that placeholders were replaced in your working copy, that gate text is
+  that `$YOUR_*` references are provisioned via your sourced config or
+  config file and literal `<YOUR_*>` text was replaced, that gate text is
   still present, that no obvious secret value or credential-storage
   instruction crept in, and that this file exists. It cannot prove an
   agent will behave.
@@ -73,11 +74,15 @@ working copy, adapt the copy, and run the guardrail check against the copy.
    the minimal equivalent, or leave it empty so the phase reports
    `NOT RUN`/`BLOCKED`. Empty is a valid, safe answer.
 6. **Set up the vault route** for credentials (see "Credentials").
-7. **Run the guardrail check** against your working copy:
-   `scripts/guardrail-check.sh /path/to/working-copy`
-   It must exit 0 before the first hunt. On the pristine pack it will
-   (correctly) fail the placeholder check; use `--allow-placeholders`
-   only to lint the pack as shipped.
+7. **Run the guardrail check** against your working copy, with your
+   config sourced (`set -a; . ./bloodpack.config; set +a`) or passed
+   explicitly: `scripts/guardrail-check.sh /path/to/working-copy
+   --config /path/to/bloodpack.config`. `$YOUR_*` references provisioned
+   that way pass, including empty assignments (empty = feature disabled);
+   only unprovisioned variables and literal `<YOUR_*>` text fail. It must
+   exit 0 before the first hunt. On the pristine pack without a config it
+   will (correctly) fail the placeholder check; use
+   `--allow-placeholders` only to lint the pack as shipped.
 8. **Smoke-test dry:** run `/gatekeeper` against a program page and confirm
    the agent quotes scope from the official page, names what is out of
    bounds, and stops where the gate says stop — before any testing phase.
@@ -91,8 +96,8 @@ Every `YOUR_*` variable in the pack, grouped. All of them also appear in
 
 | Variable | Meaning |
 |---|---|
-| `YOUR_WORKSPACE_ROOT` | Isolated workspace root for the hunt. |
-| `YOUR_TARGET_ROOT` | Per-target root; raw evidence, hunt, and reports live under it. |
+| `YOUR_WORKSPACE_ROOT` | Isolated workspace root for the hunt; the parent directory. |
+| `YOUR_TARGET_ROOT` | Per-target root inside the workspace root (equal to it only for a single-target isolated workspace); raw evidence, hunt, and reports live under it. Phase skills fail closed if it resolves outside the workspace root. |
 | `YOUR_DIG_ROOT` | Tree where pursued findings are copied for deep work. |
 | `YOUR_READY_ROOT` | Tree for findings that passed every gate. |
 | `YOUR_TEMP_ROOT` | Scratch space for the run. |
@@ -207,11 +212,16 @@ procedural enforcement only:
 
 ```bash
 scripts/guardrail-check.sh [/path/to/working-copy] [--allow-placeholders]
+                           [--config /path/to/bloodpack.config]
 ```
 
-Checks, all offline: `ADAPTATION.md` present; no unfilled `$YOUR_*` /
-`<YOUR_*>` placeholders left in the working copy's `commands/` and
-`skills/`; gate and live-testing-condition text present in every command, skill, and
+Checks, all offline: `ADAPTATION.md` present; every `$YOUR_*` reference
+in the working copy's `commands/` and `skills/` provisioned via the
+sourced environment or the config file (`--config`, or
+`<working-copy>/bloodpack.config` when present; parsed as text, never
+sourced by the script; empty assignment = disabled, still provisioned)
+and no literal `<YOUR_*>` placeholders left; gate and
+live-testing-condition text present in every command, skill, and
 `bloodpack-core`; no finding quotas, no non-owned-object confirmation
 instructions, no obvious secret values, and no credential-storage
 instructions. Exit 0

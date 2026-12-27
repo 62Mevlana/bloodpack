@@ -54,7 +54,7 @@ set +u
 : "${YOUR_WORKSPACE_ROOT:?runner did not provide isolated workspace}"
 : "${YOUR_TARGET_ROOT:?runner did not provide target root}"
 : "${YOUR_HELPERS_ROOT:?runner did not provide frozen helpers}"
-[ "$YOUR_TARGET_ROOT" = "$YOUR_WORKSPACE_ROOT" ] || exit 1
+python3 -c 'import os,sys; w=os.path.abspath(sys.argv[1]); t=os.path.abspath(sys.argv[2]); sys.exit(0 if t==w or t.startswith(w+os.sep) else 1)' "$YOUR_WORKSPACE_ROOT" "$YOUR_TARGET_ROOT" || { echo "ERROR: target root must be the workspace root or a per-target directory inside it"; exit 1; }
 cd "$YOUR_WORKSPACE_ROOT"
 TARGET="{{target_norm}}"; APEX="${TARGET#wild.}"
 case "$TARGET" in wild.*) SURFACE=wildcard ;; *) SURFACE=specific ;; esac
@@ -75,6 +75,8 @@ Live testing condition: default to local/passive work. Production requests, auto
 
 P00 does not run Amass, Naabu, Gau, DNSx, Nuclei, GitHub scanning, default-credential checks, or broad wordlist fuzzing.
 
+Redirects are never followed automatically in this phase (no httpx `-follow-redirects`, no `curl -L`). Re-evaluate every redirect hop against official scope before following it: a hop to a host already in `raw/scope-hosts.txt` (or explicitly named/covered by official scope) may be followed manually, one hop at a time; a hop leaving scope stops the chain, is recorded in `raw/functional-sibling-candidates.txt` as an unverified candidate, and is never probed, merged into `raw/scope-hosts.txt`, or otherwise promoted to operational scope on redirect evidence alone. `raw/scope-hosts.txt` is derived only from originally probed in-scope hosts, never from redirect targets. The same rule applies to imported preflight inventories: verify imported `scope-hosts.txt` entries against official scope text, and demote any redirect-derived host to the candidate file.
+
 Exact targets never enumerate a wildcard. Wildcards consume the runner-prepared inventory, retain its 200-host cap, and use Subfinder only if it is empty. `subdomains-all.txt` retains context while `scope-hosts.txt` is the capped operational set. If its manifest is `partial`, preserve the full Jsmon inventory and retry only `classification_failed` entries; never replace the inventory with a narrower source.
 
 ```bash
@@ -85,15 +87,25 @@ if [ "$SURFACE" = wildcard ]; then
   else
     timeout 120 subfinder -d "$APEX" -silent > "$YOUR_TARGET_ROOT/raw/subdomains-all.txt" 2>/dev/null || true
     awk 'BEGIN{IGNORECASE=1} $0 ~ /(^|\.)(app|api|auth|account|accounts|id|login|portal|dashboard|console|admin|www)\./ {print "1 " $0; next} {print "2 " $0}' "$YOUR_TARGET_ROOT/raw/subdomains-all.txt" | sort -k1,1 -k2,2 -u | head -200 | awk '{print $2}' > "$YOUR_TARGET_ROOT/raw/probe-hosts.txt"
-    timeout 180 "$HTTPX" -l "$YOUR_TARGET_ROOT/raw/probe-hosts.txt" -silent -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' -status-code -title -tech-detect -content-length -follow-redirects -o "$YOUR_TARGET_ROOT/raw/live-hosts-context.txt" || true
+    timeout 180 "$HTTPX" -l "$YOUR_TARGET_ROOT/raw/probe-hosts.txt" -silent -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' -status-code -title -tech-detect -content-length -location -o "$YOUR_TARGET_ROOT/raw/live-hosts-context.txt" || true
   fi
 else
   printf '%s\n' "$TARGET" > "$YOUR_TARGET_ROOT/raw/subdomains-all.txt"; printf '%s\n' "$TARGET" > "$YOUR_TARGET_ROOT/raw/probe-hosts.txt"
-  timeout 180 "$HTTPX" -l "$YOUR_TARGET_ROOT/raw/probe-hosts.txt" -silent -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' -status-code -title -tech-detect -content-length -follow-redirects -o "$YOUR_TARGET_ROOT/raw/live-hosts-context.txt" || true
+  timeout 180 "$HTTPX" -l "$YOUR_TARGET_ROOT/raw/probe-hosts.txt" -silent -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' -status-code -title -tech-detect -content-length -location -o "$YOUR_TARGET_ROOT/raw/live-hosts-context.txt" || true
 fi
 if [ ! -s "$YOUR_TARGET_ROOT/raw/live-hosts.txt" ]; then
   awk '{u=$1; h=u; sub(/^https?:\/\//,"",h); sub(/\/.*/,"",h); sub(/:[0-9]+$/,"",h); p=(tolower(h) ~ /(^|\.)(app|api|auth|account|accounts|id|login|portal|dashboard|console|admin|www)(\.|$)/)?1:2; print p,u,h}' "$YOUR_TARGET_ROOT/raw/live-hosts-context.txt" | sort -k1,1 -k3,3 -u | head -10 | awk '{print $2}' > "$YOUR_TARGET_ROOT/raw/live-hosts.txt"
-  awk '{h=$1; sub(/^https?:\/\//,"",h); sub(/\/.*/,"",h); sub(/:[0-9]+$/,"",h); print tolower(h)}' "$YOUR_TARGET_ROOT/raw/live-hosts.txt" | sort -u > "$YOUR_TARGET_ROOT/raw/scope-hosts.txt"
+  # Scope hosts come only from originally probed hosts. Redirect targets
+  # (any extra URLs in live-hosts-context.txt, e.g. Location values) are
+  # candidates only: record them, never promote them into scope-hosts.txt.
+  awk 'NR==FNR{probe[tolower($1)]=1; next} {h=$1; sub(/^https?:\/\//,"",h); sub(/\/.*/,"",h); sub(/:[0-9]+$/,"",h); h=tolower(h); if (h in probe) print h}' "$YOUR_TARGET_ROOT/raw/probe-hosts.txt" "$YOUR_TARGET_ROOT/raw/live-hosts.txt" | sort -u > "$YOUR_TARGET_ROOT/raw/scope-hosts.txt"
+  grep -oE 'https?://[^] )]+' "$YOUR_TARGET_ROOT/raw/live-hosts-context.txt" 2>/dev/null | awk '{h=$0; sub(/^https?:\/\//,"",h); sub(/\/.*/,"",h); sub(/:[0-9]+$/,"",h); print tolower(h)}' | sort -u | while read -r rhost; do
+    [ -z "$rhost" ] && continue
+    grep -qx "$rhost" "$YOUR_TARGET_ROOT/raw/probe-hosts.txt" && continue
+    grep -qx "$rhost" "$YOUR_TARGET_ROOT/raw/scope-hosts.txt" && continue
+    printf '%s\tredirect-target\tseen in live-hosts-context.txt\tofficial-scope unverified\n' "$rhost" >> "$YOUR_TARGET_ROOT/raw/functional-sibling-candidates.txt"
+  done
+  sort -u "$YOUR_TARGET_ROOT/raw/functional-sibling-candidates.txt" -o "$YOUR_TARGET_ROOT/raw/functional-sibling-candidates.txt"
 fi
 [ "$SURFACE" = wildcard ] || { printf '%s\n' "$TARGET" | cat - "$YOUR_TARGET_ROOT/raw/scope-hosts.txt" | sort -u > "$YOUR_TARGET_ROOT/raw/scope-hosts.tmp"; mv "$YOUR_TARGET_ROOT/raw/scope-hosts.tmp" "$YOUR_TARGET_ROOT/raw/scope-hosts.txt"; }
 ```
@@ -139,11 +151,42 @@ Download at most 20 in-scope JavaScript files observed by the shallow flow. Do n
 
 ```bash
 awk '$2 ~ /^https?:\/\// && $2 ~ /\.m?js([?#]|$)/ {print $2}' "$YOUR_TARGET_ROOT/raw/recon-endpoints.txt" | sort -u | head -20 > "$YOUR_TARGET_ROOT/raw/js-urls.txt"
-while read -r url; do
-  [ -z "$url" ] && continue
-  name=$(printf '%s' "$url" | sha256sum | cut -c1-16)
-  curl -fsSL --max-time 20 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36' "$url" -o "$YOUR_TARGET_ROOT/raw/js/$name.js" || true
-done < "$YOUR_TARGET_ROOT/raw/js-urls.txt"
+# Download hop by hop, never with automatic redirect following: every hop's
+# host is checked against raw/scope-hosts.txt before the request is made. A
+# redirect leaving scope stops the chain and is recorded as a candidate in
+# raw/functional-sibling-candidates.txt; it is never fetched or promoted.
+python3 - "$YOUR_TARGET_ROOT" <<'PY'
+import hashlib, pathlib, sys, urllib.error, urllib.parse, urllib.request
+root = pathlib.Path(sys.argv[1])
+scope = {l.strip().lower() for l in (root/"raw/scope-hosts.txt").read_text().splitlines() if l.strip()}
+candidates = root/"raw/functional-sibling-candidates.txt"
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+opener = urllib.request.build_opener(NoRedirect)
+for url in (root/"raw/js-urls.txt").read_text().split():
+    name = hashlib.sha256(url.encode()).hexdigest()[:16]
+    current = url
+    for _hop in range(6):
+        host = (urllib.parse.urlparse(current).hostname or "").lower()
+        if host not in scope:
+            with candidates.open("a") as f:
+                f.write(f"{host}\tredirect-target\t{current}\tofficial-scope unverified\n")
+            break
+        req = urllib.request.Request(current, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36"})
+        try:
+            with opener.open(req, timeout=20) as resp:
+                (root/"raw/js"/f"{name}.js").write_bytes(resp.read())
+            break
+        except urllib.error.HTTPError as e:
+            location = e.headers.get("Location") if e.headers else None
+            if e.code in (301, 302, 303, 307, 308) and location:
+                current = urllib.parse.urljoin(current, location)
+                continue
+            break
+        except Exception:
+            break
+PY
 strings -n 8 "$YOUR_TARGET_ROOT"/raw/js/*.js 2>/dev/null | grep -Ei '(https?://|wss?://|/api/|/graphql|login|sign.?up|register|forgot|reset|oauth|saml|sso|upload|billing|subscription|tenant|role)' | head -1000 > "$YOUR_TARGET_ROOT/raw/js-analysis.txt" || true
 grep -Ei '(login|sign.?in|sign.?up|register|forgot|reset|oauth|saml|sso)' "$YOUR_TARGET_ROOT/raw/recon-endpoints.txt" "$YOUR_TARGET_ROOT/raw/js-analysis.txt" 2>/dev/null | sort -u > "$YOUR_TARGET_ROOT/raw/auth-endpoints.txt" || true
 grep -Ei '(google|apple|github|facebook|microsoft|auth0|okta|cognito)' "$YOUR_TARGET_ROOT/raw/js-analysis.txt" 2>/dev/null | sort -u | head -50 > "$YOUR_TARGET_ROOT/raw/oauth-providers.txt" || true

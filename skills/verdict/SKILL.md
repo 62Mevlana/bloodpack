@@ -248,7 +248,7 @@ When all escalation sub-agents are done:
 - Move every final `NOT REACHABLE` finding beneath `NA-DISPROVED/` after writing rejection evidence. Never leave rejected prerequisite failures in active dig root.
 - Final `report.md` Severity and finding folder severity prefix must match. Automatically rename after any upgrade or downgrade; never defer this housekeeping to researcher.
 - Never use em dashes anywhere in reports or notes.
-- Keep the working directory lean: raw evidence (`*.html`, headers, cookies, dumps) goes in `../v1/evidence/`, not here. Delete any plumbing scripts (`cdp.py`, `login.py`, `__pycache__/`) after the run.
+- Keep the working directory lean: redacted evidence (`*.html`, redacted headers, sanitized dumps) goes in `../v1/evidence/`, not here. Cookies, session tokens, CSRF tokens, and credential headers are secrets: they never enter evidence or any other file (see bloodpack-core); redact them before saving anything, and keep session material only in the live browser profile or the operator vault. Delete any plumbing scripts (`cdp.py`, `login.py`, `__pycache__/`) after the run.
 
 
 ## Independent pre-gate escalation

@@ -62,7 +62,7 @@ set +u
 : "${YOUR_WORKSPACE_ROOT:?runner did not provide isolated workspace}"
 : "${YOUR_TARGET_ROOT:?runner did not provide target root}"
 : "${YOUR_HELPERS_ROOT:?runner did not provide frozen helpers}"
-[ "$YOUR_TARGET_ROOT" = "$YOUR_WORKSPACE_ROOT" ] || { echo "ERROR: isolated target root mismatch"; exit 1; }
+python3 -c 'import os,sys; w=os.path.abspath(sys.argv[1]); t=os.path.abspath(sys.argv[2]); sys.exit(0 if t==w or t.startswith(w+os.sep) else 1)' "$YOUR_WORKSPACE_ROOT" "$YOUR_TARGET_ROOT" || { echo "ERROR: target root must be the workspace root or a per-target directory inside it"; exit 1; }
 BASE="$YOUR_WORKSPACE_ROOT"
 TARGET="{{target_norm}}"
 APEX="$TARGET"; APEX="${APEX#wild.}"
@@ -486,7 +486,7 @@ never secret values.}
 - Phase 02 listener cleanup: {VERIFIED | FAILED}; evidence `raw/phase02-oast-cleanup.txt` and `raw/phase02-owned-listeners.md` when present
 - Browser profile release: PENDING, finalized in Step 6
 - Release evidence: `raw/closeout-profile-release.txt` and `raw/closeout-profile-list.txt`
-- mitm flows preserved at `$YOUR_BROWSER_FLOW_DIR/p{N}/current.flow`; warmed profile storage is not wiped
+- mitm flows are raw traffic and can contain cookies, tokens, and credential headers: extract only redacted summaries/endpoints into `raw/`, then delete `$YOUR_BROWSER_FLOW_DIR/p{N}/current.flow` at closeout; never preserve raw flows permanently. Warmed profile cookies/storage are wiped before the profile returns to the pool (Step 6)
 
 ## Handoff
 `hunt/RECON-NOTES.md` lists untested Tier 1 shapes, pending classes, blocked retries,
@@ -497,7 +497,7 @@ Also include the latest `python3 "$YOUR_HELPERS_ROOT/coverage-angles.py" --targe
 
 ## Step 6: Release the browser profiles
 
-**Last operational action.** First recover cleanup for any target-owned Phase 02 listener left by an interrupted sweep. Then release active Chrome and mitm services and return leases to the pool. This does not wipe warmed profile cookies or storage, and it does not delete captured flows.
+**Last operational action.** First recover cleanup for any target-owned Phase 02 listener left by an interrupted sweep. Then release active Chrome and mitm services, delete captured raw mitm flows (`$YOUR_BROWSER_FLOW_DIR/p{N}/current.flow`) after their redacted summaries/endpoints are saved under `raw/` — raw flows can carry cookies, tokens, and credential headers and are never preserved permanently — wipe warmed profile cookies and storage, and only then return leases to the pool. A profile must never re-enter the pool, or be reused for another target/account, still carrying the previous session; if the operator explicitly keeps a profile bound to the same target/account, it stays lease-bound outside the pool and that decision is recorded in the cleanup evidence.
 
 ```bash
 : "${YOUR_WORKSPACE_ROOT:?runner did not provide isolated workspace}"
@@ -680,7 +680,7 @@ After successful verification, edit the Phase 02 listener and browser release cl
 - Do NOT release profiles before `CLOSEOUT.md` and `RECON-NOTES.md` are both written.
 - Do NOT write the ledger as `hunt/phase-NN-*.md`. That range belongs to the sweep's angle files.
 - Do NOT release by slot number, only by owner prefix.
-- Do NOT delete the mitm flows or anything under `raw/`. Later phases read both.
+- Do NOT delete redacted evidence under `raw/`; later phases read it. Raw mitm flows are the exception: they can contain cookies, tokens, and credential headers, so after redacted extraction they MUST be deleted at closeout (Step 6), never preserved permanently, and warmed profile cookies/storage MUST be wiped before the profile returns to the pool.
 
 ---
 
