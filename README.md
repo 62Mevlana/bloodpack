@@ -48,6 +48,63 @@ Copy `commands/` into your harness command directory (e.g. `.claude/commands/`, 
 | `/ghostwalk` | Walks official pages unseen. Read-only by default, robots respected, no login unless official scope explicitly permits authenticated testing — scope quoted with source and date. | `ghostwalk` |
 | `/closecoffin` | Nails the coffin shut. Explicit status, hashed artifacts, NOT RUN written plainly, coverage matrix updated. | `closecoffin` |
 
+## 🐺 Example Hunt — One Program, Start to Finish
+
+Say you want to hunt the ENS program on Immunefi. Open your harness and
+type these prompts one at a time, in order. Read each output before firing
+the next command — if a step says NO-GO, BLOCKED, or DISCARDED, believe it
+and stop there. Swap `ENS` for your own program; the flow stays the same.
+
+1. **Is it even worth it?**
+   ```
+   /preyvalue ENS on Immunefi — score the reward, fee, KYC, competition, and freshness. Give me GO, TIMEBOX with a written kill criterion, or NO-GO.
+   ```
+2. **Read the law before touching anything.**
+   ```
+   /gatekeeper ENS — read the official Immunefi program page and quote the scope, rules, fees, and bans with source and date. Nothing outside verified scope moves.
+   ```
+3. **Walk the official pages, read-only.**
+   ```
+   /ghostwalk the official ENS program page from the gatekeeper step — read-only, robots respected, no login. Quote anything that changes scope or rules.
+   ```
+4. **Map the prey.**
+   ```
+   /bloodhound ENS — map only the verified in-scope assets and attack surface, and start the coverage matrix. No probing, just recon.
+   ```
+5. **Sharpen before you strike.**
+   ```
+   /sharpen ENS — filter out known issues, public audits, and upstream fixes, then rank the surviving hypotheses by impact and testability.
+   ```
+6. **Deep-dive one cluster, local by default.**
+   ```
+   /bloodstrike ENS — take the top-ranked cluster and tear it apart locally. Live testing only if the official scope explicitly permits that exact method on that exact asset.
+   ```
+7. **Contracts in the cluster? Scalp them locally.** Skip this step for pure web targets.
+   ```
+   /scalp ENS — run a local smart-contract audit on the in-scope contracts: Slither, Foundry fork tests, pattern checklist. No mainnet transactions, signing, or deploys.
+   ```
+8. **Forge the proof.**
+   ```
+   /forgeproof ENS — build a repeatable local proof of concept for the candidate, no mocks, artifacts hashed, claim limits stated plainly.
+   ```
+9. **Check the graveyard before you celebrate.**
+   ```
+   /dupecheck ENS — check known issues, public audits, and prior public reports for anything matching this candidate.
+   ```
+10. **Let the verdict try to kill it.**
+    ```
+    /verdict ENS — attack this candidate independently and call it: VERIFIED, LEAD, PARKED, or DISCARDED, with reasons.
+    ```
+11. **Close the coffin.**
+    ```
+    /closecoffin ENS — write the explicit final status, hash the artifacts, mark anything NOT RUN plainly, and update the coverage matrix. Do not submit anything.
+    ```
+
+That's the whole hunt. Submitting is still your call, in your own words —
+bloodpack never auto-submits, pays fees, or discloses anything for you.
+
+---
+
 ## 🧠 The Skills
 
 | Skill | Path |
